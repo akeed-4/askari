@@ -1,0 +1,34 @@
+{
+  "hash": "077e39aa",
+  "configHash": "b5b50a9b",
+  "lockfileHash": "72fc81f9",
+  "browserHash": "687dec3c",
+  "optimized": {
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "4fc72c71",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "49ead8e6",
+      "needsInterop": false
+    },
+    "@google/genai": {
+      "src": "../../../../../../node_modules/@google/genai/dist/web/index.mjs",
+      "file": "@google_genai.js",
+      "fileHash": "9aeeb68d",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-SZ2VDQ6I": {
+      "file": "chunk-SZ2VDQ6I.js"
+    },
+    "chunk-GOMI4DH3": {
+      "file": "chunk-GOMI4DH3.js"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "أذكاري اليومية",
+  "short_name": "أذكاري",
+  "description": "تطبيق إسلامي لقراءة ومتابعة الأذكار اليومية بسهولة",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://placehold.co/192x192/0f172a/ffffff.png?text=A",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://placehold.co/512x512/0f172a/ffffff.png?text=A",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,31 +1,40 @@
 {
-  "hash": "077e39aa",
-  "configHash": "b5b50a9b",
-  "lockfileHash": "72fc81f9",
-  "browserHash": "687dec3c",
+  "hash": "1b7aa13a",
+  "configHash": "754d701d",
+  "lockfileHash": "75097118",
+  "browserHash": "5ec6792f",
   "optimized": {
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "4fc72c71",
+      "fileHash": "ae57d971",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "2bbbd458",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "49ead8e6",
+      "fileHash": "a4bba187",
       "needsInterop": false
     },
     "@google/genai": {
       "src": "../../../../../../node_modules/@google/genai/dist/web/index.mjs",
       "file": "@google_genai.js",
-      "fileHash": "9aeeb68d",
+      "fileHash": "b6b6ec5a",
       "needsInterop": false
     }
   },
   "chunks": {
-    "chunk-SZ2VDQ6I": {
-      "file": "chunk-SZ2VDQ6I.js"
+    "chunk-PSD7PK7J": {
+      "file": "chunk-PSD7PK7J.js"
+    },
+    "chunk-FWDZELME": {
+      "file": "chunk-FWDZELME.js"
     },
     "chunk-GOMI4DH3": {
       "file": "chunk-GOMI4DH3.js"

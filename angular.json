@@ -17,6 +17,7 @@
               "browser": "."
             },
             "browser": "index.tsx",
+            "styles": ["index.css"],
             "tsConfig": "tsconfig.json"
           },
           "configurations": {
@@ -48,5 +49,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "e7eab906-aa0e-4a5e-b2a9-0bab06c734fd"
   }
 }

@@ -14,11 +14,11 @@ function getDefaultBaseUrls() {
   };
 }
 function getBaseUrl(httpOptions, vertexai, vertexBaseUrlFromEnv, geminiBaseUrlFromEnv) {
-  var _a, _b;
+  var _a2, _b;
   if (!(httpOptions === null || httpOptions === void 0 ? void 0 : httpOptions.baseUrl)) {
     const defaultBaseUrls = getDefaultBaseUrls();
     if (vertexai) {
-      return (_a = defaultBaseUrls.vertexUrl) !== null && _a !== void 0 ? _a : vertexBaseUrlFromEnv;
+      return (_a2 = defaultBaseUrls.vertexUrl) !== null && _a2 !== void 0 ? _a2 : vertexBaseUrlFromEnv;
     } else {
       return (_b = defaultBaseUrls.geminiUrl) !== null && _b !== void 0 ? _b : geminiBaseUrlFromEnv;
     }
@@ -512,11 +512,6 @@ var Type;
   Type2["OBJECT"] = "OBJECT";
   Type2["NULL"] = "NULL";
 })(Type || (Type = {}));
-var Mode;
-(function(Mode2) {
-  Mode2["MODE_UNSPECIFIED"] = "MODE_UNSPECIFIED";
-  Mode2["MODE_DYNAMIC"] = "MODE_DYNAMIC";
-})(Mode || (Mode = {}));
 var ApiSpec;
 (function(ApiSpec2) {
   ApiSpec2["API_SPEC_UNSPECIFIED"] = "API_SPEC_UNSPECIFIED";
@@ -552,6 +547,33 @@ var PhishBlockThreshold;
   PhishBlockThreshold2["BLOCK_VERY_HIGH_AND_ABOVE"] = "BLOCK_VERY_HIGH_AND_ABOVE";
   PhishBlockThreshold2["BLOCK_ONLY_EXTREMELY_HIGH"] = "BLOCK_ONLY_EXTREMELY_HIGH";
 })(PhishBlockThreshold || (PhishBlockThreshold = {}));
+var Behavior;
+(function(Behavior2) {
+  Behavior2["UNSPECIFIED"] = "UNSPECIFIED";
+  Behavior2["BLOCKING"] = "BLOCKING";
+  Behavior2["NON_BLOCKING"] = "NON_BLOCKING";
+})(Behavior || (Behavior = {}));
+var DynamicRetrievalConfigMode;
+(function(DynamicRetrievalConfigMode2) {
+  DynamicRetrievalConfigMode2["MODE_UNSPECIFIED"] = "MODE_UNSPECIFIED";
+  DynamicRetrievalConfigMode2["MODE_DYNAMIC"] = "MODE_DYNAMIC";
+})(DynamicRetrievalConfigMode || (DynamicRetrievalConfigMode = {}));
+var FunctionCallingConfigMode;
+(function(FunctionCallingConfigMode2) {
+  FunctionCallingConfigMode2["MODE_UNSPECIFIED"] = "MODE_UNSPECIFIED";
+  FunctionCallingConfigMode2["AUTO"] = "AUTO";
+  FunctionCallingConfigMode2["ANY"] = "ANY";
+  FunctionCallingConfigMode2["NONE"] = "NONE";
+  FunctionCallingConfigMode2["VALIDATED"] = "VALIDATED";
+})(FunctionCallingConfigMode || (FunctionCallingConfigMode = {}));
+var ThinkingLevel;
+(function(ThinkingLevel2) {
+  ThinkingLevel2["THINKING_LEVEL_UNSPECIFIED"] = "THINKING_LEVEL_UNSPECIFIED";
+  ThinkingLevel2["LOW"] = "LOW";
+  ThinkingLevel2["MEDIUM"] = "MEDIUM";
+  ThinkingLevel2["HIGH"] = "HIGH";
+  ThinkingLevel2["MINIMAL"] = "MINIMAL";
+})(ThinkingLevel || (ThinkingLevel = {}));
 var HarmCategory;
 (function(HarmCategory2) {
   HarmCategory2["HARM_CATEGORY_UNSPECIFIED"] = "HARM_CATEGORY_UNSPECIFIED";
@@ -598,6 +620,8 @@ var FinishReason;
   FinishReason2["UNEXPECTED_TOOL_CALL"] = "UNEXPECTED_TOOL_CALL";
   FinishReason2["IMAGE_PROHIBITED_CONTENT"] = "IMAGE_PROHIBITED_CONTENT";
   FinishReason2["NO_IMAGE"] = "NO_IMAGE";
+  FinishReason2["IMAGE_RECITATION"] = "IMAGE_RECITATION";
+  FinishReason2["IMAGE_OTHER"] = "IMAGE_OTHER";
 })(FinishReason || (FinishReason = {}));
 var HarmProbability;
 (function(HarmProbability2) {
@@ -692,6 +716,18 @@ var TuningTask;
   TuningTask2["TUNING_TASK_T2V"] = "TUNING_TASK_T2V";
   TuningTask2["TUNING_TASK_R2V"] = "TUNING_TASK_R2V";
 })(TuningTask || (TuningTask = {}));
+var PartMediaResolutionLevel;
+(function(PartMediaResolutionLevel2) {
+  PartMediaResolutionLevel2["MEDIA_RESOLUTION_UNSPECIFIED"] = "MEDIA_RESOLUTION_UNSPECIFIED";
+  PartMediaResolutionLevel2["MEDIA_RESOLUTION_LOW"] = "MEDIA_RESOLUTION_LOW";
+  PartMediaResolutionLevel2["MEDIA_RESOLUTION_MEDIUM"] = "MEDIA_RESOLUTION_MEDIUM";
+  PartMediaResolutionLevel2["MEDIA_RESOLUTION_HIGH"] = "MEDIA_RESOLUTION_HIGH";
+  PartMediaResolutionLevel2["MEDIA_RESOLUTION_ULTRA_HIGH"] = "MEDIA_RESOLUTION_ULTRA_HIGH";
+})(PartMediaResolutionLevel || (PartMediaResolutionLevel = {}));
+var ResourceScope;
+(function(ResourceScope2) {
+  ResourceScope2["COLLECTION"] = "COLLECTION";
+})(ResourceScope || (ResourceScope = {}));
 var FeatureSelectionPreference;
 (function(FeatureSelectionPreference2) {
   FeatureSelectionPreference2["FEATURE_SELECTION_PREFERENCE_UNSPECIFIED"] = "FEATURE_SELECTION_PREFERENCE_UNSPECIFIED";
@@ -699,30 +735,11 @@ var FeatureSelectionPreference;
   FeatureSelectionPreference2["BALANCED"] = "BALANCED";
   FeatureSelectionPreference2["PRIORITIZE_COST"] = "PRIORITIZE_COST";
 })(FeatureSelectionPreference || (FeatureSelectionPreference = {}));
-var Behavior;
-(function(Behavior2) {
-  Behavior2["UNSPECIFIED"] = "UNSPECIFIED";
-  Behavior2["BLOCKING"] = "BLOCKING";
-  Behavior2["NON_BLOCKING"] = "NON_BLOCKING";
-})(Behavior || (Behavior = {}));
-var DynamicRetrievalConfigMode;
-(function(DynamicRetrievalConfigMode2) {
-  DynamicRetrievalConfigMode2["MODE_UNSPECIFIED"] = "MODE_UNSPECIFIED";
-  DynamicRetrievalConfigMode2["MODE_DYNAMIC"] = "MODE_DYNAMIC";
-})(DynamicRetrievalConfigMode || (DynamicRetrievalConfigMode = {}));
 var Environment;
 (function(Environment2) {
   Environment2["ENVIRONMENT_UNSPECIFIED"] = "ENVIRONMENT_UNSPECIFIED";
   Environment2["ENVIRONMENT_BROWSER"] = "ENVIRONMENT_BROWSER";
 })(Environment || (Environment = {}));
-var FunctionCallingConfigMode;
-(function(FunctionCallingConfigMode2) {
-  FunctionCallingConfigMode2["MODE_UNSPECIFIED"] = "MODE_UNSPECIFIED";
-  FunctionCallingConfigMode2["AUTO"] = "AUTO";
-  FunctionCallingConfigMode2["ANY"] = "ANY";
-  FunctionCallingConfigMode2["NONE"] = "NONE";
-  FunctionCallingConfigMode2["VALIDATED"] = "VALIDATED";
-})(FunctionCallingConfigMode || (FunctionCallingConfigMode = {}));
 var SafetyFilterLevel;
 (function(SafetyFilterLevel2) {
   SafetyFilterLevel2["BLOCK_LOW_AND_ABOVE"] = "BLOCK_LOW_AND_ABOVE";
@@ -809,6 +826,7 @@ var TuningMethod;
 (function(TuningMethod2) {
   TuningMethod2["SUPERVISED_FINE_TUNING"] = "SUPERVISED_FINE_TUNING";
   TuningMethod2["PREFERENCE_TUNING"] = "PREFERENCE_TUNING";
+  TuningMethod2["DISTILLATION"] = "DISTILLATION";
 })(TuningMethod || (TuningMethod = {}));
 var DocumentState;
 (function(DocumentState2) {
@@ -829,6 +847,7 @@ var FileSource;
   FileSource2["SOURCE_UNSPECIFIED"] = "SOURCE_UNSPECIFIED";
   FileSource2["UPLOADED"] = "UPLOADED";
   FileSource2["GENERATED"] = "GENERATED";
+  FileSource2["REGISTERED"] = "REGISTERED";
 })(FileSource || (FileSource = {}));
 var TurnCompleteReason;
 (function(TurnCompleteReason2) {
@@ -846,6 +865,18 @@ var MediaModality;
   MediaModality2["AUDIO"] = "AUDIO";
   MediaModality2["DOCUMENT"] = "DOCUMENT";
 })(MediaModality || (MediaModality = {}));
+var VadSignalType;
+(function(VadSignalType2) {
+  VadSignalType2["VAD_SIGNAL_TYPE_UNSPECIFIED"] = "VAD_SIGNAL_TYPE_UNSPECIFIED";
+  VadSignalType2["VAD_SIGNAL_TYPE_SOS"] = "VAD_SIGNAL_TYPE_SOS";
+  VadSignalType2["VAD_SIGNAL_TYPE_EOS"] = "VAD_SIGNAL_TYPE_EOS";
+})(VadSignalType || (VadSignalType = {}));
+var VoiceActivityType;
+(function(VoiceActivityType2) {
+  VoiceActivityType2["TYPE_UNSPECIFIED"] = "TYPE_UNSPECIFIED";
+  VoiceActivityType2["ACTIVITY_START"] = "ACTIVITY_START";
+  VoiceActivityType2["ACTIVITY_END"] = "ACTIVITY_END";
+})(VoiceActivityType || (VoiceActivityType = {}));
 var StartSensitivity;
 (function(StartSensitivity2) {
   StartSensitivity2["START_SENSITIVITY_UNSPECIFIED"] = "START_SENSITIVITY_UNSPECIFIED";
@@ -925,13 +956,11 @@ function createFunctionResponsePartFromUri(uri, mimeType) {
 }
 var FunctionResponse = class {
 };
-function createPartFromUri(uri, mimeType) {
-  return {
-    fileData: {
-      fileUri: uri,
-      mimeType
-    }
-  };
+function createPartFromUri(uri, mimeType, mediaResolution) {
+  return Object.assign({ fileData: {
+    fileUri: uri,
+    mimeType
+  } }, mediaResolution && { mediaResolution: { level: mediaResolution } });
 }
 function createPartFromText(text) {
   return {
@@ -951,13 +980,11 @@ function createPartFromFunctionResponse(id, name, response, parts = []) {
     functionResponse: Object.assign({ id, name, response }, parts.length > 0 && { parts })
   };
 }
-function createPartFromBase64(data, mimeType) {
-  return {
-    inlineData: {
-      data,
-      mimeType
-    }
-  };
+function createPartFromBase64(data, mimeType, mediaResolution) {
+  return Object.assign({ inlineData: {
+    data,
+    mimeType
+  } }, mediaResolution && { mediaResolution: { level: mediaResolution } });
 }
 function createPartFromCodeExecutionResult(outcome, output) {
   return {
@@ -1058,8 +1085,8 @@ var GenerateContentResponse = class {
    * ```
    */
   get text() {
-    var _a, _b, _c, _d, _e, _f, _g, _h;
-    if (((_d = (_c = (_b = (_a = this.candidates) === null || _a === void 0 ? void 0 : _a[0]) === null || _b === void 0 ? void 0 : _b.content) === null || _c === void 0 ? void 0 : _c.parts) === null || _d === void 0 ? void 0 : _d.length) === 0) {
+    var _a2, _b, _c, _d, _e, _f, _g, _h;
+    if (((_d = (_c = (_b = (_a2 = this.candidates) === null || _a2 === void 0 ? void 0 : _a2[0]) === null || _b === void 0 ? void 0 : _b.content) === null || _c === void 0 ? void 0 : _c.parts) === null || _d === void 0 ? void 0 : _d.length) === 0) {
       return void 0;
     }
     if (this.candidates && this.candidates.length > 1) {
@@ -1098,8 +1125,8 @@ var GenerateContentResponse = class {
    * a warning will be logged.
    */
   get data() {
-    var _a, _b, _c, _d, _e, _f, _g, _h;
-    if (((_d = (_c = (_b = (_a = this.candidates) === null || _a === void 0 ? void 0 : _a[0]) === null || _b === void 0 ? void 0 : _b.content) === null || _c === void 0 ? void 0 : _c.parts) === null || _d === void 0 ? void 0 : _d.length) === 0) {
+    var _a2, _b, _c, _d, _e, _f, _g, _h;
+    if (((_d = (_c = (_b = (_a2 = this.candidates) === null || _a2 === void 0 ? void 0 : _a2[0]) === null || _b === void 0 ? void 0 : _b.content) === null || _c === void 0 ? void 0 : _c.parts) === null || _d === void 0 ? void 0 : _d.length) === 0) {
       return void 0;
     }
     if (this.candidates && this.candidates.length > 1) {
@@ -1168,8 +1195,8 @@ var GenerateContentResponse = class {
    * ```
    */
   get functionCalls() {
-    var _a, _b, _c, _d, _e, _f, _g, _h;
-    if (((_d = (_c = (_b = (_a = this.candidates) === null || _a === void 0 ? void 0 : _a[0]) === null || _b === void 0 ? void 0 : _b.content) === null || _c === void 0 ? void 0 : _c.parts) === null || _d === void 0 ? void 0 : _d.length) === 0) {
+    var _a2, _b, _c, _d, _e, _f, _g, _h;
+    if (((_d = (_c = (_b = (_a2 = this.candidates) === null || _a2 === void 0 ? void 0 : _a2[0]) === null || _b === void 0 ? void 0 : _b.content) === null || _c === void 0 ? void 0 : _c.parts) === null || _d === void 0 ? void 0 : _d.length) === 0) {
       return void 0;
     }
     if (this.candidates && this.candidates.length > 1) {
@@ -1205,8 +1232,8 @@ var GenerateContentResponse = class {
    * ```
    */
   get executableCode() {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _j;
-    if (((_d = (_c = (_b = (_a = this.candidates) === null || _a === void 0 ? void 0 : _a[0]) === null || _b === void 0 ? void 0 : _b.content) === null || _c === void 0 ? void 0 : _c.parts) === null || _d === void 0 ? void 0 : _d.length) === 0) {
+    var _a2, _b, _c, _d, _e, _f, _g, _h, _j;
+    if (((_d = (_c = (_b = (_a2 = this.candidates) === null || _a2 === void 0 ? void 0 : _a2[0]) === null || _b === void 0 ? void 0 : _b.content) === null || _c === void 0 ? void 0 : _c.parts) === null || _d === void 0 ? void 0 : _d.length) === 0) {
       return void 0;
     }
     if (this.candidates && this.candidates.length > 1) {
@@ -1241,8 +1268,8 @@ var GenerateContentResponse = class {
    * ```
    */
   get codeExecutionResult() {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _j;
-    if (((_d = (_c = (_b = (_a = this.candidates) === null || _a === void 0 ? void 0 : _a[0]) === null || _b === void 0 ? void 0 : _b.content) === null || _c === void 0 ? void 0 : _c.parts) === null || _d === void 0 ? void 0 : _d.length) === 0) {
+    var _a2, _b, _c, _d, _e, _f, _g, _h, _j;
+    if (((_d = (_c = (_b = (_a2 = this.candidates) === null || _a2 === void 0 ? void 0 : _a2[0]) === null || _b === void 0 ? void 0 : _b.content) === null || _c === void 0 ? void 0 : _c.parts) === null || _d === void 0 ? void 0 : _d.length) === 0) {
       return void 0;
     }
     if (this.candidates && this.candidates.length > 1) {
@@ -1297,6 +1324,8 @@ var GenerateVideosOperation = class _GenerateVideosOperation {
 };
 var ListTuningJobsResponse = class {
 };
+var CancelTuningJobResponse = class {
+};
 var DeleteCachedContentResponse = class {
 };
 var ListCachedContentsResponse = class {
@@ -1327,6 +1356,8 @@ var ListFilesResponse = class {
 var CreateFileResponse = class {
 };
 var DeleteFileResponse = class {
+};
+var RegisterFilesResponse = class {
 };
 var InlinedResponse = class {
 };
@@ -1417,11 +1448,11 @@ var LiveServerMessage = class {
    * parts will be returned, and a warning will be logged.
    */
   get text() {
-    var _a, _b, _c;
+    var _a2, _b, _c;
     let text = "";
     let anyTextPartFound = false;
     const nonTextParts = [];
-    for (const part of (_c = (_b = (_a = this.serverContent) === null || _a === void 0 ? void 0 : _a.modelTurn) === null || _b === void 0 ? void 0 : _b.parts) !== null && _c !== void 0 ? _c : []) {
+    for (const part of (_c = (_b = (_a2 = this.serverContent) === null || _a2 === void 0 ? void 0 : _a2.modelTurn) === null || _b === void 0 ? void 0 : _b.parts) !== null && _c !== void 0 ? _c : []) {
       for (const [fieldName, fieldValue] of Object.entries(part)) {
         if (fieldName !== "text" && fieldName !== "thought" && fieldValue !== null) {
           nonTextParts.push(fieldName);
@@ -1449,10 +1480,10 @@ var LiveServerMessage = class {
    * a warning will be logged.
    */
   get data() {
-    var _a, _b, _c;
+    var _a2, _b, _c;
     let data = "";
     const nonDataParts = [];
-    for (const part of (_c = (_b = (_a = this.serverContent) === null || _a === void 0 ? void 0 : _a.modelTurn) === null || _b === void 0 ? void 0 : _b.parts) !== null && _c !== void 0 ? _c : []) {
+    for (const part of (_c = (_b = (_a2 = this.serverContent) === null || _a2 === void 0 ? void 0 : _a2.modelTurn) === null || _b === void 0 ? void 0 : _b.parts) !== null && _c !== void 0 ? _c : []) {
       for (const [fieldName, fieldValue] of Object.entries(part)) {
         if (fieldName !== "inlineData" && fieldValue !== null) {
           nonDataParts.push(fieldName);
@@ -1858,7 +1889,7 @@ function isVideo(origin) {
   return origin !== null && origin !== void 0 && typeof origin === "object" && "uri" in origin;
 }
 function tFileName(fromName) {
-  var _a;
+  var _a2;
   let name;
   if (_isFile(fromName)) {
     name = fromName.name;
@@ -1870,7 +1901,7 @@ function tFileName(fromName) {
     }
   }
   if (isGeneratedVideo(fromName)) {
-    name = (_a = fromName.video) === null || _a === void 0 ? void 0 : _a.uri;
+    name = (_a2 = fromName.video) === null || _a2 === void 0 ? void 0 : _a2.uri;
     if (name === void 0) {
       return void 0;
     }
@@ -2672,6 +2703,45 @@ function fileDataToMldev$4(fromObject) {
   }
   return toObject;
 }
+function functionCallToMldev$4(fromObject) {
+  const toObject = {};
+  const fromId = getValueByPath(fromObject, ["id"]);
+  if (fromId != null) {
+    setValueByPath(toObject, ["id"], fromId);
+  }
+  const fromArgs = getValueByPath(fromObject, ["args"]);
+  if (fromArgs != null) {
+    setValueByPath(toObject, ["args"], fromArgs);
+  }
+  const fromName = getValueByPath(fromObject, ["name"]);
+  if (fromName != null) {
+    setValueByPath(toObject, ["name"], fromName);
+  }
+  if (getValueByPath(fromObject, ["partialArgs"]) !== void 0) {
+    throw new Error("partialArgs parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["willContinue"]) !== void 0) {
+    throw new Error("willContinue parameter is not supported in Gemini API.");
+  }
+  return toObject;
+}
+function functionCallingConfigToMldev$2(fromObject) {
+  const toObject = {};
+  const fromAllowedFunctionNames = getValueByPath(fromObject, [
+    "allowedFunctionNames"
+  ]);
+  if (fromAllowedFunctionNames != null) {
+    setValueByPath(toObject, ["allowedFunctionNames"], fromAllowedFunctionNames);
+  }
+  const fromMode = getValueByPath(fromObject, ["mode"]);
+  if (fromMode != null) {
+    setValueByPath(toObject, ["mode"], fromMode);
+  }
+  if (getValueByPath(fromObject, ["streamFunctionCallArguments"]) !== void 0) {
+    throw new Error("streamFunctionCallArguments parameter is not supported in Gemini API.");
+  }
+  return toObject;
+}
 function generateContentConfigToMldev$1(apiClient, fromObject, parentObject) {
   const toObject = {};
   const fromSystemInstruction = getValueByPath(fromObject, [
@@ -2784,7 +2854,7 @@ function generateContentConfigToMldev$1(apiClient, fromObject, parentObject) {
   }
   const fromToolConfig = getValueByPath(fromObject, ["toolConfig"]);
   if (parentObject !== void 0 && fromToolConfig != null) {
-    setValueByPath(parentObject, ["toolConfig"], fromToolConfig);
+    setValueByPath(parentObject, ["toolConfig"], toolConfigToMldev$2(fromToolConfig));
   }
   if (getValueByPath(fromObject, ["labels"]) !== void 0) {
     throw new Error("labels parameter is not supported in Gemini API.");
@@ -2822,7 +2892,16 @@ function generateContentConfigToMldev$1(apiClient, fromObject, parentObject) {
   }
   const fromImageConfig = getValueByPath(fromObject, ["imageConfig"]);
   if (fromImageConfig != null) {
-    setValueByPath(toObject, ["imageConfig"], fromImageConfig);
+    setValueByPath(toObject, ["imageConfig"], imageConfigToMldev$1(fromImageConfig));
+  }
+  const fromEnableEnhancedCivicAnswers = getValueByPath(fromObject, [
+    "enableEnhancedCivicAnswers"
+  ]);
+  if (fromEnableEnhancedCivicAnswers != null) {
+    setValueByPath(toObject, ["enableEnhancedCivicAnswers"], fromEnableEnhancedCivicAnswers);
+  }
+  if (getValueByPath(fromObject, ["modelArmorConfig"]) !== void 0) {
+    throw new Error("modelArmorConfig parameter is not supported in Gemini API.");
   }
   return toObject;
 }
@@ -2909,6 +2988,27 @@ function googleSearchToMldev$4(fromObject) {
   }
   return toObject;
 }
+function imageConfigToMldev$1(fromObject) {
+  const toObject = {};
+  const fromAspectRatio = getValueByPath(fromObject, ["aspectRatio"]);
+  if (fromAspectRatio != null) {
+    setValueByPath(toObject, ["aspectRatio"], fromAspectRatio);
+  }
+  const fromImageSize = getValueByPath(fromObject, ["imageSize"]);
+  if (fromImageSize != null) {
+    setValueByPath(toObject, ["imageSize"], fromImageSize);
+  }
+  if (getValueByPath(fromObject, ["personGeneration"]) !== void 0) {
+    throw new Error("personGeneration parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["outputMimeType"]) !== void 0) {
+    throw new Error("outputMimeType parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["outputCompressionQuality"]) !== void 0) {
+    throw new Error("outputCompressionQuality parameter is not supported in Gemini API.");
+  }
+  return toObject;
+}
 function inlinedRequestToMldev(apiClient, fromObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
@@ -2940,6 +3040,10 @@ function inlinedResponseFromMldev(fromObject) {
   const fromResponse = getValueByPath(fromObject, ["response"]);
   if (fromResponse != null) {
     setValueByPath(toObject, ["response"], generateContentResponseFromMldev$1(fromResponse));
+  }
+  const fromMetadata = getValueByPath(fromObject, ["metadata"]);
+  if (fromMetadata != null) {
+    setValueByPath(toObject, ["metadata"], fromMetadata);
   }
   const fromError = getValueByPath(fromObject, ["error"]);
   if (fromError != null) {
@@ -3050,9 +3154,11 @@ function listBatchJobsResponseFromVertex(fromObject) {
 }
 function partToMldev$4(fromObject) {
   const toObject = {};
-  const fromFunctionCall = getValueByPath(fromObject, ["functionCall"]);
-  if (fromFunctionCall != null) {
-    setValueByPath(toObject, ["functionCall"], fromFunctionCall);
+  const fromMediaResolution = getValueByPath(fromObject, [
+    "mediaResolution"
+  ]);
+  if (fromMediaResolution != null) {
+    setValueByPath(toObject, ["mediaResolution"], fromMediaResolution);
   }
   const fromCodeExecutionResult = getValueByPath(fromObject, [
     "codeExecutionResult"
@@ -3069,6 +3175,10 @@ function partToMldev$4(fromObject) {
   const fromFileData = getValueByPath(fromObject, ["fileData"]);
   if (fromFileData != null) {
     setValueByPath(toObject, ["fileData"], fileDataToMldev$4(fromFileData));
+  }
+  const fromFunctionCall = getValueByPath(fromObject, ["functionCall"]);
+  if (fromFunctionCall != null) {
+    setValueByPath(toObject, ["functionCall"], functionCallToMldev$4(fromFunctionCall));
   }
   const fromFunctionResponse = getValueByPath(fromObject, [
     "functionResponse"
@@ -3117,28 +3227,26 @@ function safetySettingToMldev$1(fromObject) {
   }
   return toObject;
 }
+function toolConfigToMldev$2(fromObject) {
+  const toObject = {};
+  const fromRetrievalConfig = getValueByPath(fromObject, [
+    "retrievalConfig"
+  ]);
+  if (fromRetrievalConfig != null) {
+    setValueByPath(toObject, ["retrievalConfig"], fromRetrievalConfig);
+  }
+  const fromFunctionCallingConfig = getValueByPath(fromObject, [
+    "functionCallingConfig"
+  ]);
+  if (fromFunctionCallingConfig != null) {
+    setValueByPath(toObject, ["functionCallingConfig"], functionCallingConfigToMldev$2(fromFunctionCallingConfig));
+  }
+  return toObject;
+}
 function toolToMldev$4(fromObject) {
   const toObject = {};
-  const fromFunctionDeclarations = getValueByPath(fromObject, [
-    "functionDeclarations"
-  ]);
-  if (fromFunctionDeclarations != null) {
-    let transformedList = fromFunctionDeclarations;
-    if (Array.isArray(transformedList)) {
-      transformedList = transformedList.map((item) => {
-        return item;
-      });
-    }
-    setValueByPath(toObject, ["functionDeclarations"], transformedList);
-  }
   if (getValueByPath(fromObject, ["retrieval"]) !== void 0) {
     throw new Error("retrieval parameter is not supported in Gemini API.");
-  }
-  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
-    "googleSearchRetrieval"
-  ]);
-  if (fromGoogleSearchRetrieval != null) {
-    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
   }
   const fromComputerUse = getValueByPath(fromObject, ["computerUse"]);
   if (fromComputerUse != null) {
@@ -3157,6 +3265,18 @@ function toolToMldev$4(fromObject) {
   if (getValueByPath(fromObject, ["enterpriseWebSearch"]) !== void 0) {
     throw new Error("enterpriseWebSearch parameter is not supported in Gemini API.");
   }
+  const fromFunctionDeclarations = getValueByPath(fromObject, [
+    "functionDeclarations"
+  ]);
+  if (fromFunctionDeclarations != null) {
+    let transformedList = fromFunctionDeclarations;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return item;
+      });
+    }
+    setValueByPath(toObject, ["functionDeclarations"], transformedList);
+  }
   const fromGoogleMaps = getValueByPath(fromObject, ["googleMaps"]);
   if (fromGoogleMaps != null) {
     setValueByPath(toObject, ["googleMaps"], googleMapsToMldev$4(fromGoogleMaps));
@@ -3164,6 +3284,12 @@ function toolToMldev$4(fromObject) {
   const fromGoogleSearch = getValueByPath(fromObject, ["googleSearch"]);
   if (fromGoogleSearch != null) {
     setValueByPath(toObject, ["googleSearch"], googleSearchToMldev$4(fromGoogleSearch));
+  }
+  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
+    "googleSearchRetrieval"
+  ]);
+  if (fromGoogleSearchRetrieval != null) {
+    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
   }
   const fromUrlContext = getValueByPath(fromObject, ["urlContext"]);
   if (fromUrlContext != null) {
@@ -3189,7 +3315,7 @@ var Pager = class {
     this.init(name, response, params);
   }
   init(name, response, params) {
-    var _a, _b;
+    var _a2, _b;
     this.nameInternal = name;
     this.pageInternal = response[this.nameInternal] || [];
     this.sdkHttpResponseInternal = response === null || response === void 0 ? void 0 : response.sdkHttpResponse;
@@ -3206,7 +3332,7 @@ var Pager = class {
       requestParams["config"]["pageToken"] = response["nextPageToken"];
     }
     this.paramsInternal = requestParams;
-    this.pageInternalSize = (_b = (_a = requestParams["config"]) === null || _a === void 0 ? void 0 : _a["pageSize"]) !== null && _b !== void 0 ? _b : this.pageInternal.length;
+    this.pageInternalSize = (_b = (_a2 = requestParams["config"]) === null || _a2 === void 0 ? void 0 : _a2["pageSize"]) !== null && _b !== void 0 ? _b : this.pageInternal.length;
   }
   initNextPage(response) {
     this.init(this.nameInternal, response, this.paramsInternal);
@@ -3334,8 +3460,8 @@ var Pager = class {
    * Returns true if there are more pages to fetch from the API.
    */
   hasNextPage() {
-    var _a;
-    if (((_a = this.params["config"]) === null || _a === void 0 ? void 0 : _a["pageToken"]) !== void 0) {
+    var _a2;
+    if (((_a2 = this.params["config"]) === null || _a2 === void 0 ? void 0 : _a2["pageToken"]) !== void 0) {
       return true;
     }
     return false;
@@ -3345,6 +3471,9 @@ var Batches = class extends BaseModule {
   constructor(apiClient) {
     super();
     this.apiClient = apiClient;
+    this.list = async (params = {}) => {
+      return new Pager(PagedItem.PAGED_ITEM_BATCH_JOBS, (x) => this.listInternal(x), await this.listInternal(params), params);
+    };
     this.create = async (params) => {
       if (this.apiClient.isVertexAI()) {
         params.config = this.formatDestination(params.src, params.config);
@@ -3358,9 +3487,6 @@ var Batches = class extends BaseModule {
       }
       return this.createEmbeddingsInternal(params);
     };
-    this.list = async (params = {}) => {
-      return new Pager(PagedItem.PAGED_ITEM_BATCH_JOBS, (x) => this.listInternal(x), await this.listInternal(params), params);
-    };
   }
   // Helper function to handle inlined generate content requests
   createInlinedGenerateContentRequest(params) {
@@ -3370,7 +3496,7 @@ var Batches = class extends BaseModule {
       params
     );
     const urlParams = body["_url"];
-    const path = formatMap("{model}:batchGenerateContent", urlParams);
+    const path2 = formatMap("{model}:batchGenerateContent", urlParams);
     const batch = body["batch"];
     const inputConfig = batch["inputConfig"];
     const requestsWrapper = inputConfig["requests"];
@@ -3391,7 +3517,7 @@ var Batches = class extends BaseModule {
     delete body["config"];
     delete body["_url"];
     delete body["_query"];
-    return { path, body };
+    return { path: path2, body };
   }
   // Helper function to get the first GCS URI
   getGcsUri(src) {
@@ -3445,22 +3571,22 @@ var Batches = class extends BaseModule {
    *
    */
   async createInternal(params) {
-    var _a, _b, _c, _d;
+    var _a2, _b, _c, _d;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = createBatchJobParametersToVertex(this.apiClient, params);
-      path = formatMap("batchPredictionJobs", body["_url"]);
+      path2 = formatMap("batchPredictionJobs", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -3471,12 +3597,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = createBatchJobParametersToMldev(this.apiClient, params);
-      path = formatMap("{model}:batchGenerateContent", body["_url"]);
+      path2 = formatMap("{model}:batchGenerateContent", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -3499,24 +3625,24 @@ var Batches = class extends BaseModule {
    *
    */
   async createEmbeddingsInternal(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = createEmbeddingsBatchJobParametersToMldev(this.apiClient, params);
-      path = formatMap("{model}:asyncBatchEmbedContent", body["_url"]);
+      path2 = formatMap("{model}:asyncBatchEmbedContent", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -3539,22 +3665,22 @@ var Batches = class extends BaseModule {
    * ```
    */
   async get(params) {
-    var _a, _b, _c, _d;
+    var _a2, _b, _c, _d;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getBatchJobParametersToVertex(this.apiClient, params);
-      path = formatMap("batchPredictionJobs/{name}", body["_url"]);
+      path2 = formatMap("batchPredictionJobs/{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -3565,12 +3691,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = getBatchJobParametersToMldev(this.apiClient, params);
-      path = formatMap("batches/{name}", body["_url"]);
+      path2 = formatMap("batches/{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -3597,31 +3723,31 @@ var Batches = class extends BaseModule {
    * ```
    */
   async cancel(params) {
-    var _a, _b, _c, _d;
-    let path = "";
+    var _a2, _b, _c, _d;
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = cancelBatchJobParametersToVertex(this.apiClient, params);
-      path = formatMap("batchPredictionJobs/{name}:cancel", body["_url"]);
+      path2 = formatMap("batchPredictionJobs/{name}:cancel", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       await this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       });
     } else {
       const body = cancelBatchJobParametersToMldev(this.apiClient, params);
-      path = formatMap("batches/{name}:cancel", body["_url"]);
+      path2 = formatMap("batches/{name}:cancel", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       await this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -3631,22 +3757,22 @@ var Batches = class extends BaseModule {
     }
   }
   async listInternal(params) {
-    var _a, _b, _c, _d;
+    var _a2, _b, _c, _d;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = listBatchJobsParametersToVertex(params);
-      path = formatMap("batchPredictionJobs", body["_url"]);
+      path2 = formatMap("batchPredictionJobs", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json().then((jsonResponse) => {
@@ -3665,12 +3791,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = listBatchJobsParametersToMldev(params);
-      path = formatMap("batches", body["_url"]);
+      path2 = formatMap("batches", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -3705,22 +3831,22 @@ var Batches = class extends BaseModule {
    * ```
    */
   async delete(params) {
-    var _a, _b, _c, _d;
+    var _a2, _b, _c, _d;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = deleteBatchJobParametersToVertex(this.apiClient, params);
-      path = formatMap("batchPredictionJobs/{name}", body["_url"]);
+      path2 = formatMap("batchPredictionJobs/{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json().then((jsonResponse) => {
@@ -3737,12 +3863,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = deleteBatchJobParametersToMldev(this.apiClient, params);
-      path = formatMap("batches/{name}", body["_url"]);
+      path2 = formatMap("batches/{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -3839,7 +3965,7 @@ function createCachedContentConfigToMldev(fromObject, parentObject) {
   }
   const fromToolConfig = getValueByPath(fromObject, ["toolConfig"]);
   if (parentObject !== void 0 && fromToolConfig != null) {
-    setValueByPath(parentObject, ["toolConfig"], fromToolConfig);
+    setValueByPath(parentObject, ["toolConfig"], toolConfigToMldev$1(fromToolConfig));
   }
   if (getValueByPath(fromObject, ["kmsKeyName"]) !== void 0) {
     throw new Error("kmsKeyName parameter is not supported in Gemini API.");
@@ -3971,11 +4097,47 @@ function fileDataToMldev$3(fromObject) {
   }
   return toObject;
 }
+function functionCallToMldev$3(fromObject) {
+  const toObject = {};
+  const fromId = getValueByPath(fromObject, ["id"]);
+  if (fromId != null) {
+    setValueByPath(toObject, ["id"], fromId);
+  }
+  const fromArgs = getValueByPath(fromObject, ["args"]);
+  if (fromArgs != null) {
+    setValueByPath(toObject, ["args"], fromArgs);
+  }
+  const fromName = getValueByPath(fromObject, ["name"]);
+  if (fromName != null) {
+    setValueByPath(toObject, ["name"], fromName);
+  }
+  if (getValueByPath(fromObject, ["partialArgs"]) !== void 0) {
+    throw new Error("partialArgs parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["willContinue"]) !== void 0) {
+    throw new Error("willContinue parameter is not supported in Gemini API.");
+  }
+  return toObject;
+}
+function functionCallingConfigToMldev$1(fromObject) {
+  const toObject = {};
+  const fromAllowedFunctionNames = getValueByPath(fromObject, [
+    "allowedFunctionNames"
+  ]);
+  if (fromAllowedFunctionNames != null) {
+    setValueByPath(toObject, ["allowedFunctionNames"], fromAllowedFunctionNames);
+  }
+  const fromMode = getValueByPath(fromObject, ["mode"]);
+  if (fromMode != null) {
+    setValueByPath(toObject, ["mode"], fromMode);
+  }
+  if (getValueByPath(fromObject, ["streamFunctionCallArguments"]) !== void 0) {
+    throw new Error("streamFunctionCallArguments parameter is not supported in Gemini API.");
+  }
+  return toObject;
+}
 function functionDeclarationToVertex$2(fromObject) {
   const toObject = {};
-  if (getValueByPath(fromObject, ["behavior"]) !== void 0) {
-    throw new Error("behavior parameter is not supported in Vertex AI.");
-  }
   const fromDescription = getValueByPath(fromObject, ["description"]);
   if (fromDescription != null) {
     setValueByPath(toObject, ["description"], fromDescription);
@@ -4003,6 +4165,9 @@ function functionDeclarationToVertex$2(fromObject) {
   ]);
   if (fromResponseJsonSchema != null) {
     setValueByPath(toObject, ["responseJsonSchema"], fromResponseJsonSchema);
+  }
+  if (getValueByPath(fromObject, ["behavior"]) !== void 0) {
+    throw new Error("behavior parameter is not supported in Vertex AI.");
   }
   return toObject;
 }
@@ -4147,9 +4312,11 @@ function listCachedContentsResponseFromVertex(fromObject) {
 }
 function partToMldev$3(fromObject) {
   const toObject = {};
-  const fromFunctionCall = getValueByPath(fromObject, ["functionCall"]);
-  if (fromFunctionCall != null) {
-    setValueByPath(toObject, ["functionCall"], fromFunctionCall);
+  const fromMediaResolution = getValueByPath(fromObject, [
+    "mediaResolution"
+  ]);
+  if (fromMediaResolution != null) {
+    setValueByPath(toObject, ["mediaResolution"], fromMediaResolution);
   }
   const fromCodeExecutionResult = getValueByPath(fromObject, [
     "codeExecutionResult"
@@ -4166,6 +4333,10 @@ function partToMldev$3(fromObject) {
   const fromFileData = getValueByPath(fromObject, ["fileData"]);
   if (fromFileData != null) {
     setValueByPath(toObject, ["fileData"], fileDataToMldev$3(fromFileData));
+  }
+  const fromFunctionCall = getValueByPath(fromObject, ["functionCall"]);
+  if (fromFunctionCall != null) {
+    setValueByPath(toObject, ["functionCall"], functionCallToMldev$3(fromFunctionCall));
   }
   const fromFunctionResponse = getValueByPath(fromObject, [
     "functionResponse"
@@ -4199,28 +4370,26 @@ function partToMldev$3(fromObject) {
   }
   return toObject;
 }
+function toolConfigToMldev$1(fromObject) {
+  const toObject = {};
+  const fromRetrievalConfig = getValueByPath(fromObject, [
+    "retrievalConfig"
+  ]);
+  if (fromRetrievalConfig != null) {
+    setValueByPath(toObject, ["retrievalConfig"], fromRetrievalConfig);
+  }
+  const fromFunctionCallingConfig = getValueByPath(fromObject, [
+    "functionCallingConfig"
+  ]);
+  if (fromFunctionCallingConfig != null) {
+    setValueByPath(toObject, ["functionCallingConfig"], functionCallingConfigToMldev$1(fromFunctionCallingConfig));
+  }
+  return toObject;
+}
 function toolToMldev$3(fromObject) {
   const toObject = {};
-  const fromFunctionDeclarations = getValueByPath(fromObject, [
-    "functionDeclarations"
-  ]);
-  if (fromFunctionDeclarations != null) {
-    let transformedList = fromFunctionDeclarations;
-    if (Array.isArray(transformedList)) {
-      transformedList = transformedList.map((item) => {
-        return item;
-      });
-    }
-    setValueByPath(toObject, ["functionDeclarations"], transformedList);
-  }
   if (getValueByPath(fromObject, ["retrieval"]) !== void 0) {
     throw new Error("retrieval parameter is not supported in Gemini API.");
-  }
-  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
-    "googleSearchRetrieval"
-  ]);
-  if (fromGoogleSearchRetrieval != null) {
-    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
   }
   const fromComputerUse = getValueByPath(fromObject, ["computerUse"]);
   if (fromComputerUse != null) {
@@ -4239,6 +4408,18 @@ function toolToMldev$3(fromObject) {
   if (getValueByPath(fromObject, ["enterpriseWebSearch"]) !== void 0) {
     throw new Error("enterpriseWebSearch parameter is not supported in Gemini API.");
   }
+  const fromFunctionDeclarations = getValueByPath(fromObject, [
+    "functionDeclarations"
+  ]);
+  if (fromFunctionDeclarations != null) {
+    let transformedList = fromFunctionDeclarations;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return item;
+      });
+    }
+    setValueByPath(toObject, ["functionDeclarations"], transformedList);
+  }
   const fromGoogleMaps = getValueByPath(fromObject, ["googleMaps"]);
   if (fromGoogleMaps != null) {
     setValueByPath(toObject, ["googleMaps"], googleMapsToMldev$3(fromGoogleMaps));
@@ -4246,6 +4427,12 @@ function toolToMldev$3(fromObject) {
   const fromGoogleSearch = getValueByPath(fromObject, ["googleSearch"]);
   if (fromGoogleSearch != null) {
     setValueByPath(toObject, ["googleSearch"], googleSearchToMldev$3(fromGoogleSearch));
+  }
+  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
+    "googleSearchRetrieval"
+  ]);
+  if (fromGoogleSearchRetrieval != null) {
+    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
   }
   const fromUrlContext = getValueByPath(fromObject, ["urlContext"]);
   if (fromUrlContext != null) {
@@ -4255,27 +4442,9 @@ function toolToMldev$3(fromObject) {
 }
 function toolToVertex$2(fromObject) {
   const toObject = {};
-  const fromFunctionDeclarations = getValueByPath(fromObject, [
-    "functionDeclarations"
-  ]);
-  if (fromFunctionDeclarations != null) {
-    let transformedList = fromFunctionDeclarations;
-    if (Array.isArray(transformedList)) {
-      transformedList = transformedList.map((item) => {
-        return functionDeclarationToVertex$2(item);
-      });
-    }
-    setValueByPath(toObject, ["functionDeclarations"], transformedList);
-  }
   const fromRetrieval = getValueByPath(fromObject, ["retrieval"]);
   if (fromRetrieval != null) {
     setValueByPath(toObject, ["retrieval"], fromRetrieval);
-  }
-  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
-    "googleSearchRetrieval"
-  ]);
-  if (fromGoogleSearchRetrieval != null) {
-    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
   }
   const fromComputerUse = getValueByPath(fromObject, ["computerUse"]);
   if (fromComputerUse != null) {
@@ -4296,6 +4465,18 @@ function toolToVertex$2(fromObject) {
   if (fromEnterpriseWebSearch != null) {
     setValueByPath(toObject, ["enterpriseWebSearch"], fromEnterpriseWebSearch);
   }
+  const fromFunctionDeclarations = getValueByPath(fromObject, [
+    "functionDeclarations"
+  ]);
+  if (fromFunctionDeclarations != null) {
+    let transformedList = fromFunctionDeclarations;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return functionDeclarationToVertex$2(item);
+      });
+    }
+    setValueByPath(toObject, ["functionDeclarations"], transformedList);
+  }
   const fromGoogleMaps = getValueByPath(fromObject, ["googleMaps"]);
   if (fromGoogleMaps != null) {
     setValueByPath(toObject, ["googleMaps"], fromGoogleMaps);
@@ -4303,6 +4484,12 @@ function toolToVertex$2(fromObject) {
   const fromGoogleSearch = getValueByPath(fromObject, ["googleSearch"]);
   if (fromGoogleSearch != null) {
     setValueByPath(toObject, ["googleSearch"], fromGoogleSearch);
+  }
+  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
+    "googleSearchRetrieval"
+  ]);
+  if (fromGoogleSearchRetrieval != null) {
+    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
   }
   const fromUrlContext = getValueByPath(fromObject, ["urlContext"]);
   if (fromUrlContext != null) {
@@ -4393,22 +4580,22 @@ var Caches = class extends BaseModule {
    * ```
    */
   async create(params) {
-    var _a, _b, _c, _d;
+    var _a2, _b, _c, _d;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = createCachedContentParametersToVertex(this.apiClient, params);
-      path = formatMap("cachedContents", body["_url"]);
+      path2 = formatMap("cachedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -4418,12 +4605,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = createCachedContentParametersToMldev(this.apiClient, params);
-      path = formatMap("cachedContents", body["_url"]);
+      path2 = formatMap("cachedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -4449,22 +4636,22 @@ var Caches = class extends BaseModule {
    * ```
    */
   async get(params) {
-    var _a, _b, _c, _d;
+    var _a2, _b, _c, _d;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getCachedContentParametersToVertex(this.apiClient, params);
-      path = formatMap("{name}", body["_url"]);
+      path2 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -4474,12 +4661,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = getCachedContentParametersToMldev(this.apiClient, params);
-      path = formatMap("{name}", body["_url"]);
+      path2 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -4505,22 +4692,22 @@ var Caches = class extends BaseModule {
    * ```
    */
   async delete(params) {
-    var _a, _b, _c, _d;
+    var _a2, _b, _c, _d;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = deleteCachedContentParametersToVertex(this.apiClient, params);
-      path = formatMap("{name}", body["_url"]);
+      path2 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json().then((jsonResponse) => {
@@ -4539,12 +4726,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = deleteCachedContentParametersToMldev(this.apiClient, params);
-      path = formatMap("{name}", body["_url"]);
+      path2 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -4582,22 +4769,22 @@ var Caches = class extends BaseModule {
    * ```
    */
   async update(params) {
-    var _a, _b, _c, _d;
+    var _a2, _b, _c, _d;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = updateCachedContentParametersToVertex(this.apiClient, params);
-      path = formatMap("{name}", body["_url"]);
+      path2 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "PATCH",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -4607,12 +4794,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = updateCachedContentParametersToMldev(this.apiClient, params);
-      path = formatMap("{name}", body["_url"]);
+      path2 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "PATCH",
@@ -4627,22 +4814,22 @@ var Caches = class extends BaseModule {
     }
   }
   async listInternal(params) {
-    var _a, _b, _c, _d;
+    var _a2, _b, _c, _d;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = listCachedContentsParametersToVertex(params);
-      path = formatMap("cachedContents", body["_url"]);
+      path2 = formatMap("cachedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json().then((jsonResponse) => {
@@ -4661,12 +4848,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = listCachedContentsParametersToMldev(params);
-      path = formatMap("cachedContents", body["_url"]);
+      path2 = formatMap("cachedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -4690,6 +4877,17 @@ var Caches = class extends BaseModule {
     }
   }
 };
+function __rest(s, e) {
+  var t = {};
+  for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
+    t[p] = s[p];
+  if (s != null && typeof Object.getOwnPropertySymbols === "function")
+    for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
+      if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
+        t[p[i]] = s[p[i]];
+    }
+  return t;
+}
 function __values(o) {
   var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
   if (m) return m.call(o);
@@ -4765,11 +4963,11 @@ function __asyncValues(o) {
   }
 }
 function isValidResponse(response) {
-  var _a;
+  var _a2;
   if (response.candidates == void 0 || response.candidates.length === 0) {
     return false;
   }
-  const content = (_a = response.candidates[0]) === null || _a === void 0 ? void 0 : _a.content;
+  const content = (_a2 = response.candidates[0]) === null || _a2 === void 0 ? void 0 : _a2.content;
   if (content === void 0) {
     return false;
   }
@@ -4896,18 +5094,18 @@ var Chat = class {
    * ```
    */
   async sendMessage(params) {
-    var _a;
+    var _a2;
     await this.sendPromise;
     const inputContent = tContent(params.message);
     const responsePromise = this.modelsModule.generateContent({
       model: this.model,
       contents: this.getHistory(true).concat(inputContent),
-      config: (_a = params.config) !== null && _a !== void 0 ? _a : this.config
+      config: (_a2 = params.config) !== null && _a2 !== void 0 ? _a2 : this.config
     });
     this.sendPromise = (async () => {
-      var _a2, _b, _c;
+      var _a3, _b, _c;
       const response = await responsePromise;
-      const outputContent = (_b = (_a2 = response.candidates) === null || _a2 === void 0 ? void 0 : _a2[0]) === null || _b === void 0 ? void 0 : _b.content;
+      const outputContent = (_b = (_a3 = response.candidates) === null || _a3 === void 0 ? void 0 : _a3[0]) === null || _b === void 0 ? void 0 : _b.content;
       const fullAutomaticFunctionCallingHistory = response.automaticFunctionCallingHistory;
       const index = this.getHistory(true).length;
       let automaticFunctionCallingHistory = [];
@@ -4946,13 +5144,13 @@ var Chat = class {
    * ```
    */
   async sendMessageStream(params) {
-    var _a;
+    var _a2;
     await this.sendPromise;
     const inputContent = tContent(params.message);
     const streamResponse = this.modelsModule.generateContentStream({
       model: this.model,
       contents: this.getHistory(true).concat(inputContent),
-      config: (_a = params.config) !== null && _a !== void 0 ? _a : this.config
+      config: (_a2 = params.config) !== null && _a2 !== void 0 ? _a2 : this.config
     });
     this.sendPromise = streamResponse.then(() => void 0).catch(() => void 0);
     const response = await streamResponse;
@@ -4987,17 +5185,17 @@ var Chat = class {
     return structuredClone(history);
   }
   processStreamResponse(streamResponse, inputContent) {
-    var _a, _b;
     return __asyncGenerator(this, arguments, function* processStreamResponse_1() {
-      var _c, e_1, _d, _e;
+      var _a2, e_1, _b, _c;
+      var _d, _e;
       const outputContent = [];
       try {
-        for (var _f = true, streamResponse_1 = __asyncValues(streamResponse), streamResponse_1_1; streamResponse_1_1 = yield __await(streamResponse_1.next()), _c = streamResponse_1_1.done, !_c; _f = true) {
-          _e = streamResponse_1_1.value;
+        for (var _f = true, streamResponse_1 = __asyncValues(streamResponse), streamResponse_1_1; streamResponse_1_1 = yield __await(streamResponse_1.next()), _a2 = streamResponse_1_1.done, !_a2; _f = true) {
+          _c = streamResponse_1_1.value;
           _f = false;
-          const chunk = _e;
+          const chunk = _c;
           if (isValidResponse(chunk)) {
-            const content = (_b = (_a = chunk.candidates) === null || _a === void 0 ? void 0 : _a[0]) === null || _b === void 0 ? void 0 : _b.content;
+            const content = (_e = (_d = chunk.candidates) === null || _d === void 0 ? void 0 : _d[0]) === null || _e === void 0 ? void 0 : _e.content;
             if (content !== void 0) {
               outputContent.push(content);
             }
@@ -5008,7 +5206,7 @@ var Chat = class {
         e_1 = { error: e_1_1 };
       } finally {
         try {
-          if (!_f && !_c && (_d = streamResponse_1.return)) yield __await(_d.call(streamResponse_1));
+          if (!_f && !_a2 && (_b = streamResponse_1.return)) yield __await(_b.call(streamResponse_1));
         } finally {
           if (e_1) throw e_1.error;
         }
@@ -5086,6 +5284,14 @@ function getFileParametersToMldev(fromObject) {
   }
   return toObject;
 }
+function internalRegisterFilesParametersToMldev(fromObject) {
+  const toObject = {};
+  const fromUris = getValueByPath(fromObject, ["uris"]);
+  if (fromUris != null) {
+    setValueByPath(toObject, ["uris"], fromUris);
+  }
+  return toObject;
+}
 function listFilesConfigToMldev(fromObject, parentObject) {
   const toObject = {};
   const fromPageSize = getValueByPath(fromObject, ["pageSize"]);
@@ -5119,6 +5325,26 @@ function listFilesResponseFromMldev(fromObject) {
   ]);
   if (fromNextPageToken != null) {
     setValueByPath(toObject, ["nextPageToken"], fromNextPageToken);
+  }
+  const fromFiles = getValueByPath(fromObject, ["files"]);
+  if (fromFiles != null) {
+    let transformedList = fromFiles;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return item;
+      });
+    }
+    setValueByPath(toObject, ["files"], transformedList);
+  }
+  return toObject;
+}
+function registerFilesResponseFromMldev(fromObject) {
+  const toObject = {};
+  const fromSdkHttpResponse = getValueByPath(fromObject, [
+    "sdkHttpResponse"
+  ]);
+  if (fromSdkHttpResponse != null) {
+    setValueByPath(toObject, ["sdkHttpResponse"], fromSdkHttpResponse);
   }
   const fromFiles = getValueByPath(fromObject, ["files"]);
   if (fromFiles != null) {
@@ -5210,25 +5436,35 @@ var Files = class extends BaseModule {
   async download(params) {
     await this.apiClient.downloadFile(params);
   }
+  /**
+   * Registers Google Cloud Storage files for use with the API.
+   * This method is only available in Node.js environments.
+   */
+  async registerFiles(params) {
+    throw new Error("registerFiles is only supported in Node.js environments.");
+  }
+  async _registerFiles(params) {
+    return this.registerFilesInternal(params);
+  }
   async listInternal(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = listFilesParametersToMldev(params);
-      path = formatMap("files", body["_url"]);
+      path2 = formatMap("files", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json().then((jsonResponse) => {
@@ -5248,24 +5484,24 @@ var Files = class extends BaseModule {
     }
   }
   async createInternal(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = createFileParametersToMldev(params);
-      path = formatMap("upload/v1beta/files", body["_url"]);
+      path2 = formatMap("upload/v1beta/files", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -5294,24 +5530,24 @@ var Files = class extends BaseModule {
    * ```
    */
   async get(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = getFileParametersToMldev(params);
-      path = formatMap("files/{file}", body["_url"]);
+      path2 = formatMap("files/{file}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -5335,24 +5571,24 @@ var Files = class extends BaseModule {
    * ```
    */
   async delete(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = deleteFileParametersToMldev(params);
-      path = formatMap("files/{file}", body["_url"]);
+      path2 = formatMap("files/{file}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json().then((jsonResponse) => {
@@ -5366,6 +5602,37 @@ var Files = class extends BaseModule {
       return response.then((apiResponse) => {
         const resp = deleteFileResponseFromMldev(apiResponse);
         const typedResp = new DeleteFileResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    }
+  }
+  async registerFilesInternal(params) {
+    var _a2, _b;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      throw new Error("This method is only supported by the Gemini Developer API.");
+    } else {
+      const body = internalRegisterFilesParametersToMldev(params);
+      path2 = formatMap("files:register", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response.then((apiResponse) => {
+        const resp = registerFilesResponseFromMldev(apiResponse);
+        const typedResp = new RegisterFilesResponse();
         Object.assign(typedResp, resp);
         return typedResp;
       });
@@ -5420,11 +5687,30 @@ function fileDataToMldev$2(fromObject) {
   }
   return toObject;
 }
+function functionCallToMldev$2(fromObject) {
+  const toObject = {};
+  const fromId = getValueByPath(fromObject, ["id"]);
+  if (fromId != null) {
+    setValueByPath(toObject, ["id"], fromId);
+  }
+  const fromArgs = getValueByPath(fromObject, ["args"]);
+  if (fromArgs != null) {
+    setValueByPath(toObject, ["args"], fromArgs);
+  }
+  const fromName = getValueByPath(fromObject, ["name"]);
+  if (fromName != null) {
+    setValueByPath(toObject, ["name"], fromName);
+  }
+  if (getValueByPath(fromObject, ["partialArgs"]) !== void 0) {
+    throw new Error("partialArgs parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["willContinue"]) !== void 0) {
+    throw new Error("willContinue parameter is not supported in Gemini API.");
+  }
+  return toObject;
+}
 function functionDeclarationToVertex$1(fromObject) {
   const toObject = {};
-  if (getValueByPath(fromObject, ["behavior"]) !== void 0) {
-    throw new Error("behavior parameter is not supported in Vertex AI.");
-  }
   const fromDescription = getValueByPath(fromObject, ["description"]);
   if (fromDescription != null) {
     setValueByPath(toObject, ["description"], fromDescription);
@@ -5452,6 +5738,9 @@ function functionDeclarationToVertex$1(fromObject) {
   ]);
   if (fromResponseJsonSchema != null) {
     setValueByPath(toObject, ["responseJsonSchema"], fromResponseJsonSchema);
+  }
+  if (getValueByPath(fromObject, ["behavior"]) !== void 0) {
+    throw new Error("behavior parameter is not supported in Vertex AI.");
   }
   return toObject;
 }
@@ -5551,7 +5840,7 @@ function generationConfigToVertex$1(fromObject) {
   }
   const fromSpeechConfig = getValueByPath(fromObject, ["speechConfig"]);
   if (fromSpeechConfig != null) {
-    setValueByPath(toObject, ["speechConfig"], speechConfigToVertex$1(fromSpeechConfig));
+    setValueByPath(toObject, ["speechConfig"], fromSpeechConfig);
   }
   const fromStopSequences = getValueByPath(fromObject, [
     "stopSequences"
@@ -5717,6 +6006,9 @@ function liveConnectConfigToMldev$1(fromObject, parentObject) {
   if (parentObject !== void 0 && fromProactivity != null) {
     setValueByPath(parentObject, ["setup", "proactivity"], fromProactivity);
   }
+  if (getValueByPath(fromObject, ["explicitVadSignal"]) !== void 0) {
+    throw new Error("explicitVadSignal parameter is not supported in Gemini API.");
+  }
   return toObject;
 }
 function liveConnectConfigToVertex(fromObject, parentObject) {
@@ -5763,7 +6055,7 @@ function liveConnectConfigToVertex(fromObject, parentObject) {
   }
   const fromSpeechConfig = getValueByPath(fromObject, ["speechConfig"]);
   if (parentObject !== void 0 && fromSpeechConfig != null) {
-    setValueByPath(parentObject, ["setup", "generationConfig", "speechConfig"], speechConfigToVertex$1(tLiveSpeechConfig(fromSpeechConfig)));
+    setValueByPath(parentObject, ["setup", "generationConfig", "speechConfig"], tLiveSpeechConfig(fromSpeechConfig));
   }
   const fromThinkingConfig = getValueByPath(fromObject, [
     "thinkingConfig"
@@ -5826,6 +6118,12 @@ function liveConnectConfigToVertex(fromObject, parentObject) {
   const fromProactivity = getValueByPath(fromObject, ["proactivity"]);
   if (parentObject !== void 0 && fromProactivity != null) {
     setValueByPath(parentObject, ["setup", "proactivity"], fromProactivity);
+  }
+  const fromExplicitVadSignal = getValueByPath(fromObject, [
+    "explicitVadSignal"
+  ]);
+  if (parentObject !== void 0 && fromExplicitVadSignal != null) {
+    setValueByPath(parentObject, ["setup", "explicitVadSignal"], fromExplicitVadSignal);
   }
   return toObject;
 }
@@ -6003,13 +6301,27 @@ function liveServerMessageFromVertex(fromObject) {
   if (fromSessionResumptionUpdate != null) {
     setValueByPath(toObject, ["sessionResumptionUpdate"], fromSessionResumptionUpdate);
   }
+  const fromVoiceActivityDetectionSignal = getValueByPath(fromObject, [
+    "voiceActivityDetectionSignal"
+  ]);
+  if (fromVoiceActivityDetectionSignal != null) {
+    setValueByPath(toObject, ["voiceActivityDetectionSignal"], fromVoiceActivityDetectionSignal);
+  }
+  const fromVoiceActivity = getValueByPath(fromObject, [
+    "voiceActivity"
+  ]);
+  if (fromVoiceActivity != null) {
+    setValueByPath(toObject, ["voiceActivity"], voiceActivityFromVertex(fromVoiceActivity));
+  }
   return toObject;
 }
 function partToMldev$2(fromObject) {
   const toObject = {};
-  const fromFunctionCall = getValueByPath(fromObject, ["functionCall"]);
-  if (fromFunctionCall != null) {
-    setValueByPath(toObject, ["functionCall"], fromFunctionCall);
+  const fromMediaResolution = getValueByPath(fromObject, [
+    "mediaResolution"
+  ]);
+  if (fromMediaResolution != null) {
+    setValueByPath(toObject, ["mediaResolution"], fromMediaResolution);
   }
   const fromCodeExecutionResult = getValueByPath(fromObject, [
     "codeExecutionResult"
@@ -6026,6 +6338,10 @@ function partToMldev$2(fromObject) {
   const fromFileData = getValueByPath(fromObject, ["fileData"]);
   if (fromFileData != null) {
     setValueByPath(toObject, ["fileData"], fileDataToMldev$2(fromFileData));
+  }
+  const fromFunctionCall = getValueByPath(fromObject, ["functionCall"]);
+  if (fromFunctionCall != null) {
+    setValueByPath(toObject, ["functionCall"], functionCallToMldev$2(fromFunctionCall));
   }
   const fromFunctionResponse = getValueByPath(fromObject, [
     "functionResponse"
@@ -6070,43 +6386,10 @@ function sessionResumptionConfigToMldev$1(fromObject) {
   }
   return toObject;
 }
-function speechConfigToVertex$1(fromObject) {
-  const toObject = {};
-  const fromLanguageCode = getValueByPath(fromObject, ["languageCode"]);
-  if (fromLanguageCode != null) {
-    setValueByPath(toObject, ["languageCode"], fromLanguageCode);
-  }
-  const fromVoiceConfig = getValueByPath(fromObject, ["voiceConfig"]);
-  if (fromVoiceConfig != null) {
-    setValueByPath(toObject, ["voiceConfig"], fromVoiceConfig);
-  }
-  if (getValueByPath(fromObject, ["multiSpeakerVoiceConfig"]) !== void 0) {
-    throw new Error("multiSpeakerVoiceConfig parameter is not supported in Vertex AI.");
-  }
-  return toObject;
-}
 function toolToMldev$2(fromObject) {
   const toObject = {};
-  const fromFunctionDeclarations = getValueByPath(fromObject, [
-    "functionDeclarations"
-  ]);
-  if (fromFunctionDeclarations != null) {
-    let transformedList = fromFunctionDeclarations;
-    if (Array.isArray(transformedList)) {
-      transformedList = transformedList.map((item) => {
-        return item;
-      });
-    }
-    setValueByPath(toObject, ["functionDeclarations"], transformedList);
-  }
   if (getValueByPath(fromObject, ["retrieval"]) !== void 0) {
     throw new Error("retrieval parameter is not supported in Gemini API.");
-  }
-  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
-    "googleSearchRetrieval"
-  ]);
-  if (fromGoogleSearchRetrieval != null) {
-    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
   }
   const fromComputerUse = getValueByPath(fromObject, ["computerUse"]);
   if (fromComputerUse != null) {
@@ -6125,6 +6408,18 @@ function toolToMldev$2(fromObject) {
   if (getValueByPath(fromObject, ["enterpriseWebSearch"]) !== void 0) {
     throw new Error("enterpriseWebSearch parameter is not supported in Gemini API.");
   }
+  const fromFunctionDeclarations = getValueByPath(fromObject, [
+    "functionDeclarations"
+  ]);
+  if (fromFunctionDeclarations != null) {
+    let transformedList = fromFunctionDeclarations;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return item;
+      });
+    }
+    setValueByPath(toObject, ["functionDeclarations"], transformedList);
+  }
   const fromGoogleMaps = getValueByPath(fromObject, ["googleMaps"]);
   if (fromGoogleMaps != null) {
     setValueByPath(toObject, ["googleMaps"], googleMapsToMldev$2(fromGoogleMaps));
@@ -6132,6 +6427,12 @@ function toolToMldev$2(fromObject) {
   const fromGoogleSearch = getValueByPath(fromObject, ["googleSearch"]);
   if (fromGoogleSearch != null) {
     setValueByPath(toObject, ["googleSearch"], googleSearchToMldev$2(fromGoogleSearch));
+  }
+  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
+    "googleSearchRetrieval"
+  ]);
+  if (fromGoogleSearchRetrieval != null) {
+    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
   }
   const fromUrlContext = getValueByPath(fromObject, ["urlContext"]);
   if (fromUrlContext != null) {
@@ -6141,27 +6442,9 @@ function toolToMldev$2(fromObject) {
 }
 function toolToVertex$1(fromObject) {
   const toObject = {};
-  const fromFunctionDeclarations = getValueByPath(fromObject, [
-    "functionDeclarations"
-  ]);
-  if (fromFunctionDeclarations != null) {
-    let transformedList = fromFunctionDeclarations;
-    if (Array.isArray(transformedList)) {
-      transformedList = transformedList.map((item) => {
-        return functionDeclarationToVertex$1(item);
-      });
-    }
-    setValueByPath(toObject, ["functionDeclarations"], transformedList);
-  }
   const fromRetrieval = getValueByPath(fromObject, ["retrieval"]);
   if (fromRetrieval != null) {
     setValueByPath(toObject, ["retrieval"], fromRetrieval);
-  }
-  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
-    "googleSearchRetrieval"
-  ]);
-  if (fromGoogleSearchRetrieval != null) {
-    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
   }
   const fromComputerUse = getValueByPath(fromObject, ["computerUse"]);
   if (fromComputerUse != null) {
@@ -6182,6 +6465,18 @@ function toolToVertex$1(fromObject) {
   if (fromEnterpriseWebSearch != null) {
     setValueByPath(toObject, ["enterpriseWebSearch"], fromEnterpriseWebSearch);
   }
+  const fromFunctionDeclarations = getValueByPath(fromObject, [
+    "functionDeclarations"
+  ]);
+  if (fromFunctionDeclarations != null) {
+    let transformedList = fromFunctionDeclarations;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return functionDeclarationToVertex$1(item);
+      });
+    }
+    setValueByPath(toObject, ["functionDeclarations"], transformedList);
+  }
   const fromGoogleMaps = getValueByPath(fromObject, ["googleMaps"]);
   if (fromGoogleMaps != null) {
     setValueByPath(toObject, ["googleMaps"], fromGoogleMaps);
@@ -6189,6 +6484,12 @@ function toolToVertex$1(fromObject) {
   const fromGoogleSearch = getValueByPath(fromObject, ["googleSearch"]);
   if (fromGoogleSearch != null) {
     setValueByPath(toObject, ["googleSearch"], fromGoogleSearch);
+  }
+  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
+    "googleSearchRetrieval"
+  ]);
+  if (fromGoogleSearchRetrieval != null) {
+    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
   }
   const fromUrlContext = getValueByPath(fromObject, ["urlContext"]);
   if (fromUrlContext != null) {
@@ -6288,7 +6589,15 @@ function usageMetadataFromVertex(fromObject) {
   }
   return toObject;
 }
-function blobToMldev$1(fromObject) {
+function voiceActivityFromVertex(fromObject) {
+  const toObject = {};
+  const fromVoiceActivityType = getValueByPath(fromObject, ["type"]);
+  if (fromVoiceActivityType != null) {
+    setValueByPath(toObject, ["voiceActivityType"], fromVoiceActivityType);
+  }
+  return toObject;
+}
+function blobToMldev$1(fromObject, _rootObject) {
   const toObject = {};
   const fromData = getValueByPath(fromObject, ["data"]);
   if (fromData != null) {
@@ -6303,7 +6612,7 @@ function blobToMldev$1(fromObject) {
   }
   return toObject;
 }
-function candidateFromMldev(fromObject) {
+function candidateFromMldev(fromObject, rootObject) {
   const toObject = {};
   const fromContent = getValueByPath(fromObject, ["content"]);
   if (fromContent != null) {
@@ -6363,7 +6672,7 @@ function candidateFromMldev(fromObject) {
   }
   return toObject;
 }
-function citationMetadataFromMldev(fromObject) {
+function citationMetadataFromMldev(fromObject, _rootObject) {
   const toObject = {};
   const fromCitations = getValueByPath(fromObject, ["citationSources"]);
   if (fromCitations != null) {
@@ -6377,7 +6686,7 @@ function citationMetadataFromMldev(fromObject) {
   }
   return toObject;
 }
-function computeTokensParametersToVertex(apiClient, fromObject) {
+function computeTokensParametersToVertex(apiClient, fromObject, _rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -6395,7 +6704,7 @@ function computeTokensParametersToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function computeTokensResponseFromVertex(fromObject) {
+function computeTokensResponseFromVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -6415,7 +6724,7 @@ function computeTokensResponseFromVertex(fromObject) {
   }
   return toObject;
 }
-function contentEmbeddingFromVertex(fromObject) {
+function contentEmbeddingFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromValues = getValueByPath(fromObject, ["values"]);
   if (fromValues != null) {
@@ -6427,7 +6736,7 @@ function contentEmbeddingFromVertex(fromObject) {
   }
   return toObject;
 }
-function contentEmbeddingStatisticsFromVertex(fromObject) {
+function contentEmbeddingStatisticsFromVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromTruncated = getValueByPath(fromObject, ["truncated"]);
   if (fromTruncated != null) {
@@ -6439,7 +6748,7 @@ function contentEmbeddingStatisticsFromVertex(fromObject) {
   }
   return toObject;
 }
-function contentToMldev$1(fromObject) {
+function contentToMldev$1(fromObject, rootObject) {
   const toObject = {};
   const fromParts = getValueByPath(fromObject, ["parts"]);
   if (fromParts != null) {
@@ -6457,7 +6766,7 @@ function contentToMldev$1(fromObject) {
   }
   return toObject;
 }
-function controlReferenceConfigToVertex(fromObject) {
+function controlReferenceConfigToVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromControlType = getValueByPath(fromObject, ["controlType"]);
   if (fromControlType != null) {
@@ -6471,7 +6780,7 @@ function controlReferenceConfigToVertex(fromObject) {
   }
   return toObject;
 }
-function countTokensConfigToMldev(fromObject) {
+function countTokensConfigToMldev(fromObject, _rootObject) {
   const toObject = {};
   if (getValueByPath(fromObject, ["systemInstruction"]) !== void 0) {
     throw new Error("systemInstruction parameter is not supported in Gemini API.");
@@ -6484,7 +6793,7 @@ function countTokensConfigToMldev(fromObject) {
   }
   return toObject;
 }
-function countTokensConfigToVertex(fromObject, parentObject) {
+function countTokensConfigToVertex(fromObject, parentObject, rootObject) {
   const toObject = {};
   const fromSystemInstruction = getValueByPath(fromObject, [
     "systemInstruction"
@@ -6510,7 +6819,7 @@ function countTokensConfigToVertex(fromObject, parentObject) {
   }
   return toObject;
 }
-function countTokensParametersToMldev(apiClient, fromObject) {
+function countTokensParametersToMldev(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -6532,7 +6841,7 @@ function countTokensParametersToMldev(apiClient, fromObject) {
   }
   return toObject;
 }
-function countTokensParametersToVertex(apiClient, fromObject) {
+function countTokensParametersToVertex(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -6554,7 +6863,7 @@ function countTokensParametersToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function countTokensResponseFromMldev(fromObject) {
+function countTokensResponseFromMldev(fromObject, _rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -6574,7 +6883,7 @@ function countTokensResponseFromMldev(fromObject) {
   }
   return toObject;
 }
-function countTokensResponseFromVertex(fromObject) {
+function countTokensResponseFromVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -6588,7 +6897,7 @@ function countTokensResponseFromVertex(fromObject) {
   }
   return toObject;
 }
-function deleteModelParametersToMldev(apiClient, fromObject) {
+function deleteModelParametersToMldev(apiClient, fromObject, _rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -6596,7 +6905,7 @@ function deleteModelParametersToMldev(apiClient, fromObject) {
   }
   return toObject;
 }
-function deleteModelParametersToVertex(apiClient, fromObject) {
+function deleteModelParametersToVertex(apiClient, fromObject, _rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -6604,7 +6913,7 @@ function deleteModelParametersToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function deleteModelResponseFromMldev(fromObject) {
+function deleteModelResponseFromMldev(fromObject, _rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -6614,7 +6923,7 @@ function deleteModelResponseFromMldev(fromObject) {
   }
   return toObject;
 }
-function deleteModelResponseFromVertex(fromObject) {
+function deleteModelResponseFromVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -6624,7 +6933,7 @@ function deleteModelResponseFromVertex(fromObject) {
   }
   return toObject;
 }
-function editImageConfigToVertex(fromObject, parentObject) {
+function editImageConfigToVertex(fromObject, parentObject, _rootObject) {
   const toObject = {};
   const fromOutputGcsUri = getValueByPath(fromObject, ["outputGcsUri"]);
   if (parentObject !== void 0 && fromOutputGcsUri != null) {
@@ -6714,7 +7023,7 @@ function editImageConfigToVertex(fromObject, parentObject) {
   }
   return toObject;
 }
-function editImageParametersInternalToVertex(apiClient, fromObject) {
+function editImageParametersInternalToVertex(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -6742,7 +7051,7 @@ function editImageParametersInternalToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function editImageResponseFromVertex(fromObject) {
+function editImageResponseFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -6764,7 +7073,7 @@ function editImageResponseFromVertex(fromObject) {
   }
   return toObject;
 }
-function embedContentConfigToMldev(fromObject, parentObject) {
+function embedContentConfigToMldev(fromObject, parentObject, _rootObject) {
   const toObject = {};
   const fromTaskType = getValueByPath(fromObject, ["taskType"]);
   if (parentObject !== void 0 && fromTaskType != null) {
@@ -6788,7 +7097,7 @@ function embedContentConfigToMldev(fromObject, parentObject) {
   }
   return toObject;
 }
-function embedContentConfigToVertex(fromObject, parentObject) {
+function embedContentConfigToVertex(fromObject, parentObject, _rootObject) {
   const toObject = {};
   const fromTaskType = getValueByPath(fromObject, ["taskType"]);
   if (parentObject !== void 0 && fromTaskType != null) {
@@ -6814,7 +7123,7 @@ function embedContentConfigToVertex(fromObject, parentObject) {
   }
   return toObject;
 }
-function embedContentParametersToMldev(apiClient, fromObject) {
+function embedContentParametersToMldev(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -6840,7 +7149,7 @@ function embedContentParametersToMldev(apiClient, fromObject) {
   }
   return toObject;
 }
-function embedContentParametersToVertex(apiClient, fromObject) {
+function embedContentParametersToVertex(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -6862,7 +7171,7 @@ function embedContentParametersToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function embedContentResponseFromMldev(fromObject) {
+function embedContentResponseFromMldev(fromObject, _rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -6886,7 +7195,7 @@ function embedContentResponseFromMldev(fromObject) {
   }
   return toObject;
 }
-function embedContentResponseFromVertex(fromObject) {
+function embedContentResponseFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -6913,7 +7222,7 @@ function embedContentResponseFromVertex(fromObject) {
   }
   return toObject;
 }
-function endpointFromVertex(fromObject) {
+function endpointFromVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromName = getValueByPath(fromObject, ["endpoint"]);
   if (fromName != null) {
@@ -6927,7 +7236,7 @@ function endpointFromVertex(fromObject) {
   }
   return toObject;
 }
-function fileDataToMldev$1(fromObject) {
+function fileDataToMldev$1(fromObject, _rootObject) {
   const toObject = {};
   if (getValueByPath(fromObject, ["displayName"]) !== void 0) {
     throw new Error("displayName parameter is not supported in Gemini API.");
@@ -6942,11 +7251,47 @@ function fileDataToMldev$1(fromObject) {
   }
   return toObject;
 }
-function functionDeclarationToVertex(fromObject) {
+function functionCallToMldev$1(fromObject, _rootObject) {
   const toObject = {};
-  if (getValueByPath(fromObject, ["behavior"]) !== void 0) {
-    throw new Error("behavior parameter is not supported in Vertex AI.");
+  const fromId = getValueByPath(fromObject, ["id"]);
+  if (fromId != null) {
+    setValueByPath(toObject, ["id"], fromId);
   }
+  const fromArgs = getValueByPath(fromObject, ["args"]);
+  if (fromArgs != null) {
+    setValueByPath(toObject, ["args"], fromArgs);
+  }
+  const fromName = getValueByPath(fromObject, ["name"]);
+  if (fromName != null) {
+    setValueByPath(toObject, ["name"], fromName);
+  }
+  if (getValueByPath(fromObject, ["partialArgs"]) !== void 0) {
+    throw new Error("partialArgs parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["willContinue"]) !== void 0) {
+    throw new Error("willContinue parameter is not supported in Gemini API.");
+  }
+  return toObject;
+}
+function functionCallingConfigToMldev(fromObject, _rootObject) {
+  const toObject = {};
+  const fromAllowedFunctionNames = getValueByPath(fromObject, [
+    "allowedFunctionNames"
+  ]);
+  if (fromAllowedFunctionNames != null) {
+    setValueByPath(toObject, ["allowedFunctionNames"], fromAllowedFunctionNames);
+  }
+  const fromMode = getValueByPath(fromObject, ["mode"]);
+  if (fromMode != null) {
+    setValueByPath(toObject, ["mode"], fromMode);
+  }
+  if (getValueByPath(fromObject, ["streamFunctionCallArguments"]) !== void 0) {
+    throw new Error("streamFunctionCallArguments parameter is not supported in Gemini API.");
+  }
+  return toObject;
+}
+function functionDeclarationToVertex(fromObject, _rootObject) {
+  const toObject = {};
   const fromDescription = getValueByPath(fromObject, ["description"]);
   if (fromDescription != null) {
     setValueByPath(toObject, ["description"], fromDescription);
@@ -6975,9 +7320,12 @@ function functionDeclarationToVertex(fromObject) {
   if (fromResponseJsonSchema != null) {
     setValueByPath(toObject, ["responseJsonSchema"], fromResponseJsonSchema);
   }
+  if (getValueByPath(fromObject, ["behavior"]) !== void 0) {
+    throw new Error("behavior parameter is not supported in Vertex AI.");
+  }
   return toObject;
 }
-function generateContentConfigToMldev(apiClient, fromObject, parentObject) {
+function generateContentConfigToMldev(apiClient, fromObject, parentObject, rootObject) {
   const toObject = {};
   const fromSystemInstruction = getValueByPath(fromObject, [
     "systemInstruction"
@@ -7089,7 +7437,7 @@ function generateContentConfigToMldev(apiClient, fromObject, parentObject) {
   }
   const fromToolConfig = getValueByPath(fromObject, ["toolConfig"]);
   if (parentObject !== void 0 && fromToolConfig != null) {
-    setValueByPath(parentObject, ["toolConfig"], fromToolConfig);
+    setValueByPath(parentObject, ["toolConfig"], toolConfigToMldev(fromToolConfig));
   }
   if (getValueByPath(fromObject, ["labels"]) !== void 0) {
     throw new Error("labels parameter is not supported in Gemini API.");
@@ -7127,11 +7475,20 @@ function generateContentConfigToMldev(apiClient, fromObject, parentObject) {
   }
   const fromImageConfig = getValueByPath(fromObject, ["imageConfig"]);
   if (fromImageConfig != null) {
-    setValueByPath(toObject, ["imageConfig"], fromImageConfig);
+    setValueByPath(toObject, ["imageConfig"], imageConfigToMldev(fromImageConfig));
+  }
+  const fromEnableEnhancedCivicAnswers = getValueByPath(fromObject, [
+    "enableEnhancedCivicAnswers"
+  ]);
+  if (fromEnableEnhancedCivicAnswers != null) {
+    setValueByPath(toObject, ["enableEnhancedCivicAnswers"], fromEnableEnhancedCivicAnswers);
+  }
+  if (getValueByPath(fromObject, ["modelArmorConfig"]) !== void 0) {
+    throw new Error("modelArmorConfig parameter is not supported in Gemini API.");
   }
   return toObject;
 }
-function generateContentConfigToVertex(apiClient, fromObject, parentObject) {
+function generateContentConfigToVertex(apiClient, fromObject, parentObject, rootObject) {
   const toObject = {};
   const fromSystemInstruction = getValueByPath(fromObject, [
     "systemInstruction"
@@ -7275,7 +7632,7 @@ function generateContentConfigToVertex(apiClient, fromObject, parentObject) {
   }
   const fromSpeechConfig = getValueByPath(fromObject, ["speechConfig"]);
   if (fromSpeechConfig != null) {
-    setValueByPath(toObject, ["speechConfig"], speechConfigToVertex(tSpeechConfig(fromSpeechConfig)));
+    setValueByPath(toObject, ["speechConfig"], tSpeechConfig(fromSpeechConfig));
   }
   const fromAudioTimestamp = getValueByPath(fromObject, [
     "audioTimestamp"
@@ -7291,11 +7648,20 @@ function generateContentConfigToVertex(apiClient, fromObject, parentObject) {
   }
   const fromImageConfig = getValueByPath(fromObject, ["imageConfig"]);
   if (fromImageConfig != null) {
-    setValueByPath(toObject, ["imageConfig"], fromImageConfig);
+    setValueByPath(toObject, ["imageConfig"], imageConfigToVertex(fromImageConfig));
+  }
+  if (getValueByPath(fromObject, ["enableEnhancedCivicAnswers"]) !== void 0) {
+    throw new Error("enableEnhancedCivicAnswers parameter is not supported in Vertex AI.");
+  }
+  const fromModelArmorConfig = getValueByPath(fromObject, [
+    "modelArmorConfig"
+  ]);
+  if (parentObject !== void 0 && fromModelArmorConfig != null) {
+    setValueByPath(parentObject, ["modelArmorConfig"], fromModelArmorConfig);
   }
   return toObject;
 }
-function generateContentParametersToMldev(apiClient, fromObject) {
+function generateContentParametersToMldev(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -7317,7 +7683,7 @@ function generateContentParametersToMldev(apiClient, fromObject) {
   }
   return toObject;
 }
-function generateContentParametersToVertex(apiClient, fromObject) {
+function generateContentParametersToVertex(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -7339,7 +7705,7 @@ function generateContentParametersToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function generateContentResponseFromMldev(fromObject) {
+function generateContentResponseFromMldev(fromObject, rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -7379,7 +7745,7 @@ function generateContentResponseFromMldev(fromObject) {
   }
   return toObject;
 }
-function generateContentResponseFromVertex(fromObject) {
+function generateContentResponseFromVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -7423,7 +7789,7 @@ function generateContentResponseFromVertex(fromObject) {
   }
   return toObject;
 }
-function generateImagesConfigToMldev(fromObject, parentObject) {
+function generateImagesConfigToMldev(fromObject, parentObject, _rootObject) {
   const toObject = {};
   if (getValueByPath(fromObject, ["outputGcsUri"]) !== void 0) {
     throw new Error("outputGcsUri parameter is not supported in Gemini API.");
@@ -7505,7 +7871,7 @@ function generateImagesConfigToMldev(fromObject, parentObject) {
   }
   return toObject;
 }
-function generateImagesConfigToVertex(fromObject, parentObject) {
+function generateImagesConfigToVertex(fromObject, parentObject, _rootObject) {
   const toObject = {};
   const fromOutputGcsUri = getValueByPath(fromObject, ["outputGcsUri"]);
   if (parentObject !== void 0 && fromOutputGcsUri != null) {
@@ -7597,7 +7963,7 @@ function generateImagesConfigToVertex(fromObject, parentObject) {
   }
   return toObject;
 }
-function generateImagesParametersToMldev(apiClient, fromObject) {
+function generateImagesParametersToMldev(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -7613,7 +7979,7 @@ function generateImagesParametersToMldev(apiClient, fromObject) {
   }
   return toObject;
 }
-function generateImagesParametersToVertex(apiClient, fromObject) {
+function generateImagesParametersToVertex(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -7629,7 +7995,7 @@ function generateImagesParametersToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function generateImagesResponseFromMldev(fromObject) {
+function generateImagesResponseFromMldev(fromObject, rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -7657,7 +8023,7 @@ function generateImagesResponseFromMldev(fromObject) {
   }
   return toObject;
 }
-function generateImagesResponseFromVertex(fromObject) {
+function generateImagesResponseFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -7685,7 +8051,7 @@ function generateImagesResponseFromVertex(fromObject) {
   }
   return toObject;
 }
-function generateVideosConfigToMldev(fromObject, parentObject) {
+function generateVideosConfigToMldev(fromObject, parentObject, rootObject) {
   const toObject = {};
   const fromNumberOfVideos = getValueByPath(fromObject, [
     "numberOfVideos"
@@ -7764,7 +8130,7 @@ function generateVideosConfigToMldev(fromObject, parentObject) {
   }
   return toObject;
 }
-function generateVideosConfigToVertex(fromObject, parentObject) {
+function generateVideosConfigToVertex(fromObject, parentObject, rootObject) {
   const toObject = {};
   const fromNumberOfVideos = getValueByPath(fromObject, [
     "numberOfVideos"
@@ -7854,7 +8220,7 @@ function generateVideosConfigToVertex(fromObject, parentObject) {
   }
   return toObject;
 }
-function generateVideosOperationFromMldev(fromObject) {
+function generateVideosOperationFromMldev(fromObject, rootObject) {
   const toObject = {};
   const fromName = getValueByPath(fromObject, ["name"]);
   if (fromName != null) {
@@ -7881,7 +8247,7 @@ function generateVideosOperationFromMldev(fromObject) {
   }
   return toObject;
 }
-function generateVideosOperationFromVertex(fromObject) {
+function generateVideosOperationFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromName = getValueByPath(fromObject, ["name"]);
   if (fromName != null) {
@@ -7905,7 +8271,7 @@ function generateVideosOperationFromVertex(fromObject) {
   }
   return toObject;
 }
-function generateVideosParametersToMldev(apiClient, fromObject) {
+function generateVideosParametersToMldev(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -7933,7 +8299,7 @@ function generateVideosParametersToMldev(apiClient, fromObject) {
   }
   return toObject;
 }
-function generateVideosParametersToVertex(apiClient, fromObject) {
+function generateVideosParametersToVertex(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -7961,7 +8327,7 @@ function generateVideosParametersToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function generateVideosResponseFromMldev(fromObject) {
+function generateVideosResponseFromMldev(fromObject, rootObject) {
   const toObject = {};
   const fromGeneratedVideos = getValueByPath(fromObject, [
     "generatedSamples"
@@ -7989,7 +8355,7 @@ function generateVideosResponseFromMldev(fromObject) {
   }
   return toObject;
 }
-function generateVideosResponseFromVertex(fromObject) {
+function generateVideosResponseFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromGeneratedVideos = getValueByPath(fromObject, ["videos"]);
   if (fromGeneratedVideos != null) {
@@ -8015,7 +8381,7 @@ function generateVideosResponseFromVertex(fromObject) {
   }
   return toObject;
 }
-function generateVideosSourceToMldev(fromObject, parentObject) {
+function generateVideosSourceToMldev(fromObject, parentObject, rootObject) {
   const toObject = {};
   const fromPrompt = getValueByPath(fromObject, ["prompt"]);
   if (parentObject !== void 0 && fromPrompt != null) {
@@ -8031,7 +8397,7 @@ function generateVideosSourceToMldev(fromObject, parentObject) {
   }
   return toObject;
 }
-function generateVideosSourceToVertex(fromObject, parentObject) {
+function generateVideosSourceToVertex(fromObject, parentObject, rootObject) {
   const toObject = {};
   const fromPrompt = getValueByPath(fromObject, ["prompt"]);
   if (parentObject !== void 0 && fromPrompt != null) {
@@ -8047,7 +8413,7 @@ function generateVideosSourceToVertex(fromObject, parentObject) {
   }
   return toObject;
 }
-function generatedImageFromMldev(fromObject) {
+function generatedImageFromMldev(fromObject, rootObject) {
   const toObject = {};
   const fromImage = getValueByPath(fromObject, ["_self"]);
   if (fromImage != null) {
@@ -8065,7 +8431,7 @@ function generatedImageFromMldev(fromObject) {
   }
   return toObject;
 }
-function generatedImageFromVertex(fromObject) {
+function generatedImageFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromImage = getValueByPath(fromObject, ["_self"]);
   if (fromImage != null) {
@@ -8087,7 +8453,7 @@ function generatedImageFromVertex(fromObject) {
   }
   return toObject;
 }
-function generatedImageMaskFromVertex(fromObject) {
+function generatedImageMaskFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromMask = getValueByPath(fromObject, ["_self"]);
   if (fromMask != null) {
@@ -8105,7 +8471,7 @@ function generatedImageMaskFromVertex(fromObject) {
   }
   return toObject;
 }
-function generatedVideoFromMldev(fromObject) {
+function generatedVideoFromMldev(fromObject, rootObject) {
   const toObject = {};
   const fromVideo = getValueByPath(fromObject, ["video"]);
   if (fromVideo != null) {
@@ -8113,7 +8479,7 @@ function generatedVideoFromMldev(fromObject) {
   }
   return toObject;
 }
-function generatedVideoFromVertex(fromObject) {
+function generatedVideoFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromVideo = getValueByPath(fromObject, ["_self"]);
   if (fromVideo != null) {
@@ -8121,7 +8487,7 @@ function generatedVideoFromVertex(fromObject) {
   }
   return toObject;
 }
-function generationConfigToVertex(fromObject) {
+function generationConfigToVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromModelSelectionConfig = getValueByPath(fromObject, [
     "modelSelectionConfig"
@@ -8217,7 +8583,7 @@ function generationConfigToVertex(fromObject) {
   }
   const fromSpeechConfig = getValueByPath(fromObject, ["speechConfig"]);
   if (fromSpeechConfig != null) {
-    setValueByPath(toObject, ["speechConfig"], speechConfigToVertex(fromSpeechConfig));
+    setValueByPath(toObject, ["speechConfig"], fromSpeechConfig);
   }
   const fromStopSequences = getValueByPath(fromObject, [
     "stopSequences"
@@ -8248,7 +8614,7 @@ function generationConfigToVertex(fromObject) {
   }
   return toObject;
 }
-function getModelParametersToMldev(apiClient, fromObject) {
+function getModelParametersToMldev(apiClient, fromObject, _rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -8256,7 +8622,7 @@ function getModelParametersToMldev(apiClient, fromObject) {
   }
   return toObject;
 }
-function getModelParametersToVertex(apiClient, fromObject) {
+function getModelParametersToVertex(apiClient, fromObject, _rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -8264,7 +8630,7 @@ function getModelParametersToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function googleMapsToMldev$1(fromObject) {
+function googleMapsToMldev$1(fromObject, _rootObject) {
   const toObject = {};
   if (getValueByPath(fromObject, ["authConfig"]) !== void 0) {
     throw new Error("authConfig parameter is not supported in Gemini API.");
@@ -8275,7 +8641,7 @@ function googleMapsToMldev$1(fromObject) {
   }
   return toObject;
 }
-function googleSearchToMldev$1(fromObject) {
+function googleSearchToMldev$1(fromObject, _rootObject) {
   const toObject = {};
   if (getValueByPath(fromObject, ["excludeDomains"]) !== void 0) {
     throw new Error("excludeDomains parameter is not supported in Gemini API.");
@@ -8291,7 +8657,58 @@ function googleSearchToMldev$1(fromObject) {
   }
   return toObject;
 }
-function imageFromMldev(fromObject) {
+function imageConfigToMldev(fromObject, _rootObject) {
+  const toObject = {};
+  const fromAspectRatio = getValueByPath(fromObject, ["aspectRatio"]);
+  if (fromAspectRatio != null) {
+    setValueByPath(toObject, ["aspectRatio"], fromAspectRatio);
+  }
+  const fromImageSize = getValueByPath(fromObject, ["imageSize"]);
+  if (fromImageSize != null) {
+    setValueByPath(toObject, ["imageSize"], fromImageSize);
+  }
+  if (getValueByPath(fromObject, ["personGeneration"]) !== void 0) {
+    throw new Error("personGeneration parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["outputMimeType"]) !== void 0) {
+    throw new Error("outputMimeType parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["outputCompressionQuality"]) !== void 0) {
+    throw new Error("outputCompressionQuality parameter is not supported in Gemini API.");
+  }
+  return toObject;
+}
+function imageConfigToVertex(fromObject, _rootObject) {
+  const toObject = {};
+  const fromAspectRatio = getValueByPath(fromObject, ["aspectRatio"]);
+  if (fromAspectRatio != null) {
+    setValueByPath(toObject, ["aspectRatio"], fromAspectRatio);
+  }
+  const fromImageSize = getValueByPath(fromObject, ["imageSize"]);
+  if (fromImageSize != null) {
+    setValueByPath(toObject, ["imageSize"], fromImageSize);
+  }
+  const fromPersonGeneration = getValueByPath(fromObject, [
+    "personGeneration"
+  ]);
+  if (fromPersonGeneration != null) {
+    setValueByPath(toObject, ["personGeneration"], fromPersonGeneration);
+  }
+  const fromOutputMimeType = getValueByPath(fromObject, [
+    "outputMimeType"
+  ]);
+  if (fromOutputMimeType != null) {
+    setValueByPath(toObject, ["imageOutputOptions", "mimeType"], fromOutputMimeType);
+  }
+  const fromOutputCompressionQuality = getValueByPath(fromObject, [
+    "outputCompressionQuality"
+  ]);
+  if (fromOutputCompressionQuality != null) {
+    setValueByPath(toObject, ["imageOutputOptions", "compressionQuality"], fromOutputCompressionQuality);
+  }
+  return toObject;
+}
+function imageFromMldev(fromObject, _rootObject) {
   const toObject = {};
   const fromImageBytes = getValueByPath(fromObject, [
     "bytesBase64Encoded"
@@ -8305,7 +8722,7 @@ function imageFromMldev(fromObject) {
   }
   return toObject;
 }
-function imageFromVertex(fromObject) {
+function imageFromVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromGcsUri = getValueByPath(fromObject, ["gcsUri"]);
   if (fromGcsUri != null) {
@@ -8323,7 +8740,7 @@ function imageFromVertex(fromObject) {
   }
   return toObject;
 }
-function imageToMldev(fromObject) {
+function imageToMldev(fromObject, _rootObject) {
   const toObject = {};
   if (getValueByPath(fromObject, ["gcsUri"]) !== void 0) {
     throw new Error("gcsUri parameter is not supported in Gemini API.");
@@ -8338,7 +8755,7 @@ function imageToMldev(fromObject) {
   }
   return toObject;
 }
-function imageToVertex(fromObject) {
+function imageToVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromGcsUri = getValueByPath(fromObject, ["gcsUri"]);
   if (fromGcsUri != null) {
@@ -8354,7 +8771,7 @@ function imageToVertex(fromObject) {
   }
   return toObject;
 }
-function listModelsConfigToMldev(apiClient, fromObject, parentObject) {
+function listModelsConfigToMldev(apiClient, fromObject, parentObject, _rootObject) {
   const toObject = {};
   const fromPageSize = getValueByPath(fromObject, ["pageSize"]);
   if (parentObject !== void 0 && fromPageSize != null) {
@@ -8374,7 +8791,7 @@ function listModelsConfigToMldev(apiClient, fromObject, parentObject) {
   }
   return toObject;
 }
-function listModelsConfigToVertex(apiClient, fromObject, parentObject) {
+function listModelsConfigToVertex(apiClient, fromObject, parentObject, _rootObject) {
   const toObject = {};
   const fromPageSize = getValueByPath(fromObject, ["pageSize"]);
   if (parentObject !== void 0 && fromPageSize != null) {
@@ -8394,7 +8811,7 @@ function listModelsConfigToVertex(apiClient, fromObject, parentObject) {
   }
   return toObject;
 }
-function listModelsParametersToMldev(apiClient, fromObject) {
+function listModelsParametersToMldev(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromConfig = getValueByPath(fromObject, ["config"]);
   if (fromConfig != null) {
@@ -8402,7 +8819,7 @@ function listModelsParametersToMldev(apiClient, fromObject) {
   }
   return toObject;
 }
-function listModelsParametersToVertex(apiClient, fromObject) {
+function listModelsParametersToVertex(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromConfig = getValueByPath(fromObject, ["config"]);
   if (fromConfig != null) {
@@ -8410,7 +8827,7 @@ function listModelsParametersToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function listModelsResponseFromMldev(fromObject) {
+function listModelsResponseFromMldev(fromObject, rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -8436,7 +8853,7 @@ function listModelsResponseFromMldev(fromObject) {
   }
   return toObject;
 }
-function listModelsResponseFromVertex(fromObject) {
+function listModelsResponseFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -8462,7 +8879,7 @@ function listModelsResponseFromVertex(fromObject) {
   }
   return toObject;
 }
-function maskReferenceConfigToVertex(fromObject) {
+function maskReferenceConfigToVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromMaskMode = getValueByPath(fromObject, ["maskMode"]);
   if (fromMaskMode != null) {
@@ -8480,7 +8897,7 @@ function maskReferenceConfigToVertex(fromObject) {
   }
   return toObject;
 }
-function modelFromMldev(fromObject) {
+function modelFromMldev(fromObject, rootObject) {
   const toObject = {};
   const fromName = getValueByPath(fromObject, ["name"]);
   if (fromName != null) {
@@ -8544,7 +8961,7 @@ function modelFromMldev(fromObject) {
   }
   return toObject;
 }
-function modelFromVertex(fromObject) {
+function modelFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromName = getValueByPath(fromObject, ["name"]);
   if (fromName != null) {
@@ -8598,11 +9015,13 @@ function modelFromVertex(fromObject) {
   }
   return toObject;
 }
-function partToMldev$1(fromObject) {
+function partToMldev$1(fromObject, rootObject) {
   const toObject = {};
-  const fromFunctionCall = getValueByPath(fromObject, ["functionCall"]);
-  if (fromFunctionCall != null) {
-    setValueByPath(toObject, ["functionCall"], fromFunctionCall);
+  const fromMediaResolution = getValueByPath(fromObject, [
+    "mediaResolution"
+  ]);
+  if (fromMediaResolution != null) {
+    setValueByPath(toObject, ["mediaResolution"], fromMediaResolution);
   }
   const fromCodeExecutionResult = getValueByPath(fromObject, [
     "codeExecutionResult"
@@ -8619,6 +9038,10 @@ function partToMldev$1(fromObject) {
   const fromFileData = getValueByPath(fromObject, ["fileData"]);
   if (fromFileData != null) {
     setValueByPath(toObject, ["fileData"], fileDataToMldev$1(fromFileData));
+  }
+  const fromFunctionCall = getValueByPath(fromObject, ["functionCall"]);
+  if (fromFunctionCall != null) {
+    setValueByPath(toObject, ["functionCall"], functionCallToMldev$1(fromFunctionCall));
   }
   const fromFunctionResponse = getValueByPath(fromObject, [
     "functionResponse"
@@ -8652,7 +9075,7 @@ function partToMldev$1(fromObject) {
   }
   return toObject;
 }
-function productImageToVertex(fromObject) {
+function productImageToVertex(fromObject, rootObject) {
   const toObject = {};
   const fromProductImage = getValueByPath(fromObject, ["productImage"]);
   if (fromProductImage != null) {
@@ -8660,7 +9083,7 @@ function productImageToVertex(fromObject) {
   }
   return toObject;
 }
-function recontextImageConfigToVertex(fromObject, parentObject) {
+function recontextImageConfigToVertex(fromObject, parentObject, _rootObject) {
   const toObject = {};
   const fromNumberOfImages = getValueByPath(fromObject, [
     "numberOfImages"
@@ -8720,7 +9143,7 @@ function recontextImageConfigToVertex(fromObject, parentObject) {
   }
   return toObject;
 }
-function recontextImageParametersToVertex(apiClient, fromObject) {
+function recontextImageParametersToVertex(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -8736,7 +9159,7 @@ function recontextImageParametersToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function recontextImageResponseFromVertex(fromObject) {
+function recontextImageResponseFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromGeneratedImages = getValueByPath(fromObject, [
     "predictions"
@@ -8752,7 +9175,7 @@ function recontextImageResponseFromVertex(fromObject) {
   }
   return toObject;
 }
-function recontextImageSourceToVertex(fromObject, parentObject) {
+function recontextImageSourceToVertex(fromObject, parentObject, rootObject) {
   const toObject = {};
   const fromPrompt = getValueByPath(fromObject, ["prompt"]);
   if (parentObject !== void 0 && fromPrompt != null) {
@@ -8776,7 +9199,7 @@ function recontextImageSourceToVertex(fromObject, parentObject) {
   }
   return toObject;
 }
-function referenceImageAPIInternalToVertex(fromObject) {
+function referenceImageAPIInternalToVertex(fromObject, rootObject) {
   const toObject = {};
   const fromReferenceImage = getValueByPath(fromObject, [
     "referenceImage"
@@ -8820,7 +9243,7 @@ function referenceImageAPIInternalToVertex(fromObject) {
   }
   return toObject;
 }
-function safetyAttributesFromMldev(fromObject) {
+function safetyAttributesFromMldev(fromObject, _rootObject) {
   const toObject = {};
   const fromCategories = getValueByPath(fromObject, [
     "safetyAttributes",
@@ -8842,7 +9265,7 @@ function safetyAttributesFromMldev(fromObject) {
   }
   return toObject;
 }
-function safetyAttributesFromVertex(fromObject) {
+function safetyAttributesFromVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromCategories = getValueByPath(fromObject, [
     "safetyAttributes",
@@ -8864,7 +9287,7 @@ function safetyAttributesFromVertex(fromObject) {
   }
   return toObject;
 }
-function safetySettingToMldev(fromObject) {
+function safetySettingToMldev(fromObject, _rootObject) {
   const toObject = {};
   const fromCategory = getValueByPath(fromObject, ["category"]);
   if (fromCategory != null) {
@@ -8879,7 +9302,7 @@ function safetySettingToMldev(fromObject) {
   }
   return toObject;
 }
-function scribbleImageToVertex(fromObject) {
+function scribbleImageToVertex(fromObject, rootObject) {
   const toObject = {};
   const fromImage = getValueByPath(fromObject, ["image"]);
   if (fromImage != null) {
@@ -8887,7 +9310,7 @@ function scribbleImageToVertex(fromObject) {
   }
   return toObject;
 }
-function segmentImageConfigToVertex(fromObject, parentObject) {
+function segmentImageConfigToVertex(fromObject, parentObject, _rootObject) {
   const toObject = {};
   const fromMode = getValueByPath(fromObject, ["mode"]);
   if (parentObject !== void 0 && fromMode != null) {
@@ -8921,7 +9344,7 @@ function segmentImageConfigToVertex(fromObject, parentObject) {
   }
   return toObject;
 }
-function segmentImageParametersToVertex(apiClient, fromObject) {
+function segmentImageParametersToVertex(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -8937,7 +9360,7 @@ function segmentImageParametersToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function segmentImageResponseFromVertex(fromObject) {
+function segmentImageResponseFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromGeneratedMasks = getValueByPath(fromObject, ["predictions"]);
   if (fromGeneratedMasks != null) {
@@ -8951,7 +9374,7 @@ function segmentImageResponseFromVertex(fromObject) {
   }
   return toObject;
 }
-function segmentImageSourceToVertex(fromObject, parentObject) {
+function segmentImageSourceToVertex(fromObject, parentObject, rootObject) {
   const toObject = {};
   const fromPrompt = getValueByPath(fromObject, ["prompt"]);
   if (parentObject !== void 0 && fromPrompt != null) {
@@ -8969,43 +9392,26 @@ function segmentImageSourceToVertex(fromObject, parentObject) {
   }
   return toObject;
 }
-function speechConfigToVertex(fromObject) {
+function toolConfigToMldev(fromObject, rootObject) {
   const toObject = {};
-  const fromLanguageCode = getValueByPath(fromObject, ["languageCode"]);
-  if (fromLanguageCode != null) {
-    setValueByPath(toObject, ["languageCode"], fromLanguageCode);
+  const fromRetrievalConfig = getValueByPath(fromObject, [
+    "retrievalConfig"
+  ]);
+  if (fromRetrievalConfig != null) {
+    setValueByPath(toObject, ["retrievalConfig"], fromRetrievalConfig);
   }
-  const fromVoiceConfig = getValueByPath(fromObject, ["voiceConfig"]);
-  if (fromVoiceConfig != null) {
-    setValueByPath(toObject, ["voiceConfig"], fromVoiceConfig);
-  }
-  if (getValueByPath(fromObject, ["multiSpeakerVoiceConfig"]) !== void 0) {
-    throw new Error("multiSpeakerVoiceConfig parameter is not supported in Vertex AI.");
+  const fromFunctionCallingConfig = getValueByPath(fromObject, [
+    "functionCallingConfig"
+  ]);
+  if (fromFunctionCallingConfig != null) {
+    setValueByPath(toObject, ["functionCallingConfig"], functionCallingConfigToMldev(fromFunctionCallingConfig));
   }
   return toObject;
 }
-function toolToMldev$1(fromObject) {
+function toolToMldev$1(fromObject, rootObject) {
   const toObject = {};
-  const fromFunctionDeclarations = getValueByPath(fromObject, [
-    "functionDeclarations"
-  ]);
-  if (fromFunctionDeclarations != null) {
-    let transformedList = fromFunctionDeclarations;
-    if (Array.isArray(transformedList)) {
-      transformedList = transformedList.map((item) => {
-        return item;
-      });
-    }
-    setValueByPath(toObject, ["functionDeclarations"], transformedList);
-  }
   if (getValueByPath(fromObject, ["retrieval"]) !== void 0) {
     throw new Error("retrieval parameter is not supported in Gemini API.");
-  }
-  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
-    "googleSearchRetrieval"
-  ]);
-  if (fromGoogleSearchRetrieval != null) {
-    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
   }
   const fromComputerUse = getValueByPath(fromObject, ["computerUse"]);
   if (fromComputerUse != null) {
@@ -9024,6 +9430,18 @@ function toolToMldev$1(fromObject) {
   if (getValueByPath(fromObject, ["enterpriseWebSearch"]) !== void 0) {
     throw new Error("enterpriseWebSearch parameter is not supported in Gemini API.");
   }
+  const fromFunctionDeclarations = getValueByPath(fromObject, [
+    "functionDeclarations"
+  ]);
+  if (fromFunctionDeclarations != null) {
+    let transformedList = fromFunctionDeclarations;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return item;
+      });
+    }
+    setValueByPath(toObject, ["functionDeclarations"], transformedList);
+  }
   const fromGoogleMaps = getValueByPath(fromObject, ["googleMaps"]);
   if (fromGoogleMaps != null) {
     setValueByPath(toObject, ["googleMaps"], googleMapsToMldev$1(fromGoogleMaps));
@@ -9032,35 +9450,23 @@ function toolToMldev$1(fromObject) {
   if (fromGoogleSearch != null) {
     setValueByPath(toObject, ["googleSearch"], googleSearchToMldev$1(fromGoogleSearch));
   }
+  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
+    "googleSearchRetrieval"
+  ]);
+  if (fromGoogleSearchRetrieval != null) {
+    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
+  }
   const fromUrlContext = getValueByPath(fromObject, ["urlContext"]);
   if (fromUrlContext != null) {
     setValueByPath(toObject, ["urlContext"], fromUrlContext);
   }
   return toObject;
 }
-function toolToVertex(fromObject) {
+function toolToVertex(fromObject, rootObject) {
   const toObject = {};
-  const fromFunctionDeclarations = getValueByPath(fromObject, [
-    "functionDeclarations"
-  ]);
-  if (fromFunctionDeclarations != null) {
-    let transformedList = fromFunctionDeclarations;
-    if (Array.isArray(transformedList)) {
-      transformedList = transformedList.map((item) => {
-        return functionDeclarationToVertex(item);
-      });
-    }
-    setValueByPath(toObject, ["functionDeclarations"], transformedList);
-  }
   const fromRetrieval = getValueByPath(fromObject, ["retrieval"]);
   if (fromRetrieval != null) {
     setValueByPath(toObject, ["retrieval"], fromRetrieval);
-  }
-  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
-    "googleSearchRetrieval"
-  ]);
-  if (fromGoogleSearchRetrieval != null) {
-    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
   }
   const fromComputerUse = getValueByPath(fromObject, ["computerUse"]);
   if (fromComputerUse != null) {
@@ -9081,6 +9487,18 @@ function toolToVertex(fromObject) {
   if (fromEnterpriseWebSearch != null) {
     setValueByPath(toObject, ["enterpriseWebSearch"], fromEnterpriseWebSearch);
   }
+  const fromFunctionDeclarations = getValueByPath(fromObject, [
+    "functionDeclarations"
+  ]);
+  if (fromFunctionDeclarations != null) {
+    let transformedList = fromFunctionDeclarations;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return functionDeclarationToVertex(item);
+      });
+    }
+    setValueByPath(toObject, ["functionDeclarations"], transformedList);
+  }
   const fromGoogleMaps = getValueByPath(fromObject, ["googleMaps"]);
   if (fromGoogleMaps != null) {
     setValueByPath(toObject, ["googleMaps"], fromGoogleMaps);
@@ -9089,13 +9507,19 @@ function toolToVertex(fromObject) {
   if (fromGoogleSearch != null) {
     setValueByPath(toObject, ["googleSearch"], fromGoogleSearch);
   }
+  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
+    "googleSearchRetrieval"
+  ]);
+  if (fromGoogleSearchRetrieval != null) {
+    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
+  }
   const fromUrlContext = getValueByPath(fromObject, ["urlContext"]);
   if (fromUrlContext != null) {
     setValueByPath(toObject, ["urlContext"], fromUrlContext);
   }
   return toObject;
 }
-function tunedModelInfoFromMldev(fromObject) {
+function tunedModelInfoFromMldev(fromObject, _rootObject) {
   const toObject = {};
   const fromBaseModel = getValueByPath(fromObject, ["baseModel"]);
   if (fromBaseModel != null) {
@@ -9111,7 +9535,7 @@ function tunedModelInfoFromMldev(fromObject) {
   }
   return toObject;
 }
-function tunedModelInfoFromVertex(fromObject) {
+function tunedModelInfoFromVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromBaseModel = getValueByPath(fromObject, [
     "labels",
@@ -9130,7 +9554,7 @@ function tunedModelInfoFromVertex(fromObject) {
   }
   return toObject;
 }
-function updateModelConfigToMldev(fromObject, parentObject) {
+function updateModelConfigToMldev(fromObject, parentObject, _rootObject) {
   const toObject = {};
   const fromDisplayName = getValueByPath(fromObject, ["displayName"]);
   if (parentObject !== void 0 && fromDisplayName != null) {
@@ -9148,7 +9572,7 @@ function updateModelConfigToMldev(fromObject, parentObject) {
   }
   return toObject;
 }
-function updateModelConfigToVertex(fromObject, parentObject) {
+function updateModelConfigToVertex(fromObject, parentObject, _rootObject) {
   const toObject = {};
   const fromDisplayName = getValueByPath(fromObject, ["displayName"]);
   if (parentObject !== void 0 && fromDisplayName != null) {
@@ -9166,7 +9590,7 @@ function updateModelConfigToVertex(fromObject, parentObject) {
   }
   return toObject;
 }
-function updateModelParametersToMldev(apiClient, fromObject) {
+function updateModelParametersToMldev(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -9178,7 +9602,7 @@ function updateModelParametersToMldev(apiClient, fromObject) {
   }
   return toObject;
 }
-function updateModelParametersToVertex(apiClient, fromObject) {
+function updateModelParametersToVertex(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -9190,7 +9614,7 @@ function updateModelParametersToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function upscaleImageAPIConfigInternalToVertex(fromObject, parentObject) {
+function upscaleImageAPIConfigInternalToVertex(fromObject, parentObject, _rootObject) {
   const toObject = {};
   const fromOutputGcsUri = getValueByPath(fromObject, ["outputGcsUri"]);
   if (parentObject !== void 0 && fromOutputGcsUri != null) {
@@ -9254,7 +9678,7 @@ function upscaleImageAPIConfigInternalToVertex(fromObject, parentObject) {
   }
   return toObject;
 }
-function upscaleImageAPIParametersInternalToVertex(apiClient, fromObject) {
+function upscaleImageAPIParametersInternalToVertex(apiClient, fromObject, rootObject) {
   const toObject = {};
   const fromModel = getValueByPath(fromObject, ["model"]);
   if (fromModel != null) {
@@ -9276,7 +9700,7 @@ function upscaleImageAPIParametersInternalToVertex(apiClient, fromObject) {
   }
   return toObject;
 }
-function upscaleImageResponseFromVertex(fromObject) {
+function upscaleImageResponseFromVertex(fromObject, rootObject) {
   const toObject = {};
   const fromSdkHttpResponse = getValueByPath(fromObject, [
     "sdkHttpResponse"
@@ -9298,7 +9722,7 @@ function upscaleImageResponseFromVertex(fromObject) {
   }
   return toObject;
 }
-function videoFromMldev(fromObject) {
+function videoFromMldev(fromObject, _rootObject) {
   const toObject = {};
   const fromUri = getValueByPath(fromObject, ["uri"]);
   if (fromUri != null) {
@@ -9314,7 +9738,7 @@ function videoFromMldev(fromObject) {
   }
   return toObject;
 }
-function videoFromVertex(fromObject) {
+function videoFromVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromUri = getValueByPath(fromObject, ["gcsUri"]);
   if (fromUri != null) {
@@ -9332,7 +9756,7 @@ function videoFromVertex(fromObject) {
   }
   return toObject;
 }
-function videoGenerationMaskToVertex(fromObject) {
+function videoGenerationMaskToVertex(fromObject, rootObject) {
   const toObject = {};
   const fromImage = getValueByPath(fromObject, ["image"]);
   if (fromImage != null) {
@@ -9344,7 +9768,7 @@ function videoGenerationMaskToVertex(fromObject) {
   }
   return toObject;
 }
-function videoGenerationReferenceImageToMldev(fromObject) {
+function videoGenerationReferenceImageToMldev(fromObject, rootObject) {
   const toObject = {};
   const fromImage = getValueByPath(fromObject, ["image"]);
   if (fromImage != null) {
@@ -9358,7 +9782,7 @@ function videoGenerationReferenceImageToMldev(fromObject) {
   }
   return toObject;
 }
-function videoGenerationReferenceImageToVertex(fromObject) {
+function videoGenerationReferenceImageToVertex(fromObject, rootObject) {
   const toObject = {};
   const fromImage = getValueByPath(fromObject, ["image"]);
   if (fromImage != null) {
@@ -9372,7 +9796,7 @@ function videoGenerationReferenceImageToVertex(fromObject) {
   }
   return toObject;
 }
-function videoToMldev(fromObject) {
+function videoToMldev(fromObject, _rootObject) {
   const toObject = {};
   const fromUri = getValueByPath(fromObject, ["uri"]);
   if (fromUri != null) {
@@ -9388,7 +9812,7 @@ function videoToMldev(fromObject) {
   }
   return toObject;
 }
-function videoToVertex(fromObject) {
+function videoToVertex(fromObject, _rootObject) {
   const toObject = {};
   const fromUri = getValueByPath(fromObject, ["uri"]);
   if (fromUri != null) {
@@ -9404,3258 +9828,6 @@ function videoToVertex(fromObject) {
   }
   return toObject;
 }
-var CONTENT_TYPE_HEADER = "Content-Type";
-var SERVER_TIMEOUT_HEADER = "X-Server-Timeout";
-var USER_AGENT_HEADER = "User-Agent";
-var GOOGLE_API_CLIENT_HEADER = "x-goog-api-client";
-var SDK_VERSION = "1.29.1";
-var LIBRARY_LABEL = `google-genai-sdk/${SDK_VERSION}`;
-var VERTEX_AI_API_DEFAULT_VERSION = "v1beta1";
-var GOOGLE_AI_API_DEFAULT_VERSION = "v1beta";
-var responseLineRE = /^\s*data: (.*)(?:\n\n|\r\r|\r\n\r\n)/;
-var ApiClient = class {
-  constructor(opts) {
-    var _a, _b;
-    this.clientOptions = Object.assign(Object.assign({}, opts), { project: opts.project, location: opts.location, apiKey: opts.apiKey, vertexai: opts.vertexai });
-    const initHttpOptions = {};
-    if (this.clientOptions.vertexai) {
-      initHttpOptions.apiVersion = (_a = this.clientOptions.apiVersion) !== null && _a !== void 0 ? _a : VERTEX_AI_API_DEFAULT_VERSION;
-      initHttpOptions.baseUrl = this.baseUrlFromProjectLocation();
-      this.normalizeAuthParameters();
-    } else {
-      initHttpOptions.apiVersion = (_b = this.clientOptions.apiVersion) !== null && _b !== void 0 ? _b : GOOGLE_AI_API_DEFAULT_VERSION;
-      initHttpOptions.baseUrl = `https://generativelanguage.googleapis.com/`;
-    }
-    initHttpOptions.headers = this.getDefaultHeaders();
-    this.clientOptions.httpOptions = initHttpOptions;
-    if (opts.httpOptions) {
-      this.clientOptions.httpOptions = this.patchHttpOptions(initHttpOptions, opts.httpOptions);
-    }
-  }
-  /**
-   * Determines the base URL for Vertex AI based on project and location.
-   * Uses the global endpoint if location is 'global' or if project/location
-   * are not specified (implying API key usage).
-   * @private
-   */
-  baseUrlFromProjectLocation() {
-    if (this.clientOptions.project && this.clientOptions.location && this.clientOptions.location !== "global") {
-      return `https://${this.clientOptions.location}-aiplatform.googleapis.com/`;
-    }
-    return `https://aiplatform.googleapis.com/`;
-  }
-  /**
-   * Normalizes authentication parameters for Vertex AI.
-   * If project and location are provided, API key is cleared.
-   * If project and location are not provided (implying API key usage),
-   * project and location are cleared.
-   * @private
-   */
-  normalizeAuthParameters() {
-    if (this.clientOptions.project && this.clientOptions.location) {
-      this.clientOptions.apiKey = void 0;
-      return;
-    }
-    this.clientOptions.project = void 0;
-    this.clientOptions.location = void 0;
-  }
-  isVertexAI() {
-    var _a;
-    return (_a = this.clientOptions.vertexai) !== null && _a !== void 0 ? _a : false;
-  }
-  getProject() {
-    return this.clientOptions.project;
-  }
-  getLocation() {
-    return this.clientOptions.location;
-  }
-  getApiVersion() {
-    if (this.clientOptions.httpOptions && this.clientOptions.httpOptions.apiVersion !== void 0) {
-      return this.clientOptions.httpOptions.apiVersion;
-    }
-    throw new Error("API version is not set.");
-  }
-  getBaseUrl() {
-    if (this.clientOptions.httpOptions && this.clientOptions.httpOptions.baseUrl !== void 0) {
-      return this.clientOptions.httpOptions.baseUrl;
-    }
-    throw new Error("Base URL is not set.");
-  }
-  getRequestUrl() {
-    return this.getRequestUrlInternal(this.clientOptions.httpOptions);
-  }
-  getHeaders() {
-    if (this.clientOptions.httpOptions && this.clientOptions.httpOptions.headers !== void 0) {
-      return this.clientOptions.httpOptions.headers;
-    } else {
-      throw new Error("Headers are not set.");
-    }
-  }
-  getRequestUrlInternal(httpOptions) {
-    if (!httpOptions || httpOptions.baseUrl === void 0 || httpOptions.apiVersion === void 0) {
-      throw new Error("HTTP options are not correctly set.");
-    }
-    const baseUrl = httpOptions.baseUrl.endsWith("/") ? httpOptions.baseUrl.slice(0, -1) : httpOptions.baseUrl;
-    const urlElement = [baseUrl];
-    if (httpOptions.apiVersion && httpOptions.apiVersion !== "") {
-      urlElement.push(httpOptions.apiVersion);
-    }
-    return urlElement.join("/");
-  }
-  getBaseResourcePath() {
-    return `projects/${this.clientOptions.project}/locations/${this.clientOptions.location}`;
-  }
-  getApiKey() {
-    return this.clientOptions.apiKey;
-  }
-  getWebsocketBaseUrl() {
-    const baseUrl = this.getBaseUrl();
-    const urlParts = new URL(baseUrl);
-    urlParts.protocol = urlParts.protocol == "http:" ? "ws" : "wss";
-    return urlParts.toString();
-  }
-  setBaseUrl(url) {
-    if (this.clientOptions.httpOptions) {
-      this.clientOptions.httpOptions.baseUrl = url;
-    } else {
-      throw new Error("HTTP options are not correctly set.");
-    }
-  }
-  constructUrl(path, httpOptions, prependProjectLocation) {
-    const urlElement = [this.getRequestUrlInternal(httpOptions)];
-    if (prependProjectLocation) {
-      urlElement.push(this.getBaseResourcePath());
-    }
-    if (path !== "") {
-      urlElement.push(path);
-    }
-    const url = new URL(`${urlElement.join("/")}`);
-    return url;
-  }
-  shouldPrependVertexProjectPath(request) {
-    if (this.clientOptions.apiKey) {
-      return false;
-    }
-    if (!this.clientOptions.vertexai) {
-      return false;
-    }
-    if (request.path.startsWith("projects/")) {
-      return false;
-    }
-    if (request.httpMethod === "GET" && request.path.startsWith("publishers/google/models")) {
-      return false;
-    }
-    return true;
-  }
-  async request(request) {
-    let patchedHttpOptions = this.clientOptions.httpOptions;
-    if (request.httpOptions) {
-      patchedHttpOptions = this.patchHttpOptions(this.clientOptions.httpOptions, request.httpOptions);
-    }
-    const prependProjectLocation = this.shouldPrependVertexProjectPath(request);
-    const url = this.constructUrl(request.path, patchedHttpOptions, prependProjectLocation);
-    if (request.queryParams) {
-      for (const [key, value] of Object.entries(request.queryParams)) {
-        url.searchParams.append(key, String(value));
-      }
-    }
-    let requestInit = {};
-    if (request.httpMethod === "GET") {
-      if (request.body && request.body !== "{}") {
-        throw new Error("Request body should be empty for GET request, but got non empty request body");
-      }
-    } else {
-      requestInit.body = request.body;
-    }
-    requestInit = await this.includeExtraHttpOptionsToRequestInit(requestInit, patchedHttpOptions, url.toString(), request.abortSignal);
-    return this.unaryApiCall(url, requestInit, request.httpMethod);
-  }
-  patchHttpOptions(baseHttpOptions, requestHttpOptions) {
-    const patchedHttpOptions = JSON.parse(JSON.stringify(baseHttpOptions));
-    for (const [key, value] of Object.entries(requestHttpOptions)) {
-      if (typeof value === "object") {
-        patchedHttpOptions[key] = Object.assign(Object.assign({}, patchedHttpOptions[key]), value);
-      } else if (value !== void 0) {
-        patchedHttpOptions[key] = value;
-      }
-    }
-    return patchedHttpOptions;
-  }
-  async requestStream(request) {
-    let patchedHttpOptions = this.clientOptions.httpOptions;
-    if (request.httpOptions) {
-      patchedHttpOptions = this.patchHttpOptions(this.clientOptions.httpOptions, request.httpOptions);
-    }
-    const prependProjectLocation = this.shouldPrependVertexProjectPath(request);
-    const url = this.constructUrl(request.path, patchedHttpOptions, prependProjectLocation);
-    if (!url.searchParams.has("alt") || url.searchParams.get("alt") !== "sse") {
-      url.searchParams.set("alt", "sse");
-    }
-    let requestInit = {};
-    requestInit.body = request.body;
-    requestInit = await this.includeExtraHttpOptionsToRequestInit(requestInit, patchedHttpOptions, url.toString(), request.abortSignal);
-    return this.streamApiCall(url, requestInit, request.httpMethod);
-  }
-  async includeExtraHttpOptionsToRequestInit(requestInit, httpOptions, url, abortSignal) {
-    if (httpOptions && httpOptions.timeout || abortSignal) {
-      const abortController = new AbortController();
-      const signal = abortController.signal;
-      if (httpOptions.timeout && (httpOptions === null || httpOptions === void 0 ? void 0 : httpOptions.timeout) > 0) {
-        const timeoutHandle = setTimeout(() => abortController.abort(), httpOptions.timeout);
-        if (timeoutHandle && typeof timeoutHandle.unref === "function") {
-          timeoutHandle.unref();
-        }
-      }
-      if (abortSignal) {
-        abortSignal.addEventListener("abort", () => {
-          abortController.abort();
-        });
-      }
-      requestInit.signal = signal;
-    }
-    if (httpOptions && httpOptions.extraBody !== null) {
-      includeExtraBodyToRequestInit(requestInit, httpOptions.extraBody);
-    }
-    requestInit.headers = await this.getHeadersInternal(httpOptions, url);
-    return requestInit;
-  }
-  async unaryApiCall(url, requestInit, httpMethod) {
-    return this.apiCall(url.toString(), Object.assign(Object.assign({}, requestInit), { method: httpMethod })).then(async (response) => {
-      await throwErrorIfNotOK(response);
-      return new HttpResponse(response);
-    }).catch((e) => {
-      if (e instanceof Error) {
-        throw e;
-      } else {
-        throw new Error(JSON.stringify(e));
-      }
-    });
-  }
-  async streamApiCall(url, requestInit, httpMethod) {
-    return this.apiCall(url.toString(), Object.assign(Object.assign({}, requestInit), { method: httpMethod })).then(async (response) => {
-      await throwErrorIfNotOK(response);
-      return this.processStreamResponse(response);
-    }).catch((e) => {
-      if (e instanceof Error) {
-        throw e;
-      } else {
-        throw new Error(JSON.stringify(e));
-      }
-    });
-  }
-  processStreamResponse(response) {
-    var _a;
-    return __asyncGenerator(this, arguments, function* processStreamResponse_1() {
-      const reader = (_a = response === null || response === void 0 ? void 0 : response.body) === null || _a === void 0 ? void 0 : _a.getReader();
-      const decoder = new TextDecoder("utf-8");
-      if (!reader) {
-        throw new Error("Response body is empty");
-      }
-      try {
-        let buffer = "";
-        while (true) {
-          const { done, value } = yield __await(reader.read());
-          if (done) {
-            if (buffer.trim().length > 0) {
-              throw new Error("Incomplete JSON segment at the end");
-            }
-            break;
-          }
-          const chunkString = decoder.decode(value, { stream: true });
-          try {
-            const chunkJson = JSON.parse(chunkString);
-            if ("error" in chunkJson) {
-              const errorJson = JSON.parse(JSON.stringify(chunkJson["error"]));
-              const status = errorJson["status"];
-              const code = errorJson["code"];
-              const errorMessage = `got status: ${status}. ${JSON.stringify(chunkJson)}`;
-              if (code >= 400 && code < 600) {
-                const apiError = new ApiError({
-                  message: errorMessage,
-                  status: code
-                });
-                throw apiError;
-              }
-            }
-          } catch (e) {
-            const error = e;
-            if (error.name === "ApiError") {
-              throw e;
-            }
-          }
-          buffer += chunkString;
-          let match = buffer.match(responseLineRE);
-          while (match) {
-            const processedChunkString = match[1];
-            try {
-              const partialResponse = new Response(processedChunkString, {
-                headers: response === null || response === void 0 ? void 0 : response.headers,
-                status: response === null || response === void 0 ? void 0 : response.status,
-                statusText: response === null || response === void 0 ? void 0 : response.statusText
-              });
-              yield yield __await(new HttpResponse(partialResponse));
-              buffer = buffer.slice(match[0].length);
-              match = buffer.match(responseLineRE);
-            } catch (e) {
-              throw new Error(`exception parsing stream chunk ${processedChunkString}. ${e}`);
-            }
-          }
-        }
-      } finally {
-        reader.releaseLock();
-      }
-    });
-  }
-  async apiCall(url, requestInit) {
-    return fetch(url, requestInit).catch((e) => {
-      throw new Error(`exception ${e} sending request`);
-    });
-  }
-  getDefaultHeaders() {
-    const headers = {};
-    const versionHeaderValue = LIBRARY_LABEL + " " + this.clientOptions.userAgentExtra;
-    headers[USER_AGENT_HEADER] = versionHeaderValue;
-    headers[GOOGLE_API_CLIENT_HEADER] = versionHeaderValue;
-    headers[CONTENT_TYPE_HEADER] = "application/json";
-    return headers;
-  }
-  async getHeadersInternal(httpOptions, url) {
-    const headers = new Headers();
-    if (httpOptions && httpOptions.headers) {
-      for (const [key, value] of Object.entries(httpOptions.headers)) {
-        headers.append(key, value);
-      }
-      if (httpOptions.timeout && httpOptions.timeout > 0) {
-        headers.append(SERVER_TIMEOUT_HEADER, String(Math.ceil(httpOptions.timeout / 1e3)));
-      }
-    }
-    await this.clientOptions.auth.addAuthHeaders(headers, url);
-    return headers;
-  }
-  getFileName(file) {
-    var _a;
-    let fileName = "";
-    if (typeof file === "string") {
-      fileName = file.replace(/[/\\]+$/, "");
-      fileName = (_a = fileName.split(/[/\\]/).pop()) !== null && _a !== void 0 ? _a : "";
-    }
-    return fileName;
-  }
-  /**
-   * Uploads a file asynchronously using Gemini API only, this is not supported
-   * in Vertex AI.
-   *
-   * @param file The string path to the file to be uploaded or a Blob object.
-   * @param config Optional parameters specified in the `UploadFileConfig`
-   *     interface. @see {@link types.UploadFileConfig}
-   * @return A promise that resolves to a `File` object.
-   * @throws An error if called on a Vertex AI client.
-   * @throws An error if the `mimeType` is not provided and can not be inferred,
-   */
-  async uploadFile(file, config) {
-    var _a;
-    const fileToUpload = {};
-    if (config != null) {
-      fileToUpload.mimeType = config.mimeType;
-      fileToUpload.name = config.name;
-      fileToUpload.displayName = config.displayName;
-    }
-    if (fileToUpload.name && !fileToUpload.name.startsWith("files/")) {
-      fileToUpload.name = `files/${fileToUpload.name}`;
-    }
-    const uploader = this.clientOptions.uploader;
-    const fileStat = await uploader.stat(file);
-    fileToUpload.sizeBytes = String(fileStat.size);
-    const mimeType = (_a = config === null || config === void 0 ? void 0 : config.mimeType) !== null && _a !== void 0 ? _a : fileStat.type;
-    if (mimeType === void 0 || mimeType === "") {
-      throw new Error("Can not determine mimeType. Please provide mimeType in the config.");
-    }
-    fileToUpload.mimeType = mimeType;
-    const body = {
-      file: fileToUpload
-    };
-    const fileName = this.getFileName(file);
-    const path = formatMap("upload/v1beta/files", body["_url"]);
-    const uploadUrl = await this.fetchUploadUrl(path, fileToUpload.sizeBytes, fileToUpload.mimeType, fileName, body, config === null || config === void 0 ? void 0 : config.httpOptions);
-    return uploader.upload(file, uploadUrl, this);
-  }
-  /**
-   * Uploads a file to a given file search store asynchronously using Gemini API only, this is not supported
-   * in Vertex AI.
-   *
-   * @param fileSearchStoreName The name of the file search store to upload the file to.
-   * @param file The string path to the file to be uploaded or a Blob object.
-   * @param config Optional parameters specified in the `UploadFileConfig`
-   *     interface. @see {@link UploadFileConfig}
-   * @return A promise that resolves to a `File` object.
-   * @throws An error if called on a Vertex AI client.
-   * @throws An error if the `mimeType` is not provided and can not be inferred,
-   */
-  async uploadFileToFileSearchStore(fileSearchStoreName, file, config) {
-    var _a;
-    const uploader = this.clientOptions.uploader;
-    const fileStat = await uploader.stat(file);
-    const sizeBytes = String(fileStat.size);
-    const mimeType = (_a = config === null || config === void 0 ? void 0 : config.mimeType) !== null && _a !== void 0 ? _a : fileStat.type;
-    if (mimeType === void 0 || mimeType === "") {
-      throw new Error("Can not determine mimeType. Please provide mimeType in the config.");
-    }
-    const path = `upload/v1beta/${fileSearchStoreName}:uploadToFileSearchStore`;
-    const fileName = this.getFileName(file);
-    const body = {};
-    if (config === null || config === void 0 ? void 0 : config.customMetadata) {
-      body["customMetadata"] = config.customMetadata;
-    }
-    if (config === null || config === void 0 ? void 0 : config.chunkingConfig) {
-      body["chunkingConfig"] = config.chunkingConfig;
-    }
-    const uploadUrl = await this.fetchUploadUrl(path, sizeBytes, mimeType, fileName, body, config === null || config === void 0 ? void 0 : config.httpOptions);
-    return uploader.uploadToFileSearchStore(file, uploadUrl, this);
-  }
-  /**
-   * Downloads a file asynchronously to the specified path.
-   *
-   * @params params - The parameters for the download request, see {@link
-   * types.DownloadFileParameters}
-   */
-  async downloadFile(params) {
-    const downloader = this.clientOptions.downloader;
-    await downloader.download(params, this);
-  }
-  async fetchUploadUrl(path, sizeBytes, mimeType, fileName, body, configHttpOptions) {
-    var _a;
-    let httpOptions = {};
-    if (configHttpOptions) {
-      httpOptions = configHttpOptions;
-    } else {
-      httpOptions = {
-        apiVersion: "",
-        headers: Object.assign({ "Content-Type": "application/json", "X-Goog-Upload-Protocol": "resumable", "X-Goog-Upload-Command": "start", "X-Goog-Upload-Header-Content-Length": `${sizeBytes}`, "X-Goog-Upload-Header-Content-Type": `${mimeType}` }, fileName ? { "X-Goog-Upload-File-Name": fileName } : {})
-      };
-    }
-    const httpResponse = await this.request({
-      path,
-      body: JSON.stringify(body),
-      httpMethod: "POST",
-      httpOptions
-    });
-    if (!httpResponse || !(httpResponse === null || httpResponse === void 0 ? void 0 : httpResponse.headers)) {
-      throw new Error("Server did not return an HttpResponse or the returned HttpResponse did not have headers.");
-    }
-    const uploadUrl = (_a = httpResponse === null || httpResponse === void 0 ? void 0 : httpResponse.headers) === null || _a === void 0 ? void 0 : _a["x-goog-upload-url"];
-    if (uploadUrl === void 0) {
-      throw new Error("Failed to get upload url. Server did not return the x-google-upload-url in the headers");
-    }
-    return uploadUrl;
-  }
-};
-async function throwErrorIfNotOK(response) {
-  var _a;
-  if (response === void 0) {
-    throw new Error("response is undefined");
-  }
-  if (!response.ok) {
-    const status = response.status;
-    let errorBody;
-    if ((_a = response.headers.get("content-type")) === null || _a === void 0 ? void 0 : _a.includes("application/json")) {
-      errorBody = await response.json();
-    } else {
-      errorBody = {
-        error: {
-          message: await response.text(),
-          code: response.status,
-          status: response.statusText
-        }
-      };
-    }
-    const errorMessage = JSON.stringify(errorBody);
-    if (status >= 400 && status < 600) {
-      const apiError = new ApiError({
-        message: errorMessage,
-        status
-      });
-      throw apiError;
-    }
-    throw new Error(errorMessage);
-  }
-}
-function includeExtraBodyToRequestInit(requestInit, extraBody) {
-  if (!extraBody || Object.keys(extraBody).length === 0) {
-    return;
-  }
-  if (requestInit.body instanceof Blob) {
-    console.warn("includeExtraBodyToRequestInit: extraBody provided but current request body is a Blob. extraBody will be ignored as merging is not supported for Blob bodies.");
-    return;
-  }
-  let currentBodyObject = {};
-  if (typeof requestInit.body === "string" && requestInit.body.length > 0) {
-    try {
-      const parsedBody = JSON.parse(requestInit.body);
-      if (typeof parsedBody === "object" && parsedBody !== null && !Array.isArray(parsedBody)) {
-        currentBodyObject = parsedBody;
-      } else {
-        console.warn("includeExtraBodyToRequestInit: Original request body is valid JSON but not a non-array object. Skip applying extraBody to the request body.");
-        return;
-      }
-    } catch (e) {
-      console.warn("includeExtraBodyToRequestInit: Original request body is not valid JSON. Skip applying extraBody to the request body.");
-      return;
-    }
-  }
-  function deepMerge(target, source) {
-    const output = Object.assign({}, target);
-    for (const key in source) {
-      if (Object.prototype.hasOwnProperty.call(source, key)) {
-        const sourceValue = source[key];
-        const targetValue = output[key];
-        if (sourceValue && typeof sourceValue === "object" && !Array.isArray(sourceValue) && targetValue && typeof targetValue === "object" && !Array.isArray(targetValue)) {
-          output[key] = deepMerge(targetValue, sourceValue);
-        } else {
-          if (targetValue && sourceValue && typeof targetValue !== typeof sourceValue) {
-            console.warn(`includeExtraBodyToRequestInit:deepMerge: Type mismatch for key "${key}". Original type: ${typeof targetValue}, New type: ${typeof sourceValue}. Overwriting.`);
-          }
-          output[key] = sourceValue;
-        }
-      }
-    }
-    return output;
-  }
-  const mergedBody = deepMerge(currentBodyObject, extraBody);
-  requestInit.body = JSON.stringify(mergedBody);
-}
-var MCP_LABEL = "mcp_used/unknown";
-var hasMcpToolUsageFromMcpToTool = false;
-function hasMcpToolUsage(tools) {
-  for (const tool of tools) {
-    if (isMcpCallableTool(tool)) {
-      return true;
-    }
-    if (typeof tool === "object" && "inputSchema" in tool) {
-      return true;
-    }
-  }
-  return hasMcpToolUsageFromMcpToTool;
-}
-function setMcpUsageHeader(headers) {
-  var _a;
-  const existingHeader = (_a = headers[GOOGLE_API_CLIENT_HEADER]) !== null && _a !== void 0 ? _a : "";
-  headers[GOOGLE_API_CLIENT_HEADER] = (existingHeader + ` ${MCP_LABEL}`).trimStart();
-}
-function isMcpCallableTool(object) {
-  return object !== null && typeof object === "object" && object instanceof McpCallableTool;
-}
-function listAllTools(mcpClient, maxTools = 100) {
-  return __asyncGenerator(this, arguments, function* listAllTools_1() {
-    let cursor = void 0;
-    let numTools = 0;
-    while (numTools < maxTools) {
-      const t = yield __await(mcpClient.listTools({ cursor }));
-      for (const tool of t.tools) {
-        yield yield __await(tool);
-        numTools++;
-      }
-      if (!t.nextCursor) {
-        break;
-      }
-      cursor = t.nextCursor;
-    }
-  });
-}
-var McpCallableTool = class _McpCallableTool {
-  constructor(mcpClients = [], config) {
-    this.mcpTools = [];
-    this.functionNameToMcpClient = {};
-    this.mcpClients = mcpClients;
-    this.config = config;
-  }
-  /**
-   * Creates a McpCallableTool.
-   */
-  static create(mcpClients, config) {
-    return new _McpCallableTool(mcpClients, config);
-  }
-  /**
-   * Validates the function names are not duplicate and initialize the function
-   * name to MCP client mapping.
-   *
-   * @throws {Error} if the MCP tools from the MCP clients have duplicate tool
-   *     names.
-   */
-  async initialize() {
-    var _a, e_1, _b, _c;
-    if (this.mcpTools.length > 0) {
-      return;
-    }
-    const functionMap = {};
-    const mcpTools = [];
-    for (const mcpClient of this.mcpClients) {
-      try {
-        for (var _d = true, _e = (e_1 = void 0, __asyncValues(listAllTools(mcpClient))), _f; _f = await _e.next(), _a = _f.done, !_a; _d = true) {
-          _c = _f.value;
-          _d = false;
-          const mcpTool = _c;
-          mcpTools.push(mcpTool);
-          const mcpToolName = mcpTool.name;
-          if (functionMap[mcpToolName]) {
-            throw new Error(`Duplicate function name ${mcpToolName} found in MCP tools. Please ensure function names are unique.`);
-          }
-          functionMap[mcpToolName] = mcpClient;
-        }
-      } catch (e_1_1) {
-        e_1 = { error: e_1_1 };
-      } finally {
-        try {
-          if (!_d && !_a && (_b = _e.return)) await _b.call(_e);
-        } finally {
-          if (e_1) throw e_1.error;
-        }
-      }
-    }
-    this.mcpTools = mcpTools;
-    this.functionNameToMcpClient = functionMap;
-  }
-  async tool() {
-    await this.initialize();
-    return mcpToolsToGeminiTool(this.mcpTools, this.config);
-  }
-  async callTool(functionCalls) {
-    await this.initialize();
-    const functionCallResponseParts = [];
-    for (const functionCall of functionCalls) {
-      if (functionCall.name in this.functionNameToMcpClient) {
-        const mcpClient = this.functionNameToMcpClient[functionCall.name];
-        let requestOptions = void 0;
-        if (this.config.timeout) {
-          requestOptions = {
-            timeout: this.config.timeout
-          };
-        }
-        const callToolResponse = await mcpClient.callTool(
-          {
-            name: functionCall.name,
-            arguments: functionCall.args
-          },
-          // Set the result schema to undefined to allow MCP to rely on the
-          // default schema.
-          void 0,
-          requestOptions
-        );
-        functionCallResponseParts.push({
-          functionResponse: {
-            name: functionCall.name,
-            response: callToolResponse.isError ? { error: callToolResponse } : callToolResponse
-          }
-        });
-      }
-    }
-    return functionCallResponseParts;
-  }
-};
-function isMcpClient(client) {
-  return client !== null && typeof client === "object" && "listTools" in client && typeof client.listTools === "function";
-}
-function mcpToTool(...args) {
-  hasMcpToolUsageFromMcpToTool = true;
-  if (args.length === 0) {
-    throw new Error("No MCP clients provided");
-  }
-  const maybeConfig = args[args.length - 1];
-  if (isMcpClient(maybeConfig)) {
-    return McpCallableTool.create(args, {});
-  }
-  return McpCallableTool.create(args.slice(0, args.length - 1), maybeConfig);
-}
-async function handleWebSocketMessage$1(apiClient, onmessage, event) {
-  const serverMessage = new LiveMusicServerMessage();
-  let data;
-  if (event.data instanceof Blob) {
-    data = JSON.parse(await event.data.text());
-  } else {
-    data = JSON.parse(event.data);
-  }
-  Object.assign(serverMessage, data);
-  onmessage(serverMessage);
-}
-var LiveMusic = class {
-  constructor(apiClient, auth, webSocketFactory) {
-    this.apiClient = apiClient;
-    this.auth = auth;
-    this.webSocketFactory = webSocketFactory;
-  }
-  /**
-       Establishes a connection to the specified model and returns a
-       LiveMusicSession object representing that connection.
-  
-       @experimental
-  
-       @remarks
-  
-       @param params - The parameters for establishing a connection to the model.
-       @return A live session.
-  
-       @example
-       ```ts
-       let model = 'models/lyria-realtime-exp';
-       const session = await ai.live.music.connect({
-         model: model,
-         callbacks: {
-           onmessage: (e: MessageEvent) => {
-             console.log('Received message from the server: %s\n', debug(e.data));
-           },
-           onerror: (e: ErrorEvent) => {
-             console.log('Error occurred: %s\n', debug(e.error));
-           },
-           onclose: (e: CloseEvent) => {
-             console.log('Connection closed.');
-           },
-         },
-       });
-       ```
-      */
-  async connect(params) {
-    var _a, _b;
-    if (this.apiClient.isVertexAI()) {
-      throw new Error("Live music is not supported for Vertex AI.");
-    }
-    console.warn("Live music generation is experimental and may change in future versions.");
-    const websocketBaseUrl = this.apiClient.getWebsocketBaseUrl();
-    const apiVersion = this.apiClient.getApiVersion();
-    const headers = mapToHeaders$1(this.apiClient.getDefaultHeaders());
-    const apiKey = this.apiClient.getApiKey();
-    const url = `${websocketBaseUrl}/ws/google.ai.generativelanguage.${apiVersion}.GenerativeService.BidiGenerateMusic?key=${apiKey}`;
-    let onopenResolve = () => {
-    };
-    const onopenPromise = new Promise((resolve) => {
-      onopenResolve = resolve;
-    });
-    const callbacks = params.callbacks;
-    const onopenAwaitedCallback = function() {
-      onopenResolve({});
-    };
-    const apiClient = this.apiClient;
-    const websocketCallbacks = {
-      onopen: onopenAwaitedCallback,
-      onmessage: (event) => {
-        void handleWebSocketMessage$1(apiClient, callbacks.onmessage, event);
-      },
-      onerror: (_a = callbacks === null || callbacks === void 0 ? void 0 : callbacks.onerror) !== null && _a !== void 0 ? _a : function(e) {
-      },
-      onclose: (_b = callbacks === null || callbacks === void 0 ? void 0 : callbacks.onclose) !== null && _b !== void 0 ? _b : function(e) {
-      }
-    };
-    const conn = this.webSocketFactory.create(url, headersToMap$1(headers), websocketCallbacks);
-    conn.connect();
-    await onopenPromise;
-    const model = tModel(this.apiClient, params.model);
-    const setup = { model };
-    const clientMessage = { setup };
-    conn.send(JSON.stringify(clientMessage));
-    return new LiveMusicSession(conn, this.apiClient);
-  }
-};
-var LiveMusicSession = class {
-  constructor(conn, apiClient) {
-    this.conn = conn;
-    this.apiClient = apiClient;
-  }
-  /**
-      Sets inputs to steer music generation. Updates the session's current
-      weighted prompts.
-  
-      @param params - Contains one property, `weightedPrompts`.
-  
-        - `weightedPrompts` to send to the model; weights are normalized to
-          sum to 1.0.
-  
-      @experimental
-     */
-  async setWeightedPrompts(params) {
-    if (!params.weightedPrompts || Object.keys(params.weightedPrompts).length === 0) {
-      throw new Error("Weighted prompts must be set and contain at least one entry.");
-    }
-    const clientContent = liveMusicSetWeightedPromptsParametersToMldev(params);
-    this.conn.send(JSON.stringify({ clientContent }));
-  }
-  /**
-      Sets a configuration to the model. Updates the session's current
-      music generation config.
-  
-      @param params - Contains one property, `musicGenerationConfig`.
-  
-        - `musicGenerationConfig` to set in the model. Passing an empty or
-      undefined config to the model will reset the config to defaults.
-  
-      @experimental
-     */
-  async setMusicGenerationConfig(params) {
-    if (!params.musicGenerationConfig) {
-      params.musicGenerationConfig = {};
-    }
-    const setConfigParameters = liveMusicSetConfigParametersToMldev(params);
-    this.conn.send(JSON.stringify(setConfigParameters));
-  }
-  sendPlaybackControl(playbackControl) {
-    const clientMessage = { playbackControl };
-    this.conn.send(JSON.stringify(clientMessage));
-  }
-  /**
-   * Start the music stream.
-   *
-   * @experimental
-   */
-  play() {
-    this.sendPlaybackControl(LiveMusicPlaybackControl.PLAY);
-  }
-  /**
-   * Temporarily halt the music stream. Use `play` to resume from the current
-   * position.
-   *
-   * @experimental
-   */
-  pause() {
-    this.sendPlaybackControl(LiveMusicPlaybackControl.PAUSE);
-  }
-  /**
-   * Stop the music stream and reset the state. Retains the current prompts
-   * and config.
-   *
-   * @experimental
-   */
-  stop() {
-    this.sendPlaybackControl(LiveMusicPlaybackControl.STOP);
-  }
-  /**
-   * Resets the context of the music generation without stopping it.
-   * Retains the current prompts and config.
-   *
-   * @experimental
-   */
-  resetContext() {
-    this.sendPlaybackControl(LiveMusicPlaybackControl.RESET_CONTEXT);
-  }
-  /**
-       Terminates the WebSocket connection.
-  
-       @experimental
-     */
-  close() {
-    this.conn.close();
-  }
-};
-function headersToMap$1(headers) {
-  const headerMap = {};
-  headers.forEach((value, key) => {
-    headerMap[key] = value;
-  });
-  return headerMap;
-}
-function mapToHeaders$1(map) {
-  const headers = new Headers();
-  for (const [key, value] of Object.entries(map)) {
-    headers.append(key, value);
-  }
-  return headers;
-}
-var FUNCTION_RESPONSE_REQUIRES_ID = "FunctionResponse request must have an `id` field from the response of a ToolCall.FunctionalCalls in Google AI.";
-async function handleWebSocketMessage(apiClient, onmessage, event) {
-  const serverMessage = new LiveServerMessage();
-  let jsonData;
-  if (event.data instanceof Blob) {
-    jsonData = await event.data.text();
-  } else if (event.data instanceof ArrayBuffer) {
-    jsonData = new TextDecoder().decode(event.data);
-  } else {
-    jsonData = event.data;
-  }
-  const data = JSON.parse(jsonData);
-  if (apiClient.isVertexAI()) {
-    const resp = liveServerMessageFromVertex(data);
-    Object.assign(serverMessage, resp);
-  } else {
-    const resp = data;
-    Object.assign(serverMessage, resp);
-  }
-  onmessage(serverMessage);
-}
-var Live = class {
-  constructor(apiClient, auth, webSocketFactory) {
-    this.apiClient = apiClient;
-    this.auth = auth;
-    this.webSocketFactory = webSocketFactory;
-    this.music = new LiveMusic(this.apiClient, this.auth, this.webSocketFactory);
-  }
-  /**
-       Establishes a connection to the specified model with the given
-       configuration and returns a Session object representing that connection.
-  
-       @experimental Built-in MCP support is an experimental feature, may change in
-       future versions.
-  
-       @remarks
-  
-       @param params - The parameters for establishing a connection to the model.
-       @return A live session.
-  
-       @example
-       ```ts
-       let model: string;
-       if (GOOGLE_GENAI_USE_VERTEXAI) {
-         model = 'gemini-2.0-flash-live-preview-04-09';
-       } else {
-         model = 'gemini-live-2.5-flash-preview';
-       }
-       const session = await ai.live.connect({
-         model: model,
-         config: {
-           responseModalities: [Modality.AUDIO],
-         },
-         callbacks: {
-           onopen: () => {
-             console.log('Connected to the socket.');
-           },
-           onmessage: (e: MessageEvent) => {
-             console.log('Received message from the server: %s\n', debug(e.data));
-           },
-           onerror: (e: ErrorEvent) => {
-             console.log('Error occurred: %s\n', debug(e.error));
-           },
-           onclose: (e: CloseEvent) => {
-             console.log('Connection closed.');
-           },
-         },
-       });
-       ```
-      */
-  async connect(params) {
-    var _a, _b, _c, _d, _e, _f;
-    if (params.config && params.config.httpOptions) {
-      throw new Error("The Live module does not support httpOptions at request-level in LiveConnectConfig yet. Please use the client-level httpOptions configuration instead.");
-    }
-    const websocketBaseUrl = this.apiClient.getWebsocketBaseUrl();
-    const apiVersion = this.apiClient.getApiVersion();
-    let url;
-    const clientHeaders = this.apiClient.getHeaders();
-    if (params.config && params.config.tools && hasMcpToolUsage(params.config.tools)) {
-      setMcpUsageHeader(clientHeaders);
-    }
-    const headers = mapToHeaders(clientHeaders);
-    if (this.apiClient.isVertexAI()) {
-      url = `${websocketBaseUrl}/ws/google.cloud.aiplatform.${apiVersion}.LlmBidiService/BidiGenerateContent`;
-      await this.auth.addAuthHeaders(headers, url);
-    } else {
-      const apiKey = this.apiClient.getApiKey();
-      let method = "BidiGenerateContent";
-      let keyName = "key";
-      if (apiKey === null || apiKey === void 0 ? void 0 : apiKey.startsWith("auth_tokens/")) {
-        console.warn("Warning: Ephemeral token support is experimental and may change in future versions.");
-        if (apiVersion !== "v1alpha") {
-          console.warn("Warning: The SDK's ephemeral token support is in v1alpha only. Please use const ai = new GoogleGenAI({apiKey: token.name, httpOptions: { apiVersion: 'v1alpha' }}); before session connection.");
-        }
-        method = "BidiGenerateContentConstrained";
-        keyName = "access_token";
-      }
-      url = `${websocketBaseUrl}/ws/google.ai.generativelanguage.${apiVersion}.GenerativeService.${method}?${keyName}=${apiKey}`;
-    }
-    let onopenResolve = () => {
-    };
-    const onopenPromise = new Promise((resolve) => {
-      onopenResolve = resolve;
-    });
-    const callbacks = params.callbacks;
-    const onopenAwaitedCallback = function() {
-      var _a2;
-      (_a2 = callbacks === null || callbacks === void 0 ? void 0 : callbacks.onopen) === null || _a2 === void 0 ? void 0 : _a2.call(callbacks);
-      onopenResolve({});
-    };
-    const apiClient = this.apiClient;
-    const websocketCallbacks = {
-      onopen: onopenAwaitedCallback,
-      onmessage: (event) => {
-        void handleWebSocketMessage(apiClient, callbacks.onmessage, event);
-      },
-      onerror: (_a = callbacks === null || callbacks === void 0 ? void 0 : callbacks.onerror) !== null && _a !== void 0 ? _a : function(e) {
-      },
-      onclose: (_b = callbacks === null || callbacks === void 0 ? void 0 : callbacks.onclose) !== null && _b !== void 0 ? _b : function(e) {
-      }
-    };
-    const conn = this.webSocketFactory.create(url, headersToMap(headers), websocketCallbacks);
-    conn.connect();
-    await onopenPromise;
-    let transformedModel = tModel(this.apiClient, params.model);
-    if (this.apiClient.isVertexAI() && transformedModel.startsWith("publishers/")) {
-      const project = this.apiClient.getProject();
-      const location = this.apiClient.getLocation();
-      transformedModel = `projects/${project}/locations/${location}/` + transformedModel;
-    }
-    let clientMessage = {};
-    if (this.apiClient.isVertexAI() && ((_c = params.config) === null || _c === void 0 ? void 0 : _c.responseModalities) === void 0) {
-      if (params.config === void 0) {
-        params.config = { responseModalities: [Modality.AUDIO] };
-      } else {
-        params.config.responseModalities = [Modality.AUDIO];
-      }
-    }
-    if ((_d = params.config) === null || _d === void 0 ? void 0 : _d.generationConfig) {
-      console.warn("Setting `LiveConnectConfig.generation_config` is deprecated, please set the fields on `LiveConnectConfig` directly. This will become an error in a future version (not before Q3 2025).");
-    }
-    const inputTools = (_f = (_e = params.config) === null || _e === void 0 ? void 0 : _e.tools) !== null && _f !== void 0 ? _f : [];
-    const convertedTools = [];
-    for (const tool of inputTools) {
-      if (this.isCallableTool(tool)) {
-        const callableTool = tool;
-        convertedTools.push(await callableTool.tool());
-      } else {
-        convertedTools.push(tool);
-      }
-    }
-    if (convertedTools.length > 0) {
-      params.config.tools = convertedTools;
-    }
-    const liveConnectParameters = {
-      model: transformedModel,
-      config: params.config,
-      callbacks: params.callbacks
-    };
-    if (this.apiClient.isVertexAI()) {
-      clientMessage = liveConnectParametersToVertex(this.apiClient, liveConnectParameters);
-    } else {
-      clientMessage = liveConnectParametersToMldev(this.apiClient, liveConnectParameters);
-    }
-    delete clientMessage["config"];
-    conn.send(JSON.stringify(clientMessage));
-    return new Session(conn, this.apiClient);
-  }
-  // TODO: b/416041229 - Abstract this method to a common place.
-  isCallableTool(tool) {
-    return "callTool" in tool && typeof tool.callTool === "function";
-  }
-};
-var defaultLiveSendClientContentParamerters = {
-  turnComplete: true
-};
-var Session = class {
-  constructor(conn, apiClient) {
-    this.conn = conn;
-    this.apiClient = apiClient;
-  }
-  tLiveClientContent(apiClient, params) {
-    if (params.turns !== null && params.turns !== void 0) {
-      let contents = [];
-      try {
-        contents = tContents(params.turns);
-        if (!apiClient.isVertexAI()) {
-          contents = contents.map((item) => contentToMldev$1(item));
-        }
-      } catch (_a) {
-        throw new Error(`Failed to parse client content "turns", type: '${typeof params.turns}'`);
-      }
-      return {
-        clientContent: { turns: contents, turnComplete: params.turnComplete }
-      };
-    }
-    return {
-      clientContent: { turnComplete: params.turnComplete }
-    };
-  }
-  tLiveClienttToolResponse(apiClient, params) {
-    let functionResponses = [];
-    if (params.functionResponses == null) {
-      throw new Error("functionResponses is required.");
-    }
-    if (!Array.isArray(params.functionResponses)) {
-      functionResponses = [params.functionResponses];
-    } else {
-      functionResponses = params.functionResponses;
-    }
-    if (functionResponses.length === 0) {
-      throw new Error("functionResponses is required.");
-    }
-    for (const functionResponse of functionResponses) {
-      if (typeof functionResponse !== "object" || functionResponse === null || !("name" in functionResponse) || !("response" in functionResponse)) {
-        throw new Error(`Could not parse function response, type '${typeof functionResponse}'.`);
-      }
-      if (!apiClient.isVertexAI() && !("id" in functionResponse)) {
-        throw new Error(FUNCTION_RESPONSE_REQUIRES_ID);
-      }
-    }
-    const clientMessage = {
-      toolResponse: { functionResponses }
-    };
-    return clientMessage;
-  }
-  /**
-      Send a message over the established connection.
-  
-      @param params - Contains two **optional** properties, `turns` and
-          `turnComplete`.
-  
-        - `turns` will be converted to a `Content[]`
-        - `turnComplete: true` [default] indicates that you are done sending
-          content and expect a response. If `turnComplete: false`, the server
-          will wait for additional messages before starting generation.
-  
-      @experimental
-  
-      @remarks
-      There are two ways to send messages to the live API:
-      `sendClientContent` and `sendRealtimeInput`.
-  
-      `sendClientContent` messages are added to the model context **in order**.
-      Having a conversation using `sendClientContent` messages is roughly
-      equivalent to using the `Chat.sendMessageStream`, except that the state of
-      the `chat` history is stored on the API server instead of locally.
-  
-      Because of `sendClientContent`'s order guarantee, the model cannot respons
-      as quickly to `sendClientContent` messages as to `sendRealtimeInput`
-      messages. This makes the biggest difference when sending objects that have
-      significant preprocessing time (typically images).
-  
-      The `sendClientContent` message sends a `Content[]`
-      which has more options than the `Blob` sent by `sendRealtimeInput`.
-  
-      So the main use-cases for `sendClientContent` over `sendRealtimeInput` are:
-  
-      - Sending anything that can't be represented as a `Blob` (text,
-      `sendClientContent({turns="Hello?"}`)).
-      - Managing turns when not using audio input and voice activity detection.
-        (`sendClientContent({turnComplete:true})` or the short form
-      `sendClientContent()`)
-      - Prefilling a conversation context
-        ```
-        sendClientContent({
-            turns: [
-              Content({role:user, parts:...}),
-              Content({role:user, parts:...}),
-              ...
-            ]
-        })
-        ```
-      @experimental
-     */
-  sendClientContent(params) {
-    params = Object.assign(Object.assign({}, defaultLiveSendClientContentParamerters), params);
-    const clientMessage = this.tLiveClientContent(this.apiClient, params);
-    this.conn.send(JSON.stringify(clientMessage));
-  }
-  /**
-      Send a realtime message over the established connection.
-  
-      @param params - Contains one property, `media`.
-  
-        - `media` will be converted to a `Blob`
-  
-      @experimental
-  
-      @remarks
-      Use `sendRealtimeInput` for realtime audio chunks and video frames (images).
-  
-      With `sendRealtimeInput` the api will respond to audio automatically
-      based on voice activity detection (VAD).
-  
-      `sendRealtimeInput` is optimized for responsivness at the expense of
-      deterministic ordering guarantees. Audio and video tokens are to the
-      context when they become available.
-  
-      Note: The Call signature expects a `Blob` object, but only a subset
-      of audio and image mimetypes are allowed.
-     */
-  sendRealtimeInput(params) {
-    let clientMessage = {};
-    if (this.apiClient.isVertexAI()) {
-      clientMessage = {
-        "realtimeInput": liveSendRealtimeInputParametersToVertex(params)
-      };
-    } else {
-      clientMessage = {
-        "realtimeInput": liveSendRealtimeInputParametersToMldev(params)
-      };
-    }
-    this.conn.send(JSON.stringify(clientMessage));
-  }
-  /**
-      Send a function response message over the established connection.
-  
-      @param params - Contains property `functionResponses`.
-  
-        - `functionResponses` will be converted to a `functionResponses[]`
-  
-      @remarks
-      Use `sendFunctionResponse` to reply to `LiveServerToolCall` from the server.
-  
-      Use {@link types.LiveConnectConfig#tools} to configure the callable functions.
-  
-      @experimental
-     */
-  sendToolResponse(params) {
-    if (params.functionResponses == null) {
-      throw new Error("Tool response parameters are required.");
-    }
-    const clientMessage = this.tLiveClienttToolResponse(this.apiClient, params);
-    this.conn.send(JSON.stringify(clientMessage));
-  }
-  /**
-       Terminates the WebSocket connection.
-  
-       @experimental
-  
-       @example
-       ```ts
-       let model: string;
-       if (GOOGLE_GENAI_USE_VERTEXAI) {
-         model = 'gemini-2.0-flash-live-preview-04-09';
-       } else {
-         model = 'gemini-live-2.5-flash-preview';
-       }
-       const session = await ai.live.connect({
-         model: model,
-         config: {
-           responseModalities: [Modality.AUDIO],
-         }
-       });
-  
-       session.close();
-       ```
-     */
-  close() {
-    this.conn.close();
-  }
-};
-function headersToMap(headers) {
-  const headerMap = {};
-  headers.forEach((value, key) => {
-    headerMap[key] = value;
-  });
-  return headerMap;
-}
-function mapToHeaders(map) {
-  const headers = new Headers();
-  for (const [key, value] of Object.entries(map)) {
-    headers.append(key, value);
-  }
-  return headers;
-}
-var DEFAULT_MAX_REMOTE_CALLS = 10;
-function shouldDisableAfc(config) {
-  var _a, _b, _c;
-  if ((_a = config === null || config === void 0 ? void 0 : config.automaticFunctionCalling) === null || _a === void 0 ? void 0 : _a.disable) {
-    return true;
-  }
-  let callableToolsPresent = false;
-  for (const tool of (_b = config === null || config === void 0 ? void 0 : config.tools) !== null && _b !== void 0 ? _b : []) {
-    if (isCallableTool(tool)) {
-      callableToolsPresent = true;
-      break;
-    }
-  }
-  if (!callableToolsPresent) {
-    return true;
-  }
-  const maxCalls = (_c = config === null || config === void 0 ? void 0 : config.automaticFunctionCalling) === null || _c === void 0 ? void 0 : _c.maximumRemoteCalls;
-  if (maxCalls && (maxCalls < 0 || !Number.isInteger(maxCalls)) || maxCalls == 0) {
-    console.warn("Invalid maximumRemoteCalls value provided for automatic function calling. Disabled automatic function calling. Please provide a valid integer value greater than 0. maximumRemoteCalls provided:", maxCalls);
-    return true;
-  }
-  return false;
-}
-function isCallableTool(tool) {
-  return "callTool" in tool && typeof tool.callTool === "function";
-}
-function hasCallableTools(params) {
-  var _a, _b, _c;
-  return (_c = (_b = (_a = params.config) === null || _a === void 0 ? void 0 : _a.tools) === null || _b === void 0 ? void 0 : _b.some((tool) => isCallableTool(tool))) !== null && _c !== void 0 ? _c : false;
-}
-function findAfcIncompatibleToolIndexes(params) {
-  var _a;
-  const afcIncompatibleToolIndexes = [];
-  if (!((_a = params === null || params === void 0 ? void 0 : params.config) === null || _a === void 0 ? void 0 : _a.tools)) {
-    return afcIncompatibleToolIndexes;
-  }
-  params.config.tools.forEach((tool, index) => {
-    if (isCallableTool(tool)) {
-      return;
-    }
-    const geminiTool = tool;
-    if (geminiTool.functionDeclarations && geminiTool.functionDeclarations.length > 0) {
-      afcIncompatibleToolIndexes.push(index);
-    }
-  });
-  return afcIncompatibleToolIndexes;
-}
-function shouldAppendAfcHistory(config) {
-  var _a;
-  return !((_a = config === null || config === void 0 ? void 0 : config.automaticFunctionCalling) === null || _a === void 0 ? void 0 : _a.ignoreCallHistory);
-}
-var Models = class extends BaseModule {
-  constructor(apiClient) {
-    super();
-    this.apiClient = apiClient;
-    this.generateContent = async (params) => {
-      var _a, _b, _c, _d, _e;
-      const transformedParams = await this.processParamsMaybeAddMcpUsage(params);
-      this.maybeMoveToResponseJsonSchem(params);
-      if (!hasCallableTools(params) || shouldDisableAfc(params.config)) {
-        return await this.generateContentInternal(transformedParams);
-      }
-      const incompatibleToolIndexes = findAfcIncompatibleToolIndexes(params);
-      if (incompatibleToolIndexes.length > 0) {
-        const formattedIndexes = incompatibleToolIndexes.map((index) => `tools[${index}]`).join(", ");
-        throw new Error(`Automatic function calling with CallableTools (or MCP objects) and basic FunctionDeclarations is not yet supported. Incompatible tools found at ${formattedIndexes}.`);
-      }
-      let response;
-      let functionResponseContent;
-      const automaticFunctionCallingHistory = tContents(transformedParams.contents);
-      const maxRemoteCalls = (_c = (_b = (_a = transformedParams.config) === null || _a === void 0 ? void 0 : _a.automaticFunctionCalling) === null || _b === void 0 ? void 0 : _b.maximumRemoteCalls) !== null && _c !== void 0 ? _c : DEFAULT_MAX_REMOTE_CALLS;
-      let remoteCalls = 0;
-      while (remoteCalls < maxRemoteCalls) {
-        response = await this.generateContentInternal(transformedParams);
-        if (!response.functionCalls || response.functionCalls.length === 0) {
-          break;
-        }
-        const responseContent = response.candidates[0].content;
-        const functionResponseParts = [];
-        for (const tool of (_e = (_d = params.config) === null || _d === void 0 ? void 0 : _d.tools) !== null && _e !== void 0 ? _e : []) {
-          if (isCallableTool(tool)) {
-            const callableTool = tool;
-            const parts = await callableTool.callTool(response.functionCalls);
-            functionResponseParts.push(...parts);
-          }
-        }
-        remoteCalls++;
-        functionResponseContent = {
-          role: "user",
-          parts: functionResponseParts
-        };
-        transformedParams.contents = tContents(transformedParams.contents);
-        transformedParams.contents.push(responseContent);
-        transformedParams.contents.push(functionResponseContent);
-        if (shouldAppendAfcHistory(transformedParams.config)) {
-          automaticFunctionCallingHistory.push(responseContent);
-          automaticFunctionCallingHistory.push(functionResponseContent);
-        }
-      }
-      if (shouldAppendAfcHistory(transformedParams.config)) {
-        response.automaticFunctionCallingHistory = automaticFunctionCallingHistory;
-      }
-      return response;
-    };
-    this.generateContentStream = async (params) => {
-      this.maybeMoveToResponseJsonSchem(params);
-      if (shouldDisableAfc(params.config)) {
-        const transformedParams = await this.processParamsMaybeAddMcpUsage(params);
-        return await this.generateContentStreamInternal(transformedParams);
-      }
-      const incompatibleToolIndexes = findAfcIncompatibleToolIndexes(params);
-      if (incompatibleToolIndexes.length > 0) {
-        const formattedIndexes = incompatibleToolIndexes.map((index) => `tools[${index}]`).join(", ");
-        throw new Error(`Incompatible tools found at ${formattedIndexes}. Automatic function calling with CallableTools (or MCP objects) and basic FunctionDeclarations" is not yet supported.`);
-      }
-      return await this.processAfcStream(params);
-    };
-    this.generateImages = async (params) => {
-      return await this.generateImagesInternal(params).then((apiResponse) => {
-        var _a;
-        let positivePromptSafetyAttributes;
-        const generatedImages = [];
-        if (apiResponse === null || apiResponse === void 0 ? void 0 : apiResponse.generatedImages) {
-          for (const generatedImage of apiResponse.generatedImages) {
-            if (generatedImage && (generatedImage === null || generatedImage === void 0 ? void 0 : generatedImage.safetyAttributes) && ((_a = generatedImage === null || generatedImage === void 0 ? void 0 : generatedImage.safetyAttributes) === null || _a === void 0 ? void 0 : _a.contentType) === "Positive Prompt") {
-              positivePromptSafetyAttributes = generatedImage === null || generatedImage === void 0 ? void 0 : generatedImage.safetyAttributes;
-            } else {
-              generatedImages.push(generatedImage);
-            }
-          }
-        }
-        let response;
-        if (positivePromptSafetyAttributes) {
-          response = {
-            generatedImages,
-            positivePromptSafetyAttributes,
-            sdkHttpResponse: apiResponse.sdkHttpResponse
-          };
-        } else {
-          response = {
-            generatedImages,
-            sdkHttpResponse: apiResponse.sdkHttpResponse
-          };
-        }
-        return response;
-      });
-    };
-    this.list = async (params) => {
-      var _a;
-      const defaultConfig = {
-        queryBase: true
-      };
-      const actualConfig = Object.assign(Object.assign({}, defaultConfig), params === null || params === void 0 ? void 0 : params.config);
-      const actualParams = {
-        config: actualConfig
-      };
-      if (this.apiClient.isVertexAI()) {
-        if (!actualParams.config.queryBase) {
-          if ((_a = actualParams.config) === null || _a === void 0 ? void 0 : _a.filter) {
-            throw new Error("Filtering tuned models list for Vertex AI is not currently supported");
-          } else {
-            actualParams.config.filter = "labels.tune-type:*";
-          }
-        }
-      }
-      return new Pager(PagedItem.PAGED_ITEM_MODELS, (x) => this.listInternal(x), await this.listInternal(actualParams), actualParams);
-    };
-    this.editImage = async (params) => {
-      const paramsInternal = {
-        model: params.model,
-        prompt: params.prompt,
-        referenceImages: [],
-        config: params.config
-      };
-      if (params.referenceImages) {
-        if (params.referenceImages) {
-          paramsInternal.referenceImages = params.referenceImages.map((img) => img.toReferenceImageAPI());
-        }
-      }
-      return await this.editImageInternal(paramsInternal);
-    };
-    this.upscaleImage = async (params) => {
-      let apiConfig = {
-        numberOfImages: 1,
-        mode: "upscale"
-      };
-      if (params.config) {
-        apiConfig = Object.assign(Object.assign({}, apiConfig), params.config);
-      }
-      const apiParams = {
-        model: params.model,
-        image: params.image,
-        upscaleFactor: params.upscaleFactor,
-        config: apiConfig
-      };
-      return await this.upscaleImageInternal(apiParams);
-    };
-    this.generateVideos = async (params) => {
-      var _a, _b, _c, _d, _e, _f;
-      if ((params.prompt || params.image || params.video) && params.source) {
-        throw new Error("Source and prompt/image/video are mutually exclusive. Please only use source.");
-      }
-      if (!this.apiClient.isVertexAI()) {
-        if (((_a = params.video) === null || _a === void 0 ? void 0 : _a.uri) && ((_b = params.video) === null || _b === void 0 ? void 0 : _b.videoBytes)) {
-          params.video = {
-            uri: params.video.uri,
-            mimeType: params.video.mimeType
-          };
-        } else if (((_d = (_c = params.source) === null || _c === void 0 ? void 0 : _c.video) === null || _d === void 0 ? void 0 : _d.uri) && ((_f = (_e = params.source) === null || _e === void 0 ? void 0 : _e.video) === null || _f === void 0 ? void 0 : _f.videoBytes)) {
-          params.source.video = {
-            uri: params.source.video.uri,
-            mimeType: params.source.video.mimeType
-          };
-        }
-      }
-      return await this.generateVideosInternal(params);
-    };
-  }
-  /**
-   * This logic is needed for GenerateContentConfig only.
-   * Previously we made GenerateContentConfig.responseSchema field to accept
-   * unknown. Since v1.9.0, we switch to use backend JSON schema support.
-   * To maintain backward compatibility, we move the data that was treated as
-   * JSON schema from the responseSchema field to the responseJsonSchema field.
-   */
-  maybeMoveToResponseJsonSchem(params) {
-    if (params.config && params.config.responseSchema) {
-      if (!params.config.responseJsonSchema) {
-        if (Object.keys(params.config.responseSchema).includes("$schema")) {
-          params.config.responseJsonSchema = params.config.responseSchema;
-          delete params.config.responseSchema;
-        }
-      }
-    }
-    return;
-  }
-  /**
-   * Transforms the CallableTools in the parameters to be simply Tools, it
-   * copies the params into a new object and replaces the tools, it does not
-   * modify the original params. Also sets the MCP usage header if there are
-   * MCP tools in the parameters.
-   */
-  async processParamsMaybeAddMcpUsage(params) {
-    var _a, _b, _c;
-    const tools = (_a = params.config) === null || _a === void 0 ? void 0 : _a.tools;
-    if (!tools) {
-      return params;
-    }
-    const transformedTools = await Promise.all(tools.map(async (tool) => {
-      if (isCallableTool(tool)) {
-        const callableTool = tool;
-        return await callableTool.tool();
-      }
-      return tool;
-    }));
-    const newParams = {
-      model: params.model,
-      contents: params.contents,
-      config: Object.assign(Object.assign({}, params.config), { tools: transformedTools })
-    };
-    newParams.config.tools = transformedTools;
-    if (params.config && params.config.tools && hasMcpToolUsage(params.config.tools)) {
-      const headers = (_c = (_b = params.config.httpOptions) === null || _b === void 0 ? void 0 : _b.headers) !== null && _c !== void 0 ? _c : {};
-      let newHeaders = Object.assign({}, headers);
-      if (Object.keys(newHeaders).length === 0) {
-        newHeaders = this.apiClient.getDefaultHeaders();
-      }
-      setMcpUsageHeader(newHeaders);
-      newParams.config.httpOptions = Object.assign(Object.assign({}, params.config.httpOptions), { headers: newHeaders });
-    }
-    return newParams;
-  }
-  async initAfcToolsMap(params) {
-    var _a, _b, _c;
-    const afcTools = /* @__PURE__ */ new Map();
-    for (const tool of (_b = (_a = params.config) === null || _a === void 0 ? void 0 : _a.tools) !== null && _b !== void 0 ? _b : []) {
-      if (isCallableTool(tool)) {
-        const callableTool = tool;
-        const toolDeclaration = await callableTool.tool();
-        for (const declaration of (_c = toolDeclaration.functionDeclarations) !== null && _c !== void 0 ? _c : []) {
-          if (!declaration.name) {
-            throw new Error("Function declaration name is required.");
-          }
-          if (afcTools.has(declaration.name)) {
-            throw new Error(`Duplicate tool declaration name: ${declaration.name}`);
-          }
-          afcTools.set(declaration.name, callableTool);
-        }
-      }
-    }
-    return afcTools;
-  }
-  async processAfcStream(params) {
-    var _a, _b, _c;
-    const maxRemoteCalls = (_c = (_b = (_a = params.config) === null || _a === void 0 ? void 0 : _a.automaticFunctionCalling) === null || _b === void 0 ? void 0 : _b.maximumRemoteCalls) !== null && _c !== void 0 ? _c : DEFAULT_MAX_REMOTE_CALLS;
-    let wereFunctionsCalled = false;
-    let remoteCallCount = 0;
-    const afcToolsMap = await this.initAfcToolsMap(params);
-    return (function(models, afcTools, params2) {
-      var _a2, _b2;
-      return __asyncGenerator(this, arguments, function* () {
-        var _c2, e_1, _d, _e;
-        while (remoteCallCount < maxRemoteCalls) {
-          if (wereFunctionsCalled) {
-            remoteCallCount++;
-            wereFunctionsCalled = false;
-          }
-          const transformedParams = yield __await(models.processParamsMaybeAddMcpUsage(params2));
-          const response = yield __await(models.generateContentStreamInternal(transformedParams));
-          const functionResponses = [];
-          const responseContents = [];
-          try {
-            for (var _f = true, response_1 = (e_1 = void 0, __asyncValues(response)), response_1_1; response_1_1 = yield __await(response_1.next()), _c2 = response_1_1.done, !_c2; _f = true) {
-              _e = response_1_1.value;
-              _f = false;
-              const chunk = _e;
-              yield yield __await(chunk);
-              if (chunk.candidates && ((_a2 = chunk.candidates[0]) === null || _a2 === void 0 ? void 0 : _a2.content)) {
-                responseContents.push(chunk.candidates[0].content);
-                for (const part of (_b2 = chunk.candidates[0].content.parts) !== null && _b2 !== void 0 ? _b2 : []) {
-                  if (remoteCallCount < maxRemoteCalls && part.functionCall) {
-                    if (!part.functionCall.name) {
-                      throw new Error("Function call name was not returned by the model.");
-                    }
-                    if (!afcTools.has(part.functionCall.name)) {
-                      throw new Error(`Automatic function calling was requested, but not all the tools the model used implement the CallableTool interface. Available tools: ${afcTools.keys()}, mising tool: ${part.functionCall.name}`);
-                    } else {
-                      const responseParts = yield __await(afcTools.get(part.functionCall.name).callTool([part.functionCall]));
-                      functionResponses.push(...responseParts);
-                    }
-                  }
-                }
-              }
-            }
-          } catch (e_1_1) {
-            e_1 = { error: e_1_1 };
-          } finally {
-            try {
-              if (!_f && !_c2 && (_d = response_1.return)) yield __await(_d.call(response_1));
-            } finally {
-              if (e_1) throw e_1.error;
-            }
-          }
-          if (functionResponses.length > 0) {
-            wereFunctionsCalled = true;
-            const typedResponseChunk = new GenerateContentResponse();
-            typedResponseChunk.candidates = [
-              {
-                content: {
-                  role: "user",
-                  parts: functionResponses
-                }
-              }
-            ];
-            yield yield __await(typedResponseChunk);
-            const newContents = [];
-            newContents.push(...responseContents);
-            newContents.push({
-              role: "user",
-              parts: functionResponses
-            });
-            const updatedContents = tContents(params2.contents).concat(newContents);
-            params2.contents = updatedContents;
-          } else {
-            break;
-          }
-        }
-      });
-    })(this, afcToolsMap, params);
-  }
-  async generateContentInternal(params) {
-    var _a, _b, _c, _d;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = generateContentParametersToVertex(this.apiClient, params);
-      path = formatMap("{model}:generateContent", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = generateContentResponseFromVertex(apiResponse);
-        const typedResp = new GenerateContentResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    } else {
-      const body = generateContentParametersToMldev(this.apiClient, params);
-      path = formatMap("{model}:generateContent", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
-        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = generateContentResponseFromMldev(apiResponse);
-        const typedResp = new GenerateContentResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    }
-  }
-  async generateContentStreamInternal(params) {
-    var _a, _b, _c, _d;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = generateContentParametersToVertex(this.apiClient, params);
-      path = formatMap("{model}:streamGenerateContent?alt=sse", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      const apiClient = this.apiClient;
-      response = apiClient.requestStream({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      });
-      return response.then(function(apiResponse) {
-        return __asyncGenerator(this, arguments, function* () {
-          var _a2, e_2, _b2, _c2;
-          try {
-            for (var _d2 = true, apiResponse_1 = __asyncValues(apiResponse), apiResponse_1_1; apiResponse_1_1 = yield __await(apiResponse_1.next()), _a2 = apiResponse_1_1.done, !_a2; _d2 = true) {
-              _c2 = apiResponse_1_1.value;
-              _d2 = false;
-              const chunk = _c2;
-              const resp = generateContentResponseFromVertex(yield __await(chunk.json()));
-              resp["sdkHttpResponse"] = {
-                headers: chunk.headers
-              };
-              const typedResp = new GenerateContentResponse();
-              Object.assign(typedResp, resp);
-              yield yield __await(typedResp);
-            }
-          } catch (e_2_1) {
-            e_2 = { error: e_2_1 };
-          } finally {
-            try {
-              if (!_d2 && !_a2 && (_b2 = apiResponse_1.return)) yield __await(_b2.call(apiResponse_1));
-            } finally {
-              if (e_2) throw e_2.error;
-            }
-          }
-        });
-      });
-    } else {
-      const body = generateContentParametersToMldev(this.apiClient, params);
-      path = formatMap("{model}:streamGenerateContent?alt=sse", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      const apiClient = this.apiClient;
-      response = apiClient.requestStream({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
-        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
-      });
-      return response.then(function(apiResponse) {
-        return __asyncGenerator(this, arguments, function* () {
-          var _a2, e_3, _b2, _c2;
-          try {
-            for (var _d2 = true, apiResponse_2 = __asyncValues(apiResponse), apiResponse_2_1; apiResponse_2_1 = yield __await(apiResponse_2.next()), _a2 = apiResponse_2_1.done, !_a2; _d2 = true) {
-              _c2 = apiResponse_2_1.value;
-              _d2 = false;
-              const chunk = _c2;
-              const resp = generateContentResponseFromMldev(yield __await(chunk.json()));
-              resp["sdkHttpResponse"] = {
-                headers: chunk.headers
-              };
-              const typedResp = new GenerateContentResponse();
-              Object.assign(typedResp, resp);
-              yield yield __await(typedResp);
-            }
-          } catch (e_3_1) {
-            e_3 = { error: e_3_1 };
-          } finally {
-            try {
-              if (!_d2 && !_a2 && (_b2 = apiResponse_2.return)) yield __await(_b2.call(apiResponse_2));
-            } finally {
-              if (e_3) throw e_3.error;
-            }
-          }
-        });
-      });
-    }
-  }
-  /**
-   * Calculates embeddings for the given contents. Only text is supported.
-   *
-   * @param params - The parameters for embedding contents.
-   * @return The response from the API.
-   *
-   * @example
-   * ```ts
-   * const response = await ai.models.embedContent({
-   *  model: 'text-embedding-004',
-   *  contents: [
-   *    'What is your name?',
-   *    'What is your favorite color?',
-   *  ],
-   *  config: {
-   *    outputDimensionality: 64,
-   *  },
-   * });
-   * console.log(response);
-   * ```
-   */
-  async embedContent(params) {
-    var _a, _b, _c, _d;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = embedContentParametersToVertex(this.apiClient, params);
-      path = formatMap("{model}:predict", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = embedContentResponseFromVertex(apiResponse);
-        const typedResp = new EmbedContentResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    } else {
-      const body = embedContentParametersToMldev(this.apiClient, params);
-      path = formatMap("{model}:batchEmbedContents", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
-        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = embedContentResponseFromMldev(apiResponse);
-        const typedResp = new EmbedContentResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    }
-  }
-  /**
-   * Private method for generating images.
-   */
-  async generateImagesInternal(params) {
-    var _a, _b, _c, _d;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = generateImagesParametersToVertex(this.apiClient, params);
-      path = formatMap("{model}:predict", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = generateImagesResponseFromVertex(apiResponse);
-        const typedResp = new GenerateImagesResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    } else {
-      const body = generateImagesParametersToMldev(this.apiClient, params);
-      path = formatMap("{model}:predict", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
-        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = generateImagesResponseFromMldev(apiResponse);
-        const typedResp = new GenerateImagesResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    }
-  }
-  /**
-   * Private method for editing an image.
-   */
-  async editImageInternal(params) {
-    var _a, _b;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = editImageParametersInternalToVertex(this.apiClient, params);
-      path = formatMap("{model}:predict", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = editImageResponseFromVertex(apiResponse);
-        const typedResp = new EditImageResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    } else {
-      throw new Error("This method is only supported by the Vertex AI.");
-    }
-  }
-  /**
-   * Private method for upscaling an image.
-   */
-  async upscaleImageInternal(params) {
-    var _a, _b;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = upscaleImageAPIParametersInternalToVertex(this.apiClient, params);
-      path = formatMap("{model}:predict", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = upscaleImageResponseFromVertex(apiResponse);
-        const typedResp = new UpscaleImageResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    } else {
-      throw new Error("This method is only supported by the Vertex AI.");
-    }
-  }
-  /**
-   * Recontextualizes an image.
-   *
-   * There are two types of recontextualization currently supported:
-   * 1) Imagen Product Recontext - Generate images of products in new scenes
-   *    and contexts.
-   * 2) Virtual Try-On: Generate images of persons modeling fashion products.
-   *
-   * @param params - The parameters for recontextualizing an image.
-   * @return The response from the API.
-   *
-   * @example
-   * ```ts
-   * const response1 = await ai.models.recontextImage({
-   *  model: 'imagen-product-recontext-preview-06-30',
-   *  source: {
-   *    prompt: 'In a modern kitchen setting.',
-   *    productImages: [productImage],
-   *  },
-   *  config: {
-   *    numberOfImages: 1,
-   *  },
-   * });
-   * console.log(response1?.generatedImages?.[0]?.image?.imageBytes);
-   *
-   * const response2 = await ai.models.recontextImage({
-   *  model: 'virtual-try-on-preview-08-04',
-   *  source: {
-   *    personImage: personImage,
-   *    productImages: [productImage],
-   *  },
-   *  config: {
-   *    numberOfImages: 1,
-   *  },
-   * });
-   * console.log(response2?.generatedImages?.[0]?.image?.imageBytes);
-   * ```
-   */
-  async recontextImage(params) {
-    var _a, _b;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = recontextImageParametersToVertex(this.apiClient, params);
-      path = formatMap("{model}:predict", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json();
-      });
-      return response.then((apiResponse) => {
-        const resp = recontextImageResponseFromVertex(apiResponse);
-        const typedResp = new RecontextImageResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    } else {
-      throw new Error("This method is only supported by the Vertex AI.");
-    }
-  }
-  /**
-   * Segments an image, creating a mask of a specified area.
-   *
-   * @param params - The parameters for segmenting an image.
-   * @return The response from the API.
-   *
-   * @example
-   * ```ts
-   * const response = await ai.models.segmentImage({
-   *  model: 'image-segmentation-001',
-   *  source: {
-   *    image: image,
-   *  },
-   *  config: {
-   *    mode: 'foreground',
-   *  },
-   * });
-   * console.log(response?.generatedMasks?.[0]?.mask?.imageBytes);
-   * ```
-   */
-  async segmentImage(params) {
-    var _a, _b;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = segmentImageParametersToVertex(this.apiClient, params);
-      path = formatMap("{model}:predict", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json();
-      });
-      return response.then((apiResponse) => {
-        const resp = segmentImageResponseFromVertex(apiResponse);
-        const typedResp = new SegmentImageResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    } else {
-      throw new Error("This method is only supported by the Vertex AI.");
-    }
-  }
-  /**
-   * Fetches information about a model by name.
-   *
-   * @example
-   * ```ts
-   * const modelInfo = await ai.models.get({model: 'gemini-2.0-flash'});
-   * ```
-   */
-  async get(params) {
-    var _a, _b, _c, _d;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = getModelParametersToVertex(this.apiClient, params);
-      path = formatMap("{name}", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json();
-      });
-      return response.then((apiResponse) => {
-        const resp = modelFromVertex(apiResponse);
-        return resp;
-      });
-    } else {
-      const body = getModelParametersToMldev(this.apiClient, params);
-      path = formatMap("{name}", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "GET",
-        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
-        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json();
-      });
-      return response.then((apiResponse) => {
-        const resp = modelFromMldev(apiResponse);
-        return resp;
-      });
-    }
-  }
-  async listInternal(params) {
-    var _a, _b, _c, _d;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = listModelsParametersToVertex(this.apiClient, params);
-      path = formatMap("{models_url}", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = listModelsResponseFromVertex(apiResponse);
-        const typedResp = new ListModelsResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    } else {
-      const body = listModelsParametersToMldev(this.apiClient, params);
-      path = formatMap("{models_url}", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "GET",
-        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
-        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = listModelsResponseFromMldev(apiResponse);
-        const typedResp = new ListModelsResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    }
-  }
-  /**
-   * Updates a tuned model by its name.
-   *
-   * @param params - The parameters for updating the model.
-   * @return The response from the API.
-   *
-   * @example
-   * ```ts
-   * const response = await ai.models.update({
-   *   model: 'tuned-model-name',
-   *   config: {
-   *     displayName: 'New display name',
-   *     description: 'New description',
-   *   },
-   * });
-   * ```
-   */
-  async update(params) {
-    var _a, _b, _c, _d;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = updateModelParametersToVertex(this.apiClient, params);
-      path = formatMap("{model}", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "PATCH",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json();
-      });
-      return response.then((apiResponse) => {
-        const resp = modelFromVertex(apiResponse);
-        return resp;
-      });
-    } else {
-      const body = updateModelParametersToMldev(this.apiClient, params);
-      path = formatMap("{name}", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "PATCH",
-        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
-        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json();
-      });
-      return response.then((apiResponse) => {
-        const resp = modelFromMldev(apiResponse);
-        return resp;
-      });
-    }
-  }
-  /**
-   * Deletes a tuned model by its name.
-   *
-   * @param params - The parameters for deleting the model.
-   * @return The response from the API.
-   *
-   * @example
-   * ```ts
-   * const response = await ai.models.delete({model: 'tuned-model-name'});
-   * ```
-   */
-  async delete(params) {
-    var _a, _b, _c, _d;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = deleteModelParametersToVertex(this.apiClient, params);
-      path = formatMap("{name}", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "DELETE",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = deleteModelResponseFromVertex(apiResponse);
-        const typedResp = new DeleteModelResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    } else {
-      const body = deleteModelParametersToMldev(this.apiClient, params);
-      path = formatMap("{name}", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "DELETE",
-        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
-        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = deleteModelResponseFromMldev(apiResponse);
-        const typedResp = new DeleteModelResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    }
-  }
-  /**
-   * Counts the number of tokens in the given contents. Multimodal input is
-   * supported for Gemini models.
-   *
-   * @param params - The parameters for counting tokens.
-   * @return The response from the API.
-   *
-   * @example
-   * ```ts
-   * const response = await ai.models.countTokens({
-   *  model: 'gemini-2.0-flash',
-   *  contents: 'The quick brown fox jumps over the lazy dog.'
-   * });
-   * console.log(response);
-   * ```
-   */
-  async countTokens(params) {
-    var _a, _b, _c, _d;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = countTokensParametersToVertex(this.apiClient, params);
-      path = formatMap("{model}:countTokens", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = countTokensResponseFromVertex(apiResponse);
-        const typedResp = new CountTokensResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    } else {
-      const body = countTokensParametersToMldev(this.apiClient, params);
-      path = formatMap("{model}:countTokens", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
-        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = countTokensResponseFromMldev(apiResponse);
-        const typedResp = new CountTokensResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    }
-  }
-  /**
-   * Given a list of contents, returns a corresponding TokensInfo containing
-   * the list of tokens and list of token ids.
-   *
-   * This method is not supported by the Gemini Developer API.
-   *
-   * @param params - The parameters for computing tokens.
-   * @return The response from the API.
-   *
-   * @example
-   * ```ts
-   * const response = await ai.models.computeTokens({
-   *  model: 'gemini-2.0-flash',
-   *  contents: 'What is your name?'
-   * });
-   * console.log(response);
-   * ```
-   */
-  async computeTokens(params) {
-    var _a, _b;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = computeTokensParametersToVertex(this.apiClient, params);
-      path = formatMap("{model}:computeTokens", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json().then((jsonResponse) => {
-          const response2 = jsonResponse;
-          response2.sdkHttpResponse = {
-            headers: httpResponse.headers
-          };
-          return response2;
-        });
-      });
-      return response.then((apiResponse) => {
-        const resp = computeTokensResponseFromVertex(apiResponse);
-        const typedResp = new ComputeTokensResponse();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    } else {
-      throw new Error("This method is only supported by the Vertex AI.");
-    }
-  }
-  /**
-   * Private method for generating videos.
-   */
-  async generateVideosInternal(params) {
-    var _a, _b, _c, _d;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = generateVideosParametersToVertex(this.apiClient, params);
-      path = formatMap("{model}:predictLongRunning", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json();
-      });
-      return response.then((apiResponse) => {
-        const resp = generateVideosOperationFromVertex(apiResponse);
-        const typedResp = new GenerateVideosOperation();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    } else {
-      const body = generateVideosParametersToMldev(this.apiClient, params);
-      path = formatMap("{model}:predictLongRunning", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
-        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json();
-      });
-      return response.then((apiResponse) => {
-        const resp = generateVideosOperationFromMldev(apiResponse);
-        const typedResp = new GenerateVideosOperation();
-        Object.assign(typedResp, resp);
-        return typedResp;
-      });
-    }
-  }
-};
-var Operations = class extends BaseModule {
-  constructor(apiClient) {
-    super();
-    this.apiClient = apiClient;
-  }
-  /**
-   * Gets the status of a long-running operation.
-   *
-   * @param parameters The parameters for the get operation request.
-   * @return The updated Operation object, with the latest status or result.
-   */
-  async getVideosOperation(parameters) {
-    const operation = parameters.operation;
-    const config = parameters.config;
-    if (operation.name === void 0 || operation.name === "") {
-      throw new Error("Operation name is required.");
-    }
-    if (this.apiClient.isVertexAI()) {
-      const resourceName2 = operation.name.split("/operations/")[0];
-      let httpOptions = void 0;
-      if (config && "httpOptions" in config) {
-        httpOptions = config.httpOptions;
-      }
-      const rawOperation = await this.fetchPredictVideosOperationInternal({
-        operationName: operation.name,
-        resourceName: resourceName2,
-        config: { httpOptions }
-      });
-      return operation._fromAPIResponse({
-        apiResponse: rawOperation,
-        _isVertexAI: true
-      });
-    } else {
-      const rawOperation = await this.getVideosOperationInternal({
-        operationName: operation.name,
-        config
-      });
-      return operation._fromAPIResponse({
-        apiResponse: rawOperation,
-        _isVertexAI: false
-      });
-    }
-  }
-  /**
-   * Gets the status of a long-running operation.
-   *
-   * @param parameters The parameters for the get operation request.
-   * @return The updated Operation object, with the latest status or result.
-   */
-  async get(parameters) {
-    const operation = parameters.operation;
-    const config = parameters.config;
-    if (operation.name === void 0 || operation.name === "") {
-      throw new Error("Operation name is required.");
-    }
-    if (this.apiClient.isVertexAI()) {
-      const resourceName2 = operation.name.split("/operations/")[0];
-      let httpOptions = void 0;
-      if (config && "httpOptions" in config) {
-        httpOptions = config.httpOptions;
-      }
-      const rawOperation = await this.fetchPredictVideosOperationInternal({
-        operationName: operation.name,
-        resourceName: resourceName2,
-        config: { httpOptions }
-      });
-      return operation._fromAPIResponse({
-        apiResponse: rawOperation,
-        _isVertexAI: true
-      });
-    } else {
-      const rawOperation = await this.getVideosOperationInternal({
-        operationName: operation.name,
-        config
-      });
-      return operation._fromAPIResponse({
-        apiResponse: rawOperation,
-        _isVertexAI: false
-      });
-    }
-  }
-  async getVideosOperationInternal(params) {
-    var _a, _b, _c, _d;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = getOperationParametersToVertex(params);
-      path = formatMap("{operationName}", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json();
-      });
-      return response;
-    } else {
-      const body = getOperationParametersToMldev(params);
-      path = formatMap("{operationName}", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "GET",
-        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
-        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json();
-      });
-      return response;
-    }
-  }
-  async fetchPredictVideosOperationInternal(params) {
-    var _a, _b;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      const body = fetchPredictOperationParametersToVertex(params);
-      path = formatMap("{resourceName}:fetchPredictOperation", body["_url"]);
-      queryParams = body["_query"];
-      delete body["_url"];
-      delete body["_query"];
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(body),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json();
-      });
-      return response;
-    } else {
-      throw new Error("This method is only supported by the Vertex AI.");
-    }
-  }
-};
-function blobToMldev(fromObject) {
-  const toObject = {};
-  const fromData = getValueByPath(fromObject, ["data"]);
-  if (fromData != null) {
-    setValueByPath(toObject, ["data"], fromData);
-  }
-  if (getValueByPath(fromObject, ["displayName"]) !== void 0) {
-    throw new Error("displayName parameter is not supported in Gemini API.");
-  }
-  const fromMimeType = getValueByPath(fromObject, ["mimeType"]);
-  if (fromMimeType != null) {
-    setValueByPath(toObject, ["mimeType"], fromMimeType);
-  }
-  return toObject;
-}
-function contentToMldev(fromObject) {
-  const toObject = {};
-  const fromParts = getValueByPath(fromObject, ["parts"]);
-  if (fromParts != null) {
-    let transformedList = fromParts;
-    if (Array.isArray(transformedList)) {
-      transformedList = transformedList.map((item) => {
-        return partToMldev(item);
-      });
-    }
-    setValueByPath(toObject, ["parts"], transformedList);
-  }
-  const fromRole = getValueByPath(fromObject, ["role"]);
-  if (fromRole != null) {
-    setValueByPath(toObject, ["role"], fromRole);
-  }
-  return toObject;
-}
-function createAuthTokenConfigToMldev(apiClient, fromObject, parentObject) {
-  const toObject = {};
-  const fromExpireTime = getValueByPath(fromObject, ["expireTime"]);
-  if (parentObject !== void 0 && fromExpireTime != null) {
-    setValueByPath(parentObject, ["expireTime"], fromExpireTime);
-  }
-  const fromNewSessionExpireTime = getValueByPath(fromObject, [
-    "newSessionExpireTime"
-  ]);
-  if (parentObject !== void 0 && fromNewSessionExpireTime != null) {
-    setValueByPath(parentObject, ["newSessionExpireTime"], fromNewSessionExpireTime);
-  }
-  const fromUses = getValueByPath(fromObject, ["uses"]);
-  if (parentObject !== void 0 && fromUses != null) {
-    setValueByPath(parentObject, ["uses"], fromUses);
-  }
-  const fromLiveConnectConstraints = getValueByPath(fromObject, [
-    "liveConnectConstraints"
-  ]);
-  if (parentObject !== void 0 && fromLiveConnectConstraints != null) {
-    setValueByPath(parentObject, ["bidiGenerateContentSetup"], liveConnectConstraintsToMldev(apiClient, fromLiveConnectConstraints));
-  }
-  const fromLockAdditionalFields = getValueByPath(fromObject, [
-    "lockAdditionalFields"
-  ]);
-  if (parentObject !== void 0 && fromLockAdditionalFields != null) {
-    setValueByPath(parentObject, ["fieldMask"], fromLockAdditionalFields);
-  }
-  return toObject;
-}
-function createAuthTokenParametersToMldev(apiClient, fromObject) {
-  const toObject = {};
-  const fromConfig = getValueByPath(fromObject, ["config"]);
-  if (fromConfig != null) {
-    setValueByPath(toObject, ["config"], createAuthTokenConfigToMldev(apiClient, fromConfig, toObject));
-  }
-  return toObject;
-}
-function fileDataToMldev(fromObject) {
-  const toObject = {};
-  if (getValueByPath(fromObject, ["displayName"]) !== void 0) {
-    throw new Error("displayName parameter is not supported in Gemini API.");
-  }
-  const fromFileUri = getValueByPath(fromObject, ["fileUri"]);
-  if (fromFileUri != null) {
-    setValueByPath(toObject, ["fileUri"], fromFileUri);
-  }
-  const fromMimeType = getValueByPath(fromObject, ["mimeType"]);
-  if (fromMimeType != null) {
-    setValueByPath(toObject, ["mimeType"], fromMimeType);
-  }
-  return toObject;
-}
-function googleMapsToMldev(fromObject) {
-  const toObject = {};
-  if (getValueByPath(fromObject, ["authConfig"]) !== void 0) {
-    throw new Error("authConfig parameter is not supported in Gemini API.");
-  }
-  const fromEnableWidget = getValueByPath(fromObject, ["enableWidget"]);
-  if (fromEnableWidget != null) {
-    setValueByPath(toObject, ["enableWidget"], fromEnableWidget);
-  }
-  return toObject;
-}
-function googleSearchToMldev(fromObject) {
-  const toObject = {};
-  if (getValueByPath(fromObject, ["excludeDomains"]) !== void 0) {
-    throw new Error("excludeDomains parameter is not supported in Gemini API.");
-  }
-  if (getValueByPath(fromObject, ["blockingConfidence"]) !== void 0) {
-    throw new Error("blockingConfidence parameter is not supported in Gemini API.");
-  }
-  const fromTimeRangeFilter = getValueByPath(fromObject, [
-    "timeRangeFilter"
-  ]);
-  if (fromTimeRangeFilter != null) {
-    setValueByPath(toObject, ["timeRangeFilter"], fromTimeRangeFilter);
-  }
-  return toObject;
-}
-function liveConnectConfigToMldev(fromObject, parentObject) {
-  const toObject = {};
-  const fromGenerationConfig = getValueByPath(fromObject, [
-    "generationConfig"
-  ]);
-  if (parentObject !== void 0 && fromGenerationConfig != null) {
-    setValueByPath(parentObject, ["setup", "generationConfig"], fromGenerationConfig);
-  }
-  const fromResponseModalities = getValueByPath(fromObject, [
-    "responseModalities"
-  ]);
-  if (parentObject !== void 0 && fromResponseModalities != null) {
-    setValueByPath(parentObject, ["setup", "generationConfig", "responseModalities"], fromResponseModalities);
-  }
-  const fromTemperature = getValueByPath(fromObject, ["temperature"]);
-  if (parentObject !== void 0 && fromTemperature != null) {
-    setValueByPath(parentObject, ["setup", "generationConfig", "temperature"], fromTemperature);
-  }
-  const fromTopP = getValueByPath(fromObject, ["topP"]);
-  if (parentObject !== void 0 && fromTopP != null) {
-    setValueByPath(parentObject, ["setup", "generationConfig", "topP"], fromTopP);
-  }
-  const fromTopK = getValueByPath(fromObject, ["topK"]);
-  if (parentObject !== void 0 && fromTopK != null) {
-    setValueByPath(parentObject, ["setup", "generationConfig", "topK"], fromTopK);
-  }
-  const fromMaxOutputTokens = getValueByPath(fromObject, [
-    "maxOutputTokens"
-  ]);
-  if (parentObject !== void 0 && fromMaxOutputTokens != null) {
-    setValueByPath(parentObject, ["setup", "generationConfig", "maxOutputTokens"], fromMaxOutputTokens);
-  }
-  const fromMediaResolution = getValueByPath(fromObject, [
-    "mediaResolution"
-  ]);
-  if (parentObject !== void 0 && fromMediaResolution != null) {
-    setValueByPath(parentObject, ["setup", "generationConfig", "mediaResolution"], fromMediaResolution);
-  }
-  const fromSeed = getValueByPath(fromObject, ["seed"]);
-  if (parentObject !== void 0 && fromSeed != null) {
-    setValueByPath(parentObject, ["setup", "generationConfig", "seed"], fromSeed);
-  }
-  const fromSpeechConfig = getValueByPath(fromObject, ["speechConfig"]);
-  if (parentObject !== void 0 && fromSpeechConfig != null) {
-    setValueByPath(parentObject, ["setup", "generationConfig", "speechConfig"], tLiveSpeechConfig(fromSpeechConfig));
-  }
-  const fromThinkingConfig = getValueByPath(fromObject, [
-    "thinkingConfig"
-  ]);
-  if (parentObject !== void 0 && fromThinkingConfig != null) {
-    setValueByPath(parentObject, ["setup", "generationConfig", "thinkingConfig"], fromThinkingConfig);
-  }
-  const fromEnableAffectiveDialog = getValueByPath(fromObject, [
-    "enableAffectiveDialog"
-  ]);
-  if (parentObject !== void 0 && fromEnableAffectiveDialog != null) {
-    setValueByPath(parentObject, ["setup", "generationConfig", "enableAffectiveDialog"], fromEnableAffectiveDialog);
-  }
-  const fromSystemInstruction = getValueByPath(fromObject, [
-    "systemInstruction"
-  ]);
-  if (parentObject !== void 0 && fromSystemInstruction != null) {
-    setValueByPath(parentObject, ["setup", "systemInstruction"], contentToMldev(tContent(fromSystemInstruction)));
-  }
-  const fromTools = getValueByPath(fromObject, ["tools"]);
-  if (parentObject !== void 0 && fromTools != null) {
-    let transformedList = tTools(fromTools);
-    if (Array.isArray(transformedList)) {
-      transformedList = transformedList.map((item) => {
-        return toolToMldev(tTool(item));
-      });
-    }
-    setValueByPath(parentObject, ["setup", "tools"], transformedList);
-  }
-  const fromSessionResumption = getValueByPath(fromObject, [
-    "sessionResumption"
-  ]);
-  if (parentObject !== void 0 && fromSessionResumption != null) {
-    setValueByPath(parentObject, ["setup", "sessionResumption"], sessionResumptionConfigToMldev(fromSessionResumption));
-  }
-  const fromInputAudioTranscription = getValueByPath(fromObject, [
-    "inputAudioTranscription"
-  ]);
-  if (parentObject !== void 0 && fromInputAudioTranscription != null) {
-    setValueByPath(parentObject, ["setup", "inputAudioTranscription"], fromInputAudioTranscription);
-  }
-  const fromOutputAudioTranscription = getValueByPath(fromObject, [
-    "outputAudioTranscription"
-  ]);
-  if (parentObject !== void 0 && fromOutputAudioTranscription != null) {
-    setValueByPath(parentObject, ["setup", "outputAudioTranscription"], fromOutputAudioTranscription);
-  }
-  const fromRealtimeInputConfig = getValueByPath(fromObject, [
-    "realtimeInputConfig"
-  ]);
-  if (parentObject !== void 0 && fromRealtimeInputConfig != null) {
-    setValueByPath(parentObject, ["setup", "realtimeInputConfig"], fromRealtimeInputConfig);
-  }
-  const fromContextWindowCompression = getValueByPath(fromObject, [
-    "contextWindowCompression"
-  ]);
-  if (parentObject !== void 0 && fromContextWindowCompression != null) {
-    setValueByPath(parentObject, ["setup", "contextWindowCompression"], fromContextWindowCompression);
-  }
-  const fromProactivity = getValueByPath(fromObject, ["proactivity"]);
-  if (parentObject !== void 0 && fromProactivity != null) {
-    setValueByPath(parentObject, ["setup", "proactivity"], fromProactivity);
-  }
-  return toObject;
-}
-function liveConnectConstraintsToMldev(apiClient, fromObject) {
-  const toObject = {};
-  const fromModel = getValueByPath(fromObject, ["model"]);
-  if (fromModel != null) {
-    setValueByPath(toObject, ["setup", "model"], tModel(apiClient, fromModel));
-  }
-  const fromConfig = getValueByPath(fromObject, ["config"]);
-  if (fromConfig != null) {
-    setValueByPath(toObject, ["config"], liveConnectConfigToMldev(fromConfig, toObject));
-  }
-  return toObject;
-}
-function partToMldev(fromObject) {
-  const toObject = {};
-  const fromFunctionCall = getValueByPath(fromObject, ["functionCall"]);
-  if (fromFunctionCall != null) {
-    setValueByPath(toObject, ["functionCall"], fromFunctionCall);
-  }
-  const fromCodeExecutionResult = getValueByPath(fromObject, [
-    "codeExecutionResult"
-  ]);
-  if (fromCodeExecutionResult != null) {
-    setValueByPath(toObject, ["codeExecutionResult"], fromCodeExecutionResult);
-  }
-  const fromExecutableCode = getValueByPath(fromObject, [
-    "executableCode"
-  ]);
-  if (fromExecutableCode != null) {
-    setValueByPath(toObject, ["executableCode"], fromExecutableCode);
-  }
-  const fromFileData = getValueByPath(fromObject, ["fileData"]);
-  if (fromFileData != null) {
-    setValueByPath(toObject, ["fileData"], fileDataToMldev(fromFileData));
-  }
-  const fromFunctionResponse = getValueByPath(fromObject, [
-    "functionResponse"
-  ]);
-  if (fromFunctionResponse != null) {
-    setValueByPath(toObject, ["functionResponse"], fromFunctionResponse);
-  }
-  const fromInlineData = getValueByPath(fromObject, ["inlineData"]);
-  if (fromInlineData != null) {
-    setValueByPath(toObject, ["inlineData"], blobToMldev(fromInlineData));
-  }
-  const fromText = getValueByPath(fromObject, ["text"]);
-  if (fromText != null) {
-    setValueByPath(toObject, ["text"], fromText);
-  }
-  const fromThought = getValueByPath(fromObject, ["thought"]);
-  if (fromThought != null) {
-    setValueByPath(toObject, ["thought"], fromThought);
-  }
-  const fromThoughtSignature = getValueByPath(fromObject, [
-    "thoughtSignature"
-  ]);
-  if (fromThoughtSignature != null) {
-    setValueByPath(toObject, ["thoughtSignature"], fromThoughtSignature);
-  }
-  const fromVideoMetadata = getValueByPath(fromObject, [
-    "videoMetadata"
-  ]);
-  if (fromVideoMetadata != null) {
-    setValueByPath(toObject, ["videoMetadata"], fromVideoMetadata);
-  }
-  return toObject;
-}
-function sessionResumptionConfigToMldev(fromObject) {
-  const toObject = {};
-  const fromHandle = getValueByPath(fromObject, ["handle"]);
-  if (fromHandle != null) {
-    setValueByPath(toObject, ["handle"], fromHandle);
-  }
-  if (getValueByPath(fromObject, ["transparent"]) !== void 0) {
-    throw new Error("transparent parameter is not supported in Gemini API.");
-  }
-  return toObject;
-}
-function toolToMldev(fromObject) {
-  const toObject = {};
-  const fromFunctionDeclarations = getValueByPath(fromObject, [
-    "functionDeclarations"
-  ]);
-  if (fromFunctionDeclarations != null) {
-    let transformedList = fromFunctionDeclarations;
-    if (Array.isArray(transformedList)) {
-      transformedList = transformedList.map((item) => {
-        return item;
-      });
-    }
-    setValueByPath(toObject, ["functionDeclarations"], transformedList);
-  }
-  if (getValueByPath(fromObject, ["retrieval"]) !== void 0) {
-    throw new Error("retrieval parameter is not supported in Gemini API.");
-  }
-  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
-    "googleSearchRetrieval"
-  ]);
-  if (fromGoogleSearchRetrieval != null) {
-    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
-  }
-  const fromComputerUse = getValueByPath(fromObject, ["computerUse"]);
-  if (fromComputerUse != null) {
-    setValueByPath(toObject, ["computerUse"], fromComputerUse);
-  }
-  const fromFileSearch = getValueByPath(fromObject, ["fileSearch"]);
-  if (fromFileSearch != null) {
-    setValueByPath(toObject, ["fileSearch"], fromFileSearch);
-  }
-  const fromCodeExecution = getValueByPath(fromObject, [
-    "codeExecution"
-  ]);
-  if (fromCodeExecution != null) {
-    setValueByPath(toObject, ["codeExecution"], fromCodeExecution);
-  }
-  if (getValueByPath(fromObject, ["enterpriseWebSearch"]) !== void 0) {
-    throw new Error("enterpriseWebSearch parameter is not supported in Gemini API.");
-  }
-  const fromGoogleMaps = getValueByPath(fromObject, ["googleMaps"]);
-  if (fromGoogleMaps != null) {
-    setValueByPath(toObject, ["googleMaps"], googleMapsToMldev(fromGoogleMaps));
-  }
-  const fromGoogleSearch = getValueByPath(fromObject, ["googleSearch"]);
-  if (fromGoogleSearch != null) {
-    setValueByPath(toObject, ["googleSearch"], googleSearchToMldev(fromGoogleSearch));
-  }
-  const fromUrlContext = getValueByPath(fromObject, ["urlContext"]);
-  if (fromUrlContext != null) {
-    setValueByPath(toObject, ["urlContext"], fromUrlContext);
-  }
-  return toObject;
-}
-function getFieldMasks(setup) {
-  const fields = [];
-  for (const key in setup) {
-    if (Object.prototype.hasOwnProperty.call(setup, key)) {
-      const value = setup[key];
-      if (typeof value === "object" && value != null && Object.keys(value).length > 0) {
-        const field = Object.keys(value).map((kk) => `${key}.${kk}`);
-        fields.push(...field);
-      } else {
-        fields.push(key);
-      }
-    }
-  }
-  return fields.join(",");
-}
-function convertBidiSetupToTokenSetup(requestDict, config) {
-  let setupForMaskGeneration = null;
-  const bidiGenerateContentSetupValue = requestDict["bidiGenerateContentSetup"];
-  if (typeof bidiGenerateContentSetupValue === "object" && bidiGenerateContentSetupValue !== null && "setup" in bidiGenerateContentSetupValue) {
-    const innerSetup = bidiGenerateContentSetupValue.setup;
-    if (typeof innerSetup === "object" && innerSetup !== null) {
-      requestDict["bidiGenerateContentSetup"] = innerSetup;
-      setupForMaskGeneration = innerSetup;
-    } else {
-      delete requestDict["bidiGenerateContentSetup"];
-    }
-  } else if (bidiGenerateContentSetupValue !== void 0) {
-    delete requestDict["bidiGenerateContentSetup"];
-  }
-  const preExistingFieldMask = requestDict["fieldMask"];
-  if (setupForMaskGeneration) {
-    const generatedMaskFromBidi = getFieldMasks(setupForMaskGeneration);
-    if (Array.isArray(config === null || config === void 0 ? void 0 : config.lockAdditionalFields) && (config === null || config === void 0 ? void 0 : config.lockAdditionalFields.length) === 0) {
-      if (generatedMaskFromBidi) {
-        requestDict["fieldMask"] = generatedMaskFromBidi;
-      } else {
-        delete requestDict["fieldMask"];
-      }
-    } else if ((config === null || config === void 0 ? void 0 : config.lockAdditionalFields) && config.lockAdditionalFields.length > 0 && preExistingFieldMask !== null && Array.isArray(preExistingFieldMask) && preExistingFieldMask.length > 0) {
-      const generationConfigFields = [
-        "temperature",
-        "topK",
-        "topP",
-        "maxOutputTokens",
-        "responseModalities",
-        "seed",
-        "speechConfig"
-      ];
-      let mappedFieldsFromPreExisting = [];
-      if (preExistingFieldMask.length > 0) {
-        mappedFieldsFromPreExisting = preExistingFieldMask.map((field) => {
-          if (generationConfigFields.includes(field)) {
-            return `generationConfig.${field}`;
-          }
-          return field;
-        });
-      }
-      const finalMaskParts = [];
-      if (generatedMaskFromBidi) {
-        finalMaskParts.push(generatedMaskFromBidi);
-      }
-      if (mappedFieldsFromPreExisting.length > 0) {
-        finalMaskParts.push(...mappedFieldsFromPreExisting);
-      }
-      if (finalMaskParts.length > 0) {
-        requestDict["fieldMask"] = finalMaskParts.join(",");
-      } else {
-        delete requestDict["fieldMask"];
-      }
-    } else {
-      delete requestDict["fieldMask"];
-    }
-  } else {
-    if (preExistingFieldMask !== null && Array.isArray(preExistingFieldMask) && preExistingFieldMask.length > 0) {
-      requestDict["fieldMask"] = preExistingFieldMask.join(",");
-    } else {
-      delete requestDict["fieldMask"];
-    }
-  }
-  return requestDict;
-}
-var Tokens = class extends BaseModule {
-  constructor(apiClient) {
-    super();
-    this.apiClient = apiClient;
-  }
-  /**
-   * Creates an ephemeral auth token resource.
-   *
-   * @experimental
-   *
-   * @remarks
-   * Ephemeral auth tokens is only supported in the Gemini Developer API.
-   * It can be used for the session connection to the Live constrained API.
-   * Support in v1alpha only.
-   *
-   * @param params - The parameters for the create request.
-   * @return The created auth token.
-   *
-   * @example
-   * ```ts
-   * const ai = new GoogleGenAI({
-   *     apiKey: token.name,
-   *     httpOptions: { apiVersion: 'v1alpha' }  // Support in v1alpha only.
-   * });
-   *
-   * // Case 1: If LiveEphemeralParameters is unset, unlock LiveConnectConfig
-   * // when using the token in Live API sessions. Each session connection can
-   * // use a different configuration.
-   * const config: CreateAuthTokenConfig = {
-   *     uses: 3,
-   *     expireTime: '2025-05-01T00:00:00Z',
-   * }
-   * const token = await ai.tokens.create(config);
-   *
-   * // Case 2: If LiveEphemeralParameters is set, lock all fields in
-   * // LiveConnectConfig when using the token in Live API sessions. For
-   * // example, changing `outputAudioTranscription` in the Live API
-   * // connection will be ignored by the API.
-   * const config: CreateAuthTokenConfig =
-   *     uses: 3,
-   *     expireTime: '2025-05-01T00:00:00Z',
-   *     LiveEphemeralParameters: {
-   *        model: 'gemini-2.0-flash-001',
-   *        config: {
-   *           'responseModalities': ['AUDIO'],
-   *           'systemInstruction': 'Always answer in English.',
-   *        }
-   *     }
-   * }
-   * const token = await ai.tokens.create(config);
-   *
-   * // Case 3: If LiveEphemeralParameters is set and lockAdditionalFields is
-   * // set, lock LiveConnectConfig with set and additional fields (e.g.
-   * // responseModalities, systemInstruction, temperature in this example) when
-   * // using the token in Live API sessions.
-   * const config: CreateAuthTokenConfig =
-   *     uses: 3,
-   *     expireTime: '2025-05-01T00:00:00Z',
-   *     LiveEphemeralParameters: {
-   *        model: 'gemini-2.0-flash-001',
-   *        config: {
-   *           'responseModalities': ['AUDIO'],
-   *           'systemInstruction': 'Always answer in English.',
-   *        }
-   *     },
-   *     lockAdditionalFields: ['temperature'],
-   * }
-   * const token = await ai.tokens.create(config);
-   *
-   * // Case 4: If LiveEphemeralParameters is set and lockAdditionalFields is
-   * // empty array, lock LiveConnectConfig with set fields (e.g.
-   * // responseModalities, systemInstruction in this example) when using the
-   * // token in Live API sessions.
-   * const config: CreateAuthTokenConfig =
-   *     uses: 3,
-   *     expireTime: '2025-05-01T00:00:00Z',
-   *     LiveEphemeralParameters: {
-   *        model: 'gemini-2.0-flash-001',
-   *        config: {
-   *           'responseModalities': ['AUDIO'],
-   *           'systemInstruction': 'Always answer in English.',
-   *        }
-   *     },
-   *     lockAdditionalFields: [],
-   * }
-   * const token = await ai.tokens.create(config);
-   * ```
-   */
-  async create(params) {
-    var _a, _b;
-    let response;
-    let path = "";
-    let queryParams = {};
-    if (this.apiClient.isVertexAI()) {
-      throw new Error("The client.tokens.create method is only supported by the Gemini Developer API.");
-    } else {
-      const body = createAuthTokenParametersToMldev(this.apiClient, params);
-      path = formatMap("auth_tokens", body["_url"]);
-      queryParams = body["_query"];
-      delete body["config"];
-      delete body["_url"];
-      delete body["_query"];
-      const transformedBody = convertBidiSetupToTokenSetup(body, params.config);
-      response = this.apiClient.request({
-        path,
-        queryParams,
-        body: JSON.stringify(transformedBody),
-        httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
-        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
-      }).then((httpResponse) => {
-        return httpResponse.json();
-      });
-      return response.then((resp) => {
-        return resp;
-      });
-    }
-  }
-};
 function createFileSearchStoreConfigToMldev(fromObject, parentObject) {
   const toObject = {};
   const fromDisplayName = getValueByPath(fromObject, ["displayName"]);
@@ -12884,6 +10056,3334 @@ function uploadToFileSearchStoreResumableResponseFromMldev(fromObject) {
   }
   return toObject;
 }
+var CONTENT_TYPE_HEADER = "Content-Type";
+var SERVER_TIMEOUT_HEADER = "X-Server-Timeout";
+var USER_AGENT_HEADER = "User-Agent";
+var GOOGLE_API_CLIENT_HEADER = "x-goog-api-client";
+var SDK_VERSION = "1.40.0";
+var LIBRARY_LABEL = `google-genai-sdk/${SDK_VERSION}`;
+var VERTEX_AI_API_DEFAULT_VERSION = "v1beta1";
+var GOOGLE_AI_API_DEFAULT_VERSION = "v1beta";
+var ApiClient = class {
+  constructor(opts) {
+    var _a2, _b, _c;
+    this.clientOptions = Object.assign({}, opts);
+    this.customBaseUrl = (_a2 = opts.httpOptions) === null || _a2 === void 0 ? void 0 : _a2.baseUrl;
+    if (this.clientOptions.vertexai) {
+      if (this.clientOptions.project && this.clientOptions.location) {
+        this.clientOptions.apiKey = void 0;
+      } else if (this.clientOptions.apiKey) {
+        this.clientOptions.project = void 0;
+        this.clientOptions.location = void 0;
+      }
+    }
+    const initHttpOptions = {};
+    if (this.clientOptions.vertexai) {
+      if (!this.clientOptions.location && !this.clientOptions.apiKey && !this.customBaseUrl) {
+        this.clientOptions.location = "global";
+      }
+      const hasSufficientAuth = this.clientOptions.project && this.clientOptions.location || this.clientOptions.apiKey;
+      if (!hasSufficientAuth && !this.customBaseUrl) {
+        throw new Error("Authentication is not set up. Please provide either a project and location, or an API key, or a custom base URL.");
+      }
+      const hasConstructorAuth = opts.project && opts.location || !!opts.apiKey;
+      if (this.customBaseUrl && !hasConstructorAuth) {
+        initHttpOptions.baseUrl = this.customBaseUrl;
+        this.clientOptions.project = void 0;
+        this.clientOptions.location = void 0;
+      } else if (this.clientOptions.apiKey || this.clientOptions.location === "global") {
+        initHttpOptions.baseUrl = "https://aiplatform.googleapis.com/";
+      } else if (this.clientOptions.project && this.clientOptions.location) {
+        initHttpOptions.baseUrl = `https://${this.clientOptions.location}-aiplatform.googleapis.com/`;
+      }
+      initHttpOptions.apiVersion = (_b = this.clientOptions.apiVersion) !== null && _b !== void 0 ? _b : VERTEX_AI_API_DEFAULT_VERSION;
+    } else {
+      if (!this.clientOptions.apiKey) {
+        throw new ApiError({
+          message: "API key must be set when using the Gemini API.",
+          status: 403
+        });
+      }
+      initHttpOptions.apiVersion = (_c = this.clientOptions.apiVersion) !== null && _c !== void 0 ? _c : GOOGLE_AI_API_DEFAULT_VERSION;
+      initHttpOptions.baseUrl = `https://generativelanguage.googleapis.com/`;
+    }
+    initHttpOptions.headers = this.getDefaultHeaders();
+    this.clientOptions.httpOptions = initHttpOptions;
+    if (opts.httpOptions) {
+      this.clientOptions.httpOptions = this.patchHttpOptions(initHttpOptions, opts.httpOptions);
+    }
+  }
+  isVertexAI() {
+    var _a2;
+    return (_a2 = this.clientOptions.vertexai) !== null && _a2 !== void 0 ? _a2 : false;
+  }
+  getProject() {
+    return this.clientOptions.project;
+  }
+  getLocation() {
+    return this.clientOptions.location;
+  }
+  getCustomBaseUrl() {
+    return this.customBaseUrl;
+  }
+  async getAuthHeaders() {
+    const headers = new Headers();
+    await this.clientOptions.auth.addAuthHeaders(headers);
+    return headers;
+  }
+  getApiVersion() {
+    if (this.clientOptions.httpOptions && this.clientOptions.httpOptions.apiVersion !== void 0) {
+      return this.clientOptions.httpOptions.apiVersion;
+    }
+    throw new Error("API version is not set.");
+  }
+  getBaseUrl() {
+    if (this.clientOptions.httpOptions && this.clientOptions.httpOptions.baseUrl !== void 0) {
+      return this.clientOptions.httpOptions.baseUrl;
+    }
+    throw new Error("Base URL is not set.");
+  }
+  getRequestUrl() {
+    return this.getRequestUrlInternal(this.clientOptions.httpOptions);
+  }
+  getHeaders() {
+    if (this.clientOptions.httpOptions && this.clientOptions.httpOptions.headers !== void 0) {
+      return this.clientOptions.httpOptions.headers;
+    } else {
+      throw new Error("Headers are not set.");
+    }
+  }
+  getRequestUrlInternal(httpOptions) {
+    if (!httpOptions || httpOptions.baseUrl === void 0 || httpOptions.apiVersion === void 0) {
+      throw new Error("HTTP options are not correctly set.");
+    }
+    const baseUrl = httpOptions.baseUrl.endsWith("/") ? httpOptions.baseUrl.slice(0, -1) : httpOptions.baseUrl;
+    const urlElement = [baseUrl];
+    if (httpOptions.apiVersion && httpOptions.apiVersion !== "") {
+      urlElement.push(httpOptions.apiVersion);
+    }
+    return urlElement.join("/");
+  }
+  getBaseResourcePath() {
+    return `projects/${this.clientOptions.project}/locations/${this.clientOptions.location}`;
+  }
+  getApiKey() {
+    return this.clientOptions.apiKey;
+  }
+  getWebsocketBaseUrl() {
+    const baseUrl = this.getBaseUrl();
+    const urlParts = new URL(baseUrl);
+    urlParts.protocol = urlParts.protocol == "http:" ? "ws" : "wss";
+    return urlParts.toString();
+  }
+  setBaseUrl(url) {
+    if (this.clientOptions.httpOptions) {
+      this.clientOptions.httpOptions.baseUrl = url;
+    } else {
+      throw new Error("HTTP options are not correctly set.");
+    }
+  }
+  constructUrl(path2, httpOptions, prependProjectLocation) {
+    const urlElement = [this.getRequestUrlInternal(httpOptions)];
+    if (prependProjectLocation) {
+      urlElement.push(this.getBaseResourcePath());
+    }
+    if (path2 !== "") {
+      urlElement.push(path2);
+    }
+    const url = new URL(`${urlElement.join("/")}`);
+    return url;
+  }
+  shouldPrependVertexProjectPath(request, httpOptions) {
+    if (httpOptions.baseUrl && httpOptions.baseUrlResourceScope === ResourceScope.COLLECTION) {
+      return false;
+    }
+    if (this.clientOptions.apiKey) {
+      return false;
+    }
+    if (!this.clientOptions.vertexai) {
+      return false;
+    }
+    if (request.path.startsWith("projects/")) {
+      return false;
+    }
+    if (request.httpMethod === "GET" && request.path.startsWith("publishers/google/models")) {
+      return false;
+    }
+    return true;
+  }
+  async request(request) {
+    let patchedHttpOptions = this.clientOptions.httpOptions;
+    if (request.httpOptions) {
+      patchedHttpOptions = this.patchHttpOptions(this.clientOptions.httpOptions, request.httpOptions);
+    }
+    const prependProjectLocation = this.shouldPrependVertexProjectPath(request, patchedHttpOptions);
+    const url = this.constructUrl(request.path, patchedHttpOptions, prependProjectLocation);
+    if (request.queryParams) {
+      for (const [key, value] of Object.entries(request.queryParams)) {
+        url.searchParams.append(key, String(value));
+      }
+    }
+    let requestInit = {};
+    if (request.httpMethod === "GET") {
+      if (request.body && request.body !== "{}") {
+        throw new Error("Request body should be empty for GET request, but got non empty request body");
+      }
+    } else {
+      requestInit.body = request.body;
+    }
+    requestInit = await this.includeExtraHttpOptionsToRequestInit(requestInit, patchedHttpOptions, url.toString(), request.abortSignal);
+    return this.unaryApiCall(url, requestInit, request.httpMethod);
+  }
+  patchHttpOptions(baseHttpOptions, requestHttpOptions) {
+    const patchedHttpOptions = JSON.parse(JSON.stringify(baseHttpOptions));
+    for (const [key, value] of Object.entries(requestHttpOptions)) {
+      if (typeof value === "object") {
+        patchedHttpOptions[key] = Object.assign(Object.assign({}, patchedHttpOptions[key]), value);
+      } else if (value !== void 0) {
+        patchedHttpOptions[key] = value;
+      }
+    }
+    return patchedHttpOptions;
+  }
+  async requestStream(request) {
+    let patchedHttpOptions = this.clientOptions.httpOptions;
+    if (request.httpOptions) {
+      patchedHttpOptions = this.patchHttpOptions(this.clientOptions.httpOptions, request.httpOptions);
+    }
+    const prependProjectLocation = this.shouldPrependVertexProjectPath(request, patchedHttpOptions);
+    const url = this.constructUrl(request.path, patchedHttpOptions, prependProjectLocation);
+    if (!url.searchParams.has("alt") || url.searchParams.get("alt") !== "sse") {
+      url.searchParams.set("alt", "sse");
+    }
+    let requestInit = {};
+    requestInit.body = request.body;
+    requestInit = await this.includeExtraHttpOptionsToRequestInit(requestInit, patchedHttpOptions, url.toString(), request.abortSignal);
+    return this.streamApiCall(url, requestInit, request.httpMethod);
+  }
+  async includeExtraHttpOptionsToRequestInit(requestInit, httpOptions, url, abortSignal) {
+    if (httpOptions && httpOptions.timeout || abortSignal) {
+      const abortController = new AbortController();
+      const signal = abortController.signal;
+      if (httpOptions.timeout && (httpOptions === null || httpOptions === void 0 ? void 0 : httpOptions.timeout) > 0) {
+        const timeoutHandle = setTimeout(() => abortController.abort(), httpOptions.timeout);
+        if (timeoutHandle && typeof timeoutHandle.unref === "function") {
+          timeoutHandle.unref();
+        }
+      }
+      if (abortSignal) {
+        abortSignal.addEventListener("abort", () => {
+          abortController.abort();
+        });
+      }
+      requestInit.signal = signal;
+    }
+    if (httpOptions && httpOptions.extraBody !== null) {
+      includeExtraBodyToRequestInit(requestInit, httpOptions.extraBody);
+    }
+    requestInit.headers = await this.getHeadersInternal(httpOptions, url);
+    return requestInit;
+  }
+  async unaryApiCall(url, requestInit, httpMethod) {
+    return this.apiCall(url.toString(), Object.assign(Object.assign({}, requestInit), { method: httpMethod })).then(async (response) => {
+      await throwErrorIfNotOK(response);
+      return new HttpResponse(response);
+    }).catch((e) => {
+      if (e instanceof Error) {
+        throw e;
+      } else {
+        throw new Error(JSON.stringify(e));
+      }
+    });
+  }
+  async streamApiCall(url, requestInit, httpMethod) {
+    return this.apiCall(url.toString(), Object.assign(Object.assign({}, requestInit), { method: httpMethod })).then(async (response) => {
+      await throwErrorIfNotOK(response);
+      return this.processStreamResponse(response);
+    }).catch((e) => {
+      if (e instanceof Error) {
+        throw e;
+      } else {
+        throw new Error(JSON.stringify(e));
+      }
+    });
+  }
+  processStreamResponse(response) {
+    return __asyncGenerator(this, arguments, function* processStreamResponse_1() {
+      var _a2;
+      const reader = (_a2 = response === null || response === void 0 ? void 0 : response.body) === null || _a2 === void 0 ? void 0 : _a2.getReader();
+      const decoder = new TextDecoder("utf-8");
+      if (!reader) {
+        throw new Error("Response body is empty");
+      }
+      try {
+        let buffer = "";
+        const dataPrefix = "data:";
+        const delimiters = ["\n\n", "\r\r", "\r\n\r\n"];
+        while (true) {
+          const { done, value } = yield __await(reader.read());
+          if (done) {
+            if (buffer.trim().length > 0) {
+              throw new Error("Incomplete JSON segment at the end");
+            }
+            break;
+          }
+          const chunkString = decoder.decode(value, { stream: true });
+          try {
+            const chunkJson = JSON.parse(chunkString);
+            if ("error" in chunkJson) {
+              const errorJson = JSON.parse(JSON.stringify(chunkJson["error"]));
+              const status = errorJson["status"];
+              const code = errorJson["code"];
+              const errorMessage = `got status: ${status}. ${JSON.stringify(chunkJson)}`;
+              if (code >= 400 && code < 600) {
+                const apiError = new ApiError({
+                  message: errorMessage,
+                  status: code
+                });
+                throw apiError;
+              }
+            }
+          } catch (e) {
+            const error = e;
+            if (error.name === "ApiError") {
+              throw e;
+            }
+          }
+          buffer += chunkString;
+          let delimiterIndex = -1;
+          let delimiterLength = 0;
+          while (true) {
+            delimiterIndex = -1;
+            delimiterLength = 0;
+            for (const delimiter of delimiters) {
+              const index = buffer.indexOf(delimiter);
+              if (index !== -1 && (delimiterIndex === -1 || index < delimiterIndex)) {
+                delimiterIndex = index;
+                delimiterLength = delimiter.length;
+              }
+            }
+            if (delimiterIndex === -1) {
+              break;
+            }
+            const eventString = buffer.substring(0, delimiterIndex);
+            buffer = buffer.substring(delimiterIndex + delimiterLength);
+            const trimmedEvent = eventString.trim();
+            if (trimmedEvent.startsWith(dataPrefix)) {
+              const processedChunkString = trimmedEvent.substring(dataPrefix.length).trim();
+              try {
+                const partialResponse = new Response(processedChunkString, {
+                  headers: response === null || response === void 0 ? void 0 : response.headers,
+                  status: response === null || response === void 0 ? void 0 : response.status,
+                  statusText: response === null || response === void 0 ? void 0 : response.statusText
+                });
+                yield yield __await(new HttpResponse(partialResponse));
+              } catch (e) {
+                throw new Error(`exception parsing stream chunk ${processedChunkString}. ${e}`);
+              }
+            }
+          }
+        }
+      } finally {
+        reader.releaseLock();
+      }
+    });
+  }
+  async apiCall(url, requestInit) {
+    return fetch(url, requestInit).catch((e) => {
+      throw new Error(`exception ${e} sending request`);
+    });
+  }
+  getDefaultHeaders() {
+    const headers = {};
+    const versionHeaderValue = LIBRARY_LABEL + " " + this.clientOptions.userAgentExtra;
+    headers[USER_AGENT_HEADER] = versionHeaderValue;
+    headers[GOOGLE_API_CLIENT_HEADER] = versionHeaderValue;
+    headers[CONTENT_TYPE_HEADER] = "application/json";
+    return headers;
+  }
+  async getHeadersInternal(httpOptions, url) {
+    const headers = new Headers();
+    if (httpOptions && httpOptions.headers) {
+      for (const [key, value] of Object.entries(httpOptions.headers)) {
+        headers.append(key, value);
+      }
+      if (httpOptions.timeout && httpOptions.timeout > 0) {
+        headers.append(SERVER_TIMEOUT_HEADER, String(Math.ceil(httpOptions.timeout / 1e3)));
+      }
+    }
+    await this.clientOptions.auth.addAuthHeaders(headers, url);
+    return headers;
+  }
+  getFileName(file) {
+    var _a2;
+    let fileName = "";
+    if (typeof file === "string") {
+      fileName = file.replace(/[/\\]+$/, "");
+      fileName = (_a2 = fileName.split(/[/\\]/).pop()) !== null && _a2 !== void 0 ? _a2 : "";
+    }
+    return fileName;
+  }
+  /**
+   * Uploads a file asynchronously using Gemini API only, this is not supported
+   * in Vertex AI.
+   *
+   * @param file The string path to the file to be uploaded or a Blob object.
+   * @param config Optional parameters specified in the `UploadFileConfig`
+   *     interface. @see {@link types.UploadFileConfig}
+   * @return A promise that resolves to a `File` object.
+   * @throws An error if called on a Vertex AI client.
+   * @throws An error if the `mimeType` is not provided and can not be inferred,
+   */
+  async uploadFile(file, config) {
+    var _a2;
+    const fileToUpload = {};
+    if (config != null) {
+      fileToUpload.mimeType = config.mimeType;
+      fileToUpload.name = config.name;
+      fileToUpload.displayName = config.displayName;
+    }
+    if (fileToUpload.name && !fileToUpload.name.startsWith("files/")) {
+      fileToUpload.name = `files/${fileToUpload.name}`;
+    }
+    const uploader = this.clientOptions.uploader;
+    const fileStat = await uploader.stat(file);
+    fileToUpload.sizeBytes = String(fileStat.size);
+    const mimeType = (_a2 = config === null || config === void 0 ? void 0 : config.mimeType) !== null && _a2 !== void 0 ? _a2 : fileStat.type;
+    if (mimeType === void 0 || mimeType === "") {
+      throw new Error("Can not determine mimeType. Please provide mimeType in the config.");
+    }
+    fileToUpload.mimeType = mimeType;
+    const body = {
+      file: fileToUpload
+    };
+    const fileName = this.getFileName(file);
+    const path2 = formatMap("upload/v1beta/files", body["_url"]);
+    const uploadUrl = await this.fetchUploadUrl(path2, fileToUpload.sizeBytes, fileToUpload.mimeType, fileName, body, config === null || config === void 0 ? void 0 : config.httpOptions);
+    return uploader.upload(file, uploadUrl, this);
+  }
+  /**
+   * Uploads a file to a given file search store asynchronously using Gemini API only, this is not supported
+   * in Vertex AI.
+   *
+   * @param fileSearchStoreName The name of the file search store to upload the file to.
+   * @param file The string path to the file to be uploaded or a Blob object.
+   * @param config Optional parameters specified in the `UploadFileConfig`
+   *     interface. @see {@link UploadFileConfig}
+   * @return A promise that resolves to a `File` object.
+   * @throws An error if called on a Vertex AI client.
+   * @throws An error if the `mimeType` is not provided and can not be inferred,
+   */
+  async uploadFileToFileSearchStore(fileSearchStoreName, file, config) {
+    var _a2;
+    const uploader = this.clientOptions.uploader;
+    const fileStat = await uploader.stat(file);
+    const sizeBytes = String(fileStat.size);
+    const mimeType = (_a2 = config === null || config === void 0 ? void 0 : config.mimeType) !== null && _a2 !== void 0 ? _a2 : fileStat.type;
+    if (mimeType === void 0 || mimeType === "") {
+      throw new Error("Can not determine mimeType. Please provide mimeType in the config.");
+    }
+    const path2 = `upload/v1beta/${fileSearchStoreName}:uploadToFileSearchStore`;
+    const fileName = this.getFileName(file);
+    const body = {};
+    if (config != null) {
+      uploadToFileSearchStoreConfigToMldev(config, body);
+    }
+    const uploadUrl = await this.fetchUploadUrl(path2, sizeBytes, mimeType, fileName, body, config === null || config === void 0 ? void 0 : config.httpOptions);
+    return uploader.uploadToFileSearchStore(file, uploadUrl, this);
+  }
+  /**
+   * Downloads a file asynchronously to the specified path.
+   *
+   * @params params - The parameters for the download request, see {@link
+   * types.DownloadFileParameters}
+   */
+  async downloadFile(params) {
+    const downloader = this.clientOptions.downloader;
+    await downloader.download(params, this);
+  }
+  async fetchUploadUrl(path2, sizeBytes, mimeType, fileName, body, configHttpOptions) {
+    var _a2;
+    let httpOptions = {};
+    if (configHttpOptions) {
+      httpOptions = configHttpOptions;
+    } else {
+      httpOptions = {
+        apiVersion: "",
+        // api-version is set in the path.
+        headers: Object.assign({ "Content-Type": "application/json", "X-Goog-Upload-Protocol": "resumable", "X-Goog-Upload-Command": "start", "X-Goog-Upload-Header-Content-Length": `${sizeBytes}`, "X-Goog-Upload-Header-Content-Type": `${mimeType}` }, fileName ? { "X-Goog-Upload-File-Name": fileName } : {})
+      };
+    }
+    const httpResponse = await this.request({
+      path: path2,
+      body: JSON.stringify(body),
+      httpMethod: "POST",
+      httpOptions
+    });
+    if (!httpResponse || !(httpResponse === null || httpResponse === void 0 ? void 0 : httpResponse.headers)) {
+      throw new Error("Server did not return an HttpResponse or the returned HttpResponse did not have headers.");
+    }
+    const uploadUrl = (_a2 = httpResponse === null || httpResponse === void 0 ? void 0 : httpResponse.headers) === null || _a2 === void 0 ? void 0 : _a2["x-goog-upload-url"];
+    if (uploadUrl === void 0) {
+      throw new Error("Failed to get upload url. Server did not return the x-google-upload-url in the headers");
+    }
+    return uploadUrl;
+  }
+};
+async function throwErrorIfNotOK(response) {
+  var _a2;
+  if (response === void 0) {
+    throw new Error("response is undefined");
+  }
+  if (!response.ok) {
+    const status = response.status;
+    let errorBody;
+    if ((_a2 = response.headers.get("content-type")) === null || _a2 === void 0 ? void 0 : _a2.includes("application/json")) {
+      errorBody = await response.json();
+    } else {
+      errorBody = {
+        error: {
+          message: await response.text(),
+          code: response.status,
+          status: response.statusText
+        }
+      };
+    }
+    const errorMessage = JSON.stringify(errorBody);
+    if (status >= 400 && status < 600) {
+      const apiError = new ApiError({
+        message: errorMessage,
+        status
+      });
+      throw apiError;
+    }
+    throw new Error(errorMessage);
+  }
+}
+function includeExtraBodyToRequestInit(requestInit, extraBody) {
+  if (!extraBody || Object.keys(extraBody).length === 0) {
+    return;
+  }
+  if (requestInit.body instanceof Blob) {
+    console.warn("includeExtraBodyToRequestInit: extraBody provided but current request body is a Blob. extraBody will be ignored as merging is not supported for Blob bodies.");
+    return;
+  }
+  let currentBodyObject = {};
+  if (typeof requestInit.body === "string" && requestInit.body.length > 0) {
+    try {
+      const parsedBody = JSON.parse(requestInit.body);
+      if (typeof parsedBody === "object" && parsedBody !== null && !Array.isArray(parsedBody)) {
+        currentBodyObject = parsedBody;
+      } else {
+        console.warn("includeExtraBodyToRequestInit: Original request body is valid JSON but not a non-array object. Skip applying extraBody to the request body.");
+        return;
+      }
+    } catch (e) {
+      console.warn("includeExtraBodyToRequestInit: Original request body is not valid JSON. Skip applying extraBody to the request body.");
+      return;
+    }
+  }
+  function deepMerge(target, source) {
+    const output = Object.assign({}, target);
+    for (const key in source) {
+      if (Object.prototype.hasOwnProperty.call(source, key)) {
+        const sourceValue = source[key];
+        const targetValue = output[key];
+        if (sourceValue && typeof sourceValue === "object" && !Array.isArray(sourceValue) && targetValue && typeof targetValue === "object" && !Array.isArray(targetValue)) {
+          output[key] = deepMerge(targetValue, sourceValue);
+        } else {
+          if (targetValue && sourceValue && typeof targetValue !== typeof sourceValue) {
+            console.warn(`includeExtraBodyToRequestInit:deepMerge: Type mismatch for key "${key}". Original type: ${typeof targetValue}, New type: ${typeof sourceValue}. Overwriting.`);
+          }
+          output[key] = sourceValue;
+        }
+      }
+    }
+    return output;
+  }
+  const mergedBody = deepMerge(currentBodyObject, extraBody);
+  requestInit.body = JSON.stringify(mergedBody);
+}
+var MCP_LABEL = "mcp_used/unknown";
+var hasMcpToolUsageFromMcpToTool = false;
+function hasMcpToolUsage(tools) {
+  for (const tool of tools) {
+    if (isMcpCallableTool(tool)) {
+      return true;
+    }
+    if (typeof tool === "object" && "inputSchema" in tool) {
+      return true;
+    }
+  }
+  return hasMcpToolUsageFromMcpToTool;
+}
+function setMcpUsageHeader(headers) {
+  var _a2;
+  const existingHeader = (_a2 = headers[GOOGLE_API_CLIENT_HEADER]) !== null && _a2 !== void 0 ? _a2 : "";
+  headers[GOOGLE_API_CLIENT_HEADER] = (existingHeader + ` ${MCP_LABEL}`).trimStart();
+}
+function isMcpCallableTool(object) {
+  return object !== null && typeof object === "object" && object instanceof McpCallableTool;
+}
+function listAllTools(mcpClient_1) {
+  return __asyncGenerator(this, arguments, function* listAllTools_1(mcpClient, maxTools = 100) {
+    let cursor = void 0;
+    let numTools = 0;
+    while (numTools < maxTools) {
+      const t = yield __await(mcpClient.listTools({ cursor }));
+      for (const tool of t.tools) {
+        yield yield __await(tool);
+        numTools++;
+      }
+      if (!t.nextCursor) {
+        break;
+      }
+      cursor = t.nextCursor;
+    }
+  });
+}
+var McpCallableTool = class _McpCallableTool {
+  constructor(mcpClients = [], config) {
+    this.mcpTools = [];
+    this.functionNameToMcpClient = {};
+    this.mcpClients = mcpClients;
+    this.config = config;
+  }
+  /**
+   * Creates a McpCallableTool.
+   */
+  static create(mcpClients, config) {
+    return new _McpCallableTool(mcpClients, config);
+  }
+  /**
+   * Validates the function names are not duplicate and initialize the function
+   * name to MCP client mapping.
+   *
+   * @throws {Error} if the MCP tools from the MCP clients have duplicate tool
+   *     names.
+   */
+  async initialize() {
+    var _a2, e_1, _b, _c;
+    if (this.mcpTools.length > 0) {
+      return;
+    }
+    const functionMap = {};
+    const mcpTools = [];
+    for (const mcpClient of this.mcpClients) {
+      try {
+        for (var _d = true, _e = (e_1 = void 0, __asyncValues(listAllTools(mcpClient))), _f; _f = await _e.next(), _a2 = _f.done, !_a2; _d = true) {
+          _c = _f.value;
+          _d = false;
+          const mcpTool = _c;
+          mcpTools.push(mcpTool);
+          const mcpToolName = mcpTool.name;
+          if (functionMap[mcpToolName]) {
+            throw new Error(`Duplicate function name ${mcpToolName} found in MCP tools. Please ensure function names are unique.`);
+          }
+          functionMap[mcpToolName] = mcpClient;
+        }
+      } catch (e_1_1) {
+        e_1 = { error: e_1_1 };
+      } finally {
+        try {
+          if (!_d && !_a2 && (_b = _e.return)) await _b.call(_e);
+        } finally {
+          if (e_1) throw e_1.error;
+        }
+      }
+    }
+    this.mcpTools = mcpTools;
+    this.functionNameToMcpClient = functionMap;
+  }
+  async tool() {
+    await this.initialize();
+    return mcpToolsToGeminiTool(this.mcpTools, this.config);
+  }
+  async callTool(functionCalls) {
+    await this.initialize();
+    const functionCallResponseParts = [];
+    for (const functionCall of functionCalls) {
+      if (functionCall.name in this.functionNameToMcpClient) {
+        const mcpClient = this.functionNameToMcpClient[functionCall.name];
+        let requestOptions = void 0;
+        if (this.config.timeout) {
+          requestOptions = {
+            timeout: this.config.timeout
+          };
+        }
+        const callToolResponse = await mcpClient.callTool(
+          {
+            name: functionCall.name,
+            arguments: functionCall.args
+          },
+          // Set the result schema to undefined to allow MCP to rely on the
+          // default schema.
+          void 0,
+          requestOptions
+        );
+        functionCallResponseParts.push({
+          functionResponse: {
+            name: functionCall.name,
+            response: callToolResponse.isError ? { error: callToolResponse } : callToolResponse
+          }
+        });
+      }
+    }
+    return functionCallResponseParts;
+  }
+};
+function isMcpClient(client) {
+  return client !== null && typeof client === "object" && "listTools" in client && typeof client.listTools === "function";
+}
+function mcpToTool(...args) {
+  hasMcpToolUsageFromMcpToTool = true;
+  if (args.length === 0) {
+    throw new Error("No MCP clients provided");
+  }
+  const maybeConfig = args[args.length - 1];
+  if (isMcpClient(maybeConfig)) {
+    return McpCallableTool.create(args, {});
+  }
+  return McpCallableTool.create(args.slice(0, args.length - 1), maybeConfig);
+}
+async function handleWebSocketMessage$1(apiClient, onmessage, event) {
+  const serverMessage = new LiveMusicServerMessage();
+  let data;
+  if (event.data instanceof Blob) {
+    data = JSON.parse(await event.data.text());
+  } else {
+    data = JSON.parse(event.data);
+  }
+  Object.assign(serverMessage, data);
+  onmessage(serverMessage);
+}
+var LiveMusic = class {
+  constructor(apiClient, auth, webSocketFactory) {
+    this.apiClient = apiClient;
+    this.auth = auth;
+    this.webSocketFactory = webSocketFactory;
+  }
+  /**
+       Establishes a connection to the specified model and returns a
+       LiveMusicSession object representing that connection.
+  
+       @experimental
+  
+       @remarks
+  
+       @param params - The parameters for establishing a connection to the model.
+       @return A live session.
+  
+       @example
+       ```ts
+       let model = 'models/lyria-realtime-exp';
+       const session = await ai.live.music.connect({
+         model: model,
+         callbacks: {
+           onmessage: (e: MessageEvent) => {
+             console.log('Received message from the server: %s\n', debug(e.data));
+           },
+           onerror: (e: ErrorEvent) => {
+             console.log('Error occurred: %s\n', debug(e.error));
+           },
+           onclose: (e: CloseEvent) => {
+             console.log('Connection closed.');
+           },
+         },
+       });
+       ```
+      */
+  async connect(params) {
+    var _a2, _b;
+    if (this.apiClient.isVertexAI()) {
+      throw new Error("Live music is not supported for Vertex AI.");
+    }
+    console.warn("Live music generation is experimental and may change in future versions.");
+    const websocketBaseUrl = this.apiClient.getWebsocketBaseUrl();
+    const apiVersion = this.apiClient.getApiVersion();
+    const headers = mapToHeaders$1(this.apiClient.getDefaultHeaders());
+    const apiKey = this.apiClient.getApiKey();
+    const url = `${websocketBaseUrl}/ws/google.ai.generativelanguage.${apiVersion}.GenerativeService.BidiGenerateMusic?key=${apiKey}`;
+    let onopenResolve = () => {
+    };
+    const onopenPromise = new Promise((resolve) => {
+      onopenResolve = resolve;
+    });
+    const callbacks = params.callbacks;
+    const onopenAwaitedCallback = function() {
+      onopenResolve({});
+    };
+    const apiClient = this.apiClient;
+    const websocketCallbacks = {
+      onopen: onopenAwaitedCallback,
+      onmessage: (event) => {
+        void handleWebSocketMessage$1(apiClient, callbacks.onmessage, event);
+      },
+      onerror: (_a2 = callbacks === null || callbacks === void 0 ? void 0 : callbacks.onerror) !== null && _a2 !== void 0 ? _a2 : function(e) {
+      },
+      onclose: (_b = callbacks === null || callbacks === void 0 ? void 0 : callbacks.onclose) !== null && _b !== void 0 ? _b : function(e) {
+      }
+    };
+    const conn = this.webSocketFactory.create(url, headersToMap$1(headers), websocketCallbacks);
+    conn.connect();
+    await onopenPromise;
+    const model = tModel(this.apiClient, params.model);
+    const setup = { model };
+    const clientMessage = { setup };
+    conn.send(JSON.stringify(clientMessage));
+    return new LiveMusicSession(conn, this.apiClient);
+  }
+};
+var LiveMusicSession = class {
+  constructor(conn, apiClient) {
+    this.conn = conn;
+    this.apiClient = apiClient;
+  }
+  /**
+      Sets inputs to steer music generation. Updates the session's current
+      weighted prompts.
+  
+      @param params - Contains one property, `weightedPrompts`.
+  
+        - `weightedPrompts` to send to the model; weights are normalized to
+          sum to 1.0.
+  
+      @experimental
+     */
+  async setWeightedPrompts(params) {
+    if (!params.weightedPrompts || Object.keys(params.weightedPrompts).length === 0) {
+      throw new Error("Weighted prompts must be set and contain at least one entry.");
+    }
+    const clientContent = liveMusicSetWeightedPromptsParametersToMldev(params);
+    this.conn.send(JSON.stringify({ clientContent }));
+  }
+  /**
+      Sets a configuration to the model. Updates the session's current
+      music generation config.
+  
+      @param params - Contains one property, `musicGenerationConfig`.
+  
+        - `musicGenerationConfig` to set in the model. Passing an empty or
+      undefined config to the model will reset the config to defaults.
+  
+      @experimental
+     */
+  async setMusicGenerationConfig(params) {
+    if (!params.musicGenerationConfig) {
+      params.musicGenerationConfig = {};
+    }
+    const setConfigParameters = liveMusicSetConfigParametersToMldev(params);
+    this.conn.send(JSON.stringify(setConfigParameters));
+  }
+  sendPlaybackControl(playbackControl) {
+    const clientMessage = { playbackControl };
+    this.conn.send(JSON.stringify(clientMessage));
+  }
+  /**
+   * Start the music stream.
+   *
+   * @experimental
+   */
+  play() {
+    this.sendPlaybackControl(LiveMusicPlaybackControl.PLAY);
+  }
+  /**
+   * Temporarily halt the music stream. Use `play` to resume from the current
+   * position.
+   *
+   * @experimental
+   */
+  pause() {
+    this.sendPlaybackControl(LiveMusicPlaybackControl.PAUSE);
+  }
+  /**
+   * Stop the music stream and reset the state. Retains the current prompts
+   * and config.
+   *
+   * @experimental
+   */
+  stop() {
+    this.sendPlaybackControl(LiveMusicPlaybackControl.STOP);
+  }
+  /**
+   * Resets the context of the music generation without stopping it.
+   * Retains the current prompts and config.
+   *
+   * @experimental
+   */
+  resetContext() {
+    this.sendPlaybackControl(LiveMusicPlaybackControl.RESET_CONTEXT);
+  }
+  /**
+       Terminates the WebSocket connection.
+  
+       @experimental
+     */
+  close() {
+    this.conn.close();
+  }
+};
+function headersToMap$1(headers) {
+  const headerMap = {};
+  headers.forEach((value, key) => {
+    headerMap[key] = value;
+  });
+  return headerMap;
+}
+function mapToHeaders$1(map) {
+  const headers = new Headers();
+  for (const [key, value] of Object.entries(map)) {
+    headers.append(key, value);
+  }
+  return headers;
+}
+var FUNCTION_RESPONSE_REQUIRES_ID = "FunctionResponse request must have an `id` field from the response of a ToolCall.FunctionalCalls in Google AI.";
+async function handleWebSocketMessage(apiClient, onmessage, event) {
+  const serverMessage = new LiveServerMessage();
+  let jsonData;
+  if (event.data instanceof Blob) {
+    jsonData = await event.data.text();
+  } else if (event.data instanceof ArrayBuffer) {
+    jsonData = new TextDecoder().decode(event.data);
+  } else {
+    jsonData = event.data;
+  }
+  const data = JSON.parse(jsonData);
+  if (apiClient.isVertexAI()) {
+    const resp = liveServerMessageFromVertex(data);
+    Object.assign(serverMessage, resp);
+  } else {
+    const resp = data;
+    Object.assign(serverMessage, resp);
+  }
+  onmessage(serverMessage);
+}
+var Live = class {
+  constructor(apiClient, auth, webSocketFactory) {
+    this.apiClient = apiClient;
+    this.auth = auth;
+    this.webSocketFactory = webSocketFactory;
+    this.music = new LiveMusic(this.apiClient, this.auth, this.webSocketFactory);
+  }
+  /**
+       Establishes a connection to the specified model with the given
+       configuration and returns a Session object representing that connection.
+  
+       @experimental Built-in MCP support is an experimental feature, may change in
+       future versions.
+  
+       @remarks
+  
+       @param params - The parameters for establishing a connection to the model.
+       @return A live session.
+  
+       @example
+       ```ts
+       let model: string;
+       if (GOOGLE_GENAI_USE_VERTEXAI) {
+         model = 'gemini-2.0-flash-live-preview-04-09';
+       } else {
+         model = 'gemini-live-2.5-flash-preview';
+       }
+       const session = await ai.live.connect({
+         model: model,
+         config: {
+           responseModalities: [Modality.AUDIO],
+         },
+         callbacks: {
+           onopen: () => {
+             console.log('Connected to the socket.');
+           },
+           onmessage: (e: MessageEvent) => {
+             console.log('Received message from the server: %s\n', debug(e.data));
+           },
+           onerror: (e: ErrorEvent) => {
+             console.log('Error occurred: %s\n', debug(e.error));
+           },
+           onclose: (e: CloseEvent) => {
+             console.log('Connection closed.');
+           },
+         },
+       });
+       ```
+      */
+  async connect(params) {
+    var _a2, _b, _c, _d, _e, _f;
+    if (params.config && params.config.httpOptions) {
+      throw new Error("The Live module does not support httpOptions at request-level in LiveConnectConfig yet. Please use the client-level httpOptions configuration instead.");
+    }
+    const websocketBaseUrl = this.apiClient.getWebsocketBaseUrl();
+    const apiVersion = this.apiClient.getApiVersion();
+    let url;
+    const clientHeaders = this.apiClient.getHeaders();
+    if (params.config && params.config.tools && hasMcpToolUsage(params.config.tools)) {
+      setMcpUsageHeader(clientHeaders);
+    }
+    const headers = mapToHeaders(clientHeaders);
+    if (this.apiClient.isVertexAI()) {
+      const project = this.apiClient.getProject();
+      const location = this.apiClient.getLocation();
+      const apiKey = this.apiClient.getApiKey();
+      const hasStandardAuth = !!project && !!location || !!apiKey;
+      if (this.apiClient.getCustomBaseUrl() && !hasStandardAuth) {
+        url = websocketBaseUrl;
+      } else {
+        url = `${websocketBaseUrl}/ws/google.cloud.aiplatform.${apiVersion}.LlmBidiService/BidiGenerateContent`;
+        await this.auth.addAuthHeaders(headers, url);
+      }
+    } else {
+      const apiKey = this.apiClient.getApiKey();
+      let method = "BidiGenerateContent";
+      let keyName = "key";
+      if (apiKey === null || apiKey === void 0 ? void 0 : apiKey.startsWith("auth_tokens/")) {
+        console.warn("Warning: Ephemeral token support is experimental and may change in future versions.");
+        if (apiVersion !== "v1alpha") {
+          console.warn("Warning: The SDK's ephemeral token support is in v1alpha only. Please use const ai = new GoogleGenAI({apiKey: token.name, httpOptions: { apiVersion: 'v1alpha' }}); before session connection.");
+        }
+        method = "BidiGenerateContentConstrained";
+        keyName = "access_token";
+      }
+      url = `${websocketBaseUrl}/ws/google.ai.generativelanguage.${apiVersion}.GenerativeService.${method}?${keyName}=${apiKey}`;
+    }
+    let onopenResolve = () => {
+    };
+    const onopenPromise = new Promise((resolve) => {
+      onopenResolve = resolve;
+    });
+    const callbacks = params.callbacks;
+    const onopenAwaitedCallback = function() {
+      var _a3;
+      (_a3 = callbacks === null || callbacks === void 0 ? void 0 : callbacks.onopen) === null || _a3 === void 0 ? void 0 : _a3.call(callbacks);
+      onopenResolve({});
+    };
+    const apiClient = this.apiClient;
+    const websocketCallbacks = {
+      onopen: onopenAwaitedCallback,
+      onmessage: (event) => {
+        void handleWebSocketMessage(apiClient, callbacks.onmessage, event);
+      },
+      onerror: (_a2 = callbacks === null || callbacks === void 0 ? void 0 : callbacks.onerror) !== null && _a2 !== void 0 ? _a2 : function(e) {
+      },
+      onclose: (_b = callbacks === null || callbacks === void 0 ? void 0 : callbacks.onclose) !== null && _b !== void 0 ? _b : function(e) {
+      }
+    };
+    const conn = this.webSocketFactory.create(url, headersToMap(headers), websocketCallbacks);
+    conn.connect();
+    await onopenPromise;
+    let transformedModel = tModel(this.apiClient, params.model);
+    if (this.apiClient.isVertexAI() && transformedModel.startsWith("publishers/")) {
+      const project = this.apiClient.getProject();
+      const location = this.apiClient.getLocation();
+      if (project && location) {
+        transformedModel = `projects/${project}/locations/${location}/` + transformedModel;
+      }
+    }
+    let clientMessage = {};
+    if (this.apiClient.isVertexAI() && ((_c = params.config) === null || _c === void 0 ? void 0 : _c.responseModalities) === void 0) {
+      if (params.config === void 0) {
+        params.config = { responseModalities: [Modality.AUDIO] };
+      } else {
+        params.config.responseModalities = [Modality.AUDIO];
+      }
+    }
+    if ((_d = params.config) === null || _d === void 0 ? void 0 : _d.generationConfig) {
+      console.warn("Setting `LiveConnectConfig.generation_config` is deprecated, please set the fields on `LiveConnectConfig` directly. This will become an error in a future version (not before Q3 2025).");
+    }
+    const inputTools = (_f = (_e = params.config) === null || _e === void 0 ? void 0 : _e.tools) !== null && _f !== void 0 ? _f : [];
+    const convertedTools = [];
+    for (const tool of inputTools) {
+      if (this.isCallableTool(tool)) {
+        const callableTool = tool;
+        convertedTools.push(await callableTool.tool());
+      } else {
+        convertedTools.push(tool);
+      }
+    }
+    if (convertedTools.length > 0) {
+      params.config.tools = convertedTools;
+    }
+    const liveConnectParameters = {
+      model: transformedModel,
+      config: params.config,
+      callbacks: params.callbacks
+    };
+    if (this.apiClient.isVertexAI()) {
+      clientMessage = liveConnectParametersToVertex(this.apiClient, liveConnectParameters);
+    } else {
+      clientMessage = liveConnectParametersToMldev(this.apiClient, liveConnectParameters);
+    }
+    delete clientMessage["config"];
+    conn.send(JSON.stringify(clientMessage));
+    return new Session(conn, this.apiClient);
+  }
+  // TODO: b/416041229 - Abstract this method to a common place.
+  isCallableTool(tool) {
+    return "callTool" in tool && typeof tool.callTool === "function";
+  }
+};
+var defaultLiveSendClientContentParamerters = {
+  turnComplete: true
+};
+var Session = class {
+  constructor(conn, apiClient) {
+    this.conn = conn;
+    this.apiClient = apiClient;
+  }
+  tLiveClientContent(apiClient, params) {
+    if (params.turns !== null && params.turns !== void 0) {
+      let contents = [];
+      try {
+        contents = tContents(params.turns);
+        if (!apiClient.isVertexAI()) {
+          contents = contents.map((item) => contentToMldev$1(item));
+        }
+      } catch (_a2) {
+        throw new Error(`Failed to parse client content "turns", type: '${typeof params.turns}'`);
+      }
+      return {
+        clientContent: { turns: contents, turnComplete: params.turnComplete }
+      };
+    }
+    return {
+      clientContent: { turnComplete: params.turnComplete }
+    };
+  }
+  tLiveClienttToolResponse(apiClient, params) {
+    let functionResponses = [];
+    if (params.functionResponses == null) {
+      throw new Error("functionResponses is required.");
+    }
+    if (!Array.isArray(params.functionResponses)) {
+      functionResponses = [params.functionResponses];
+    } else {
+      functionResponses = params.functionResponses;
+    }
+    if (functionResponses.length === 0) {
+      throw new Error("functionResponses is required.");
+    }
+    for (const functionResponse of functionResponses) {
+      if (typeof functionResponse !== "object" || functionResponse === null || !("name" in functionResponse) || !("response" in functionResponse)) {
+        throw new Error(`Could not parse function response, type '${typeof functionResponse}'.`);
+      }
+      if (!apiClient.isVertexAI() && !("id" in functionResponse)) {
+        throw new Error(FUNCTION_RESPONSE_REQUIRES_ID);
+      }
+    }
+    const clientMessage = {
+      toolResponse: { functionResponses }
+    };
+    return clientMessage;
+  }
+  /**
+      Send a message over the established connection.
+  
+      @param params - Contains two **optional** properties, `turns` and
+          `turnComplete`.
+  
+        - `turns` will be converted to a `Content[]`
+        - `turnComplete: true` [default] indicates that you are done sending
+          content and expect a response. If `turnComplete: false`, the server
+          will wait for additional messages before starting generation.
+  
+      @experimental
+  
+      @remarks
+      There are two ways to send messages to the live API:
+      `sendClientContent` and `sendRealtimeInput`.
+  
+      `sendClientContent` messages are added to the model context **in order**.
+      Having a conversation using `sendClientContent` messages is roughly
+      equivalent to using the `Chat.sendMessageStream`, except that the state of
+      the `chat` history is stored on the API server instead of locally.
+  
+      Because of `sendClientContent`'s order guarantee, the model cannot respons
+      as quickly to `sendClientContent` messages as to `sendRealtimeInput`
+      messages. This makes the biggest difference when sending objects that have
+      significant preprocessing time (typically images).
+  
+      The `sendClientContent` message sends a `Content[]`
+      which has more options than the `Blob` sent by `sendRealtimeInput`.
+  
+      So the main use-cases for `sendClientContent` over `sendRealtimeInput` are:
+  
+      - Sending anything that can't be represented as a `Blob` (text,
+      `sendClientContent({turns="Hello?"}`)).
+      - Managing turns when not using audio input and voice activity detection.
+        (`sendClientContent({turnComplete:true})` or the short form
+      `sendClientContent()`)
+      - Prefilling a conversation context
+        ```
+        sendClientContent({
+            turns: [
+              Content({role:user, parts:...}),
+              Content({role:user, parts:...}),
+              ...
+            ]
+        })
+        ```
+      @experimental
+     */
+  sendClientContent(params) {
+    params = Object.assign(Object.assign({}, defaultLiveSendClientContentParamerters), params);
+    const clientMessage = this.tLiveClientContent(this.apiClient, params);
+    this.conn.send(JSON.stringify(clientMessage));
+  }
+  /**
+      Send a realtime message over the established connection.
+  
+      @param params - Contains one property, `media`.
+  
+        - `media` will be converted to a `Blob`
+  
+      @experimental
+  
+      @remarks
+      Use `sendRealtimeInput` for realtime audio chunks and video frames (images).
+  
+      With `sendRealtimeInput` the api will respond to audio automatically
+      based on voice activity detection (VAD).
+  
+      `sendRealtimeInput` is optimized for responsivness at the expense of
+      deterministic ordering guarantees. Audio and video tokens are to the
+      context when they become available.
+  
+      Note: The Call signature expects a `Blob` object, but only a subset
+      of audio and image mimetypes are allowed.
+     */
+  sendRealtimeInput(params) {
+    let clientMessage = {};
+    if (this.apiClient.isVertexAI()) {
+      clientMessage = {
+        "realtimeInput": liveSendRealtimeInputParametersToVertex(params)
+      };
+    } else {
+      clientMessage = {
+        "realtimeInput": liveSendRealtimeInputParametersToMldev(params)
+      };
+    }
+    this.conn.send(JSON.stringify(clientMessage));
+  }
+  /**
+      Send a function response message over the established connection.
+  
+      @param params - Contains property `functionResponses`.
+  
+        - `functionResponses` will be converted to a `functionResponses[]`
+  
+      @remarks
+      Use `sendFunctionResponse` to reply to `LiveServerToolCall` from the server.
+  
+      Use {@link types.LiveConnectConfig#tools} to configure the callable functions.
+  
+      @experimental
+     */
+  sendToolResponse(params) {
+    if (params.functionResponses == null) {
+      throw new Error("Tool response parameters are required.");
+    }
+    const clientMessage = this.tLiveClienttToolResponse(this.apiClient, params);
+    this.conn.send(JSON.stringify(clientMessage));
+  }
+  /**
+       Terminates the WebSocket connection.
+  
+       @experimental
+  
+       @example
+       ```ts
+       let model: string;
+       if (GOOGLE_GENAI_USE_VERTEXAI) {
+         model = 'gemini-2.0-flash-live-preview-04-09';
+       } else {
+         model = 'gemini-live-2.5-flash-preview';
+       }
+       const session = await ai.live.connect({
+         model: model,
+         config: {
+           responseModalities: [Modality.AUDIO],
+         }
+       });
+  
+       session.close();
+       ```
+     */
+  close() {
+    this.conn.close();
+  }
+};
+function headersToMap(headers) {
+  const headerMap = {};
+  headers.forEach((value, key) => {
+    headerMap[key] = value;
+  });
+  return headerMap;
+}
+function mapToHeaders(map) {
+  const headers = new Headers();
+  for (const [key, value] of Object.entries(map)) {
+    headers.append(key, value);
+  }
+  return headers;
+}
+var DEFAULT_MAX_REMOTE_CALLS = 10;
+function shouldDisableAfc(config) {
+  var _a2, _b, _c;
+  if ((_a2 = config === null || config === void 0 ? void 0 : config.automaticFunctionCalling) === null || _a2 === void 0 ? void 0 : _a2.disable) {
+    return true;
+  }
+  let callableToolsPresent = false;
+  for (const tool of (_b = config === null || config === void 0 ? void 0 : config.tools) !== null && _b !== void 0 ? _b : []) {
+    if (isCallableTool(tool)) {
+      callableToolsPresent = true;
+      break;
+    }
+  }
+  if (!callableToolsPresent) {
+    return true;
+  }
+  const maxCalls = (_c = config === null || config === void 0 ? void 0 : config.automaticFunctionCalling) === null || _c === void 0 ? void 0 : _c.maximumRemoteCalls;
+  if (maxCalls && (maxCalls < 0 || !Number.isInteger(maxCalls)) || maxCalls == 0) {
+    console.warn("Invalid maximumRemoteCalls value provided for automatic function calling. Disabled automatic function calling. Please provide a valid integer value greater than 0. maximumRemoteCalls provided:", maxCalls);
+    return true;
+  }
+  return false;
+}
+function isCallableTool(tool) {
+  return "callTool" in tool && typeof tool.callTool === "function";
+}
+function hasCallableTools(params) {
+  var _a2, _b, _c;
+  return (_c = (_b = (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.tools) === null || _b === void 0 ? void 0 : _b.some((tool) => isCallableTool(tool))) !== null && _c !== void 0 ? _c : false;
+}
+function findAfcIncompatibleToolIndexes(params) {
+  var _a2;
+  const afcIncompatibleToolIndexes = [];
+  if (!((_a2 = params === null || params === void 0 ? void 0 : params.config) === null || _a2 === void 0 ? void 0 : _a2.tools)) {
+    return afcIncompatibleToolIndexes;
+  }
+  params.config.tools.forEach((tool, index) => {
+    if (isCallableTool(tool)) {
+      return;
+    }
+    const geminiTool = tool;
+    if (geminiTool.functionDeclarations && geminiTool.functionDeclarations.length > 0) {
+      afcIncompatibleToolIndexes.push(index);
+    }
+  });
+  return afcIncompatibleToolIndexes;
+}
+function shouldAppendAfcHistory(config) {
+  var _a2;
+  return !((_a2 = config === null || config === void 0 ? void 0 : config.automaticFunctionCalling) === null || _a2 === void 0 ? void 0 : _a2.ignoreCallHistory);
+}
+var Models = class extends BaseModule {
+  constructor(apiClient) {
+    super();
+    this.apiClient = apiClient;
+    this.generateContent = async (params) => {
+      var _a2, _b, _c, _d, _e;
+      const transformedParams = await this.processParamsMaybeAddMcpUsage(params);
+      this.maybeMoveToResponseJsonSchem(params);
+      if (!hasCallableTools(params) || shouldDisableAfc(params.config)) {
+        return await this.generateContentInternal(transformedParams);
+      }
+      const incompatibleToolIndexes = findAfcIncompatibleToolIndexes(params);
+      if (incompatibleToolIndexes.length > 0) {
+        const formattedIndexes = incompatibleToolIndexes.map((index) => `tools[${index}]`).join(", ");
+        throw new Error(`Automatic function calling with CallableTools (or MCP objects) and basic FunctionDeclarations is not yet supported. Incompatible tools found at ${formattedIndexes}.`);
+      }
+      let response;
+      let functionResponseContent;
+      const automaticFunctionCallingHistory = tContents(transformedParams.contents);
+      const maxRemoteCalls = (_c = (_b = (_a2 = transformedParams.config) === null || _a2 === void 0 ? void 0 : _a2.automaticFunctionCalling) === null || _b === void 0 ? void 0 : _b.maximumRemoteCalls) !== null && _c !== void 0 ? _c : DEFAULT_MAX_REMOTE_CALLS;
+      let remoteCalls = 0;
+      while (remoteCalls < maxRemoteCalls) {
+        response = await this.generateContentInternal(transformedParams);
+        if (!response.functionCalls || response.functionCalls.length === 0) {
+          break;
+        }
+        const responseContent = response.candidates[0].content;
+        const functionResponseParts = [];
+        for (const tool of (_e = (_d = params.config) === null || _d === void 0 ? void 0 : _d.tools) !== null && _e !== void 0 ? _e : []) {
+          if (isCallableTool(tool)) {
+            const callableTool = tool;
+            const parts = await callableTool.callTool(response.functionCalls);
+            functionResponseParts.push(...parts);
+          }
+        }
+        remoteCalls++;
+        functionResponseContent = {
+          role: "user",
+          parts: functionResponseParts
+        };
+        transformedParams.contents = tContents(transformedParams.contents);
+        transformedParams.contents.push(responseContent);
+        transformedParams.contents.push(functionResponseContent);
+        if (shouldAppendAfcHistory(transformedParams.config)) {
+          automaticFunctionCallingHistory.push(responseContent);
+          automaticFunctionCallingHistory.push(functionResponseContent);
+        }
+      }
+      if (shouldAppendAfcHistory(transformedParams.config)) {
+        response.automaticFunctionCallingHistory = automaticFunctionCallingHistory;
+      }
+      return response;
+    };
+    this.generateContentStream = async (params) => {
+      var _a2, _b, _c, _d, _e;
+      this.maybeMoveToResponseJsonSchem(params);
+      if (shouldDisableAfc(params.config)) {
+        const transformedParams = await this.processParamsMaybeAddMcpUsage(params);
+        return await this.generateContentStreamInternal(transformedParams);
+      }
+      const incompatibleToolIndexes = findAfcIncompatibleToolIndexes(params);
+      if (incompatibleToolIndexes.length > 0) {
+        const formattedIndexes = incompatibleToolIndexes.map((index) => `tools[${index}]`).join(", ");
+        throw new Error(`Incompatible tools found at ${formattedIndexes}. Automatic function calling with CallableTools (or MCP objects) and basic FunctionDeclarations" is not yet supported.`);
+      }
+      const streamFunctionCall = (_c = (_b = (_a2 = params === null || params === void 0 ? void 0 : params.config) === null || _a2 === void 0 ? void 0 : _a2.toolConfig) === null || _b === void 0 ? void 0 : _b.functionCallingConfig) === null || _c === void 0 ? void 0 : _c.streamFunctionCallArguments;
+      const disableAfc = (_e = (_d = params === null || params === void 0 ? void 0 : params.config) === null || _d === void 0 ? void 0 : _d.automaticFunctionCalling) === null || _e === void 0 ? void 0 : _e.disable;
+      if (streamFunctionCall && !disableAfc) {
+        throw new Error("Running in streaming mode with 'streamFunctionCallArguments' enabled, this feature is not compatible with automatic function calling (AFC). Please set 'config.automaticFunctionCalling.disable' to true to disable AFC or leave 'config.toolConfig.functionCallingConfig.streamFunctionCallArguments' to be undefined or set to false to disable streaming function call arguments feature.");
+      }
+      return await this.processAfcStream(params);
+    };
+    this.generateImages = async (params) => {
+      return await this.generateImagesInternal(params).then((apiResponse) => {
+        var _a2;
+        let positivePromptSafetyAttributes;
+        const generatedImages = [];
+        if (apiResponse === null || apiResponse === void 0 ? void 0 : apiResponse.generatedImages) {
+          for (const generatedImage of apiResponse.generatedImages) {
+            if (generatedImage && (generatedImage === null || generatedImage === void 0 ? void 0 : generatedImage.safetyAttributes) && ((_a2 = generatedImage === null || generatedImage === void 0 ? void 0 : generatedImage.safetyAttributes) === null || _a2 === void 0 ? void 0 : _a2.contentType) === "Positive Prompt") {
+              positivePromptSafetyAttributes = generatedImage === null || generatedImage === void 0 ? void 0 : generatedImage.safetyAttributes;
+            } else {
+              generatedImages.push(generatedImage);
+            }
+          }
+        }
+        let response;
+        if (positivePromptSafetyAttributes) {
+          response = {
+            generatedImages,
+            positivePromptSafetyAttributes,
+            sdkHttpResponse: apiResponse.sdkHttpResponse
+          };
+        } else {
+          response = {
+            generatedImages,
+            sdkHttpResponse: apiResponse.sdkHttpResponse
+          };
+        }
+        return response;
+      });
+    };
+    this.list = async (params) => {
+      var _a2;
+      const defaultConfig = {
+        queryBase: true
+      };
+      const actualConfig = Object.assign(Object.assign({}, defaultConfig), params === null || params === void 0 ? void 0 : params.config);
+      const actualParams = {
+        config: actualConfig
+      };
+      if (this.apiClient.isVertexAI()) {
+        if (!actualParams.config.queryBase) {
+          if ((_a2 = actualParams.config) === null || _a2 === void 0 ? void 0 : _a2.filter) {
+            throw new Error("Filtering tuned models list for Vertex AI is not currently supported");
+          } else {
+            actualParams.config.filter = "labels.tune-type:*";
+          }
+        }
+      }
+      return new Pager(PagedItem.PAGED_ITEM_MODELS, (x) => this.listInternal(x), await this.listInternal(actualParams), actualParams);
+    };
+    this.editImage = async (params) => {
+      const paramsInternal = {
+        model: params.model,
+        prompt: params.prompt,
+        referenceImages: [],
+        config: params.config
+      };
+      if (params.referenceImages) {
+        if (params.referenceImages) {
+          paramsInternal.referenceImages = params.referenceImages.map((img) => img.toReferenceImageAPI());
+        }
+      }
+      return await this.editImageInternal(paramsInternal);
+    };
+    this.upscaleImage = async (params) => {
+      let apiConfig = {
+        numberOfImages: 1,
+        mode: "upscale"
+      };
+      if (params.config) {
+        apiConfig = Object.assign(Object.assign({}, apiConfig), params.config);
+      }
+      const apiParams = {
+        model: params.model,
+        image: params.image,
+        upscaleFactor: params.upscaleFactor,
+        config: apiConfig
+      };
+      return await this.upscaleImageInternal(apiParams);
+    };
+    this.generateVideos = async (params) => {
+      var _a2, _b, _c, _d, _e, _f;
+      if ((params.prompt || params.image || params.video) && params.source) {
+        throw new Error("Source and prompt/image/video are mutually exclusive. Please only use source.");
+      }
+      if (!this.apiClient.isVertexAI()) {
+        if (((_a2 = params.video) === null || _a2 === void 0 ? void 0 : _a2.uri) && ((_b = params.video) === null || _b === void 0 ? void 0 : _b.videoBytes)) {
+          params.video = {
+            uri: params.video.uri,
+            mimeType: params.video.mimeType
+          };
+        } else if (((_d = (_c = params.source) === null || _c === void 0 ? void 0 : _c.video) === null || _d === void 0 ? void 0 : _d.uri) && ((_f = (_e = params.source) === null || _e === void 0 ? void 0 : _e.video) === null || _f === void 0 ? void 0 : _f.videoBytes)) {
+          params.source.video = {
+            uri: params.source.video.uri,
+            mimeType: params.source.video.mimeType
+          };
+        }
+      }
+      return await this.generateVideosInternal(params);
+    };
+  }
+  /**
+   * This logic is needed for GenerateContentConfig only.
+   * Previously we made GenerateContentConfig.responseSchema field to accept
+   * unknown. Since v1.9.0, we switch to use backend JSON schema support.
+   * To maintain backward compatibility, we move the data that was treated as
+   * JSON schema from the responseSchema field to the responseJsonSchema field.
+   */
+  maybeMoveToResponseJsonSchem(params) {
+    if (params.config && params.config.responseSchema) {
+      if (!params.config.responseJsonSchema) {
+        if (Object.keys(params.config.responseSchema).includes("$schema")) {
+          params.config.responseJsonSchema = params.config.responseSchema;
+          delete params.config.responseSchema;
+        }
+      }
+    }
+    return;
+  }
+  /**
+   * Transforms the CallableTools in the parameters to be simply Tools, it
+   * copies the params into a new object and replaces the tools, it does not
+   * modify the original params. Also sets the MCP usage header if there are
+   * MCP tools in the parameters.
+   */
+  async processParamsMaybeAddMcpUsage(params) {
+    var _a2, _b, _c;
+    const tools = (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.tools;
+    if (!tools) {
+      return params;
+    }
+    const transformedTools = await Promise.all(tools.map(async (tool) => {
+      if (isCallableTool(tool)) {
+        const callableTool = tool;
+        return await callableTool.tool();
+      }
+      return tool;
+    }));
+    const newParams = {
+      model: params.model,
+      contents: params.contents,
+      config: Object.assign(Object.assign({}, params.config), { tools: transformedTools })
+    };
+    newParams.config.tools = transformedTools;
+    if (params.config && params.config.tools && hasMcpToolUsage(params.config.tools)) {
+      const headers = (_c = (_b = params.config.httpOptions) === null || _b === void 0 ? void 0 : _b.headers) !== null && _c !== void 0 ? _c : {};
+      let newHeaders = Object.assign({}, headers);
+      if (Object.keys(newHeaders).length === 0) {
+        newHeaders = this.apiClient.getDefaultHeaders();
+      }
+      setMcpUsageHeader(newHeaders);
+      newParams.config.httpOptions = Object.assign(Object.assign({}, params.config.httpOptions), { headers: newHeaders });
+    }
+    return newParams;
+  }
+  async initAfcToolsMap(params) {
+    var _a2, _b, _c;
+    const afcTools = /* @__PURE__ */ new Map();
+    for (const tool of (_b = (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.tools) !== null && _b !== void 0 ? _b : []) {
+      if (isCallableTool(tool)) {
+        const callableTool = tool;
+        const toolDeclaration = await callableTool.tool();
+        for (const declaration of (_c = toolDeclaration.functionDeclarations) !== null && _c !== void 0 ? _c : []) {
+          if (!declaration.name) {
+            throw new Error("Function declaration name is required.");
+          }
+          if (afcTools.has(declaration.name)) {
+            throw new Error(`Duplicate tool declaration name: ${declaration.name}`);
+          }
+          afcTools.set(declaration.name, callableTool);
+        }
+      }
+    }
+    return afcTools;
+  }
+  async processAfcStream(params) {
+    var _a2, _b, _c;
+    const maxRemoteCalls = (_c = (_b = (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.automaticFunctionCalling) === null || _b === void 0 ? void 0 : _b.maximumRemoteCalls) !== null && _c !== void 0 ? _c : DEFAULT_MAX_REMOTE_CALLS;
+    let wereFunctionsCalled = false;
+    let remoteCallCount = 0;
+    const afcToolsMap = await this.initAfcToolsMap(params);
+    return (function(models, afcTools, params2) {
+      return __asyncGenerator(this, arguments, function* () {
+        var _a3, e_1, _b2, _c2;
+        var _d, _e;
+        while (remoteCallCount < maxRemoteCalls) {
+          if (wereFunctionsCalled) {
+            remoteCallCount++;
+            wereFunctionsCalled = false;
+          }
+          const transformedParams = yield __await(models.processParamsMaybeAddMcpUsage(params2));
+          const response = yield __await(models.generateContentStreamInternal(transformedParams));
+          const functionResponses = [];
+          const responseContents = [];
+          try {
+            for (var _f = true, response_1 = (e_1 = void 0, __asyncValues(response)), response_1_1; response_1_1 = yield __await(response_1.next()), _a3 = response_1_1.done, !_a3; _f = true) {
+              _c2 = response_1_1.value;
+              _f = false;
+              const chunk = _c2;
+              yield yield __await(chunk);
+              if (chunk.candidates && ((_d = chunk.candidates[0]) === null || _d === void 0 ? void 0 : _d.content)) {
+                responseContents.push(chunk.candidates[0].content);
+                for (const part of (_e = chunk.candidates[0].content.parts) !== null && _e !== void 0 ? _e : []) {
+                  if (remoteCallCount < maxRemoteCalls && part.functionCall) {
+                    if (!part.functionCall.name) {
+                      throw new Error("Function call name was not returned by the model.");
+                    }
+                    if (!afcTools.has(part.functionCall.name)) {
+                      throw new Error(`Automatic function calling was requested, but not all the tools the model used implement the CallableTool interface. Available tools: ${afcTools.keys()}, mising tool: ${part.functionCall.name}`);
+                    } else {
+                      const responseParts = yield __await(afcTools.get(part.functionCall.name).callTool([part.functionCall]));
+                      functionResponses.push(...responseParts);
+                    }
+                  }
+                }
+              }
+            }
+          } catch (e_1_1) {
+            e_1 = { error: e_1_1 };
+          } finally {
+            try {
+              if (!_f && !_a3 && (_b2 = response_1.return)) yield __await(_b2.call(response_1));
+            } finally {
+              if (e_1) throw e_1.error;
+            }
+          }
+          if (functionResponses.length > 0) {
+            wereFunctionsCalled = true;
+            const typedResponseChunk = new GenerateContentResponse();
+            typedResponseChunk.candidates = [
+              {
+                content: {
+                  role: "user",
+                  parts: functionResponses
+                }
+              }
+            ];
+            yield yield __await(typedResponseChunk);
+            const newContents = [];
+            newContents.push(...responseContents);
+            newContents.push({
+              role: "user",
+              parts: functionResponses
+            });
+            const updatedContents = tContents(params2.contents).concat(newContents);
+            params2.contents = updatedContents;
+          } else {
+            break;
+          }
+        }
+      });
+    })(this, afcToolsMap, params);
+  }
+  async generateContentInternal(params) {
+    var _a2, _b, _c, _d;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = generateContentParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{model}:generateContent", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = generateContentResponseFromVertex(apiResponse);
+        const typedResp = new GenerateContentResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      const body = generateContentParametersToMldev(this.apiClient, params);
+      path2 = formatMap("{model}:generateContent", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
+        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = generateContentResponseFromMldev(apiResponse);
+        const typedResp = new GenerateContentResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    }
+  }
+  async generateContentStreamInternal(params) {
+    var _a2, _b, _c, _d;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = generateContentParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{model}:streamGenerateContent?alt=sse", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      const apiClient = this.apiClient;
+      response = apiClient.requestStream({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      });
+      return response.then(function(apiResponse) {
+        return __asyncGenerator(this, arguments, function* () {
+          var _a3, e_2, _b2, _c2;
+          try {
+            for (var _d2 = true, apiResponse_1 = __asyncValues(apiResponse), apiResponse_1_1; apiResponse_1_1 = yield __await(apiResponse_1.next()), _a3 = apiResponse_1_1.done, !_a3; _d2 = true) {
+              _c2 = apiResponse_1_1.value;
+              _d2 = false;
+              const chunk = _c2;
+              const resp = generateContentResponseFromVertex(yield __await(chunk.json()), params);
+              resp["sdkHttpResponse"] = {
+                headers: chunk.headers
+              };
+              const typedResp = new GenerateContentResponse();
+              Object.assign(typedResp, resp);
+              yield yield __await(typedResp);
+            }
+          } catch (e_2_1) {
+            e_2 = { error: e_2_1 };
+          } finally {
+            try {
+              if (!_d2 && !_a3 && (_b2 = apiResponse_1.return)) yield __await(_b2.call(apiResponse_1));
+            } finally {
+              if (e_2) throw e_2.error;
+            }
+          }
+        });
+      });
+    } else {
+      const body = generateContentParametersToMldev(this.apiClient, params);
+      path2 = formatMap("{model}:streamGenerateContent?alt=sse", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      const apiClient = this.apiClient;
+      response = apiClient.requestStream({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
+        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
+      });
+      return response.then(function(apiResponse) {
+        return __asyncGenerator(this, arguments, function* () {
+          var _a3, e_3, _b2, _c2;
+          try {
+            for (var _d2 = true, apiResponse_2 = __asyncValues(apiResponse), apiResponse_2_1; apiResponse_2_1 = yield __await(apiResponse_2.next()), _a3 = apiResponse_2_1.done, !_a3; _d2 = true) {
+              _c2 = apiResponse_2_1.value;
+              _d2 = false;
+              const chunk = _c2;
+              const resp = generateContentResponseFromMldev(yield __await(chunk.json()), params);
+              resp["sdkHttpResponse"] = {
+                headers: chunk.headers
+              };
+              const typedResp = new GenerateContentResponse();
+              Object.assign(typedResp, resp);
+              yield yield __await(typedResp);
+            }
+          } catch (e_3_1) {
+            e_3 = { error: e_3_1 };
+          } finally {
+            try {
+              if (!_d2 && !_a3 && (_b2 = apiResponse_2.return)) yield __await(_b2.call(apiResponse_2));
+            } finally {
+              if (e_3) throw e_3.error;
+            }
+          }
+        });
+      });
+    }
+  }
+  /**
+   * Calculates embeddings for the given contents. Only text is supported.
+   *
+   * @param params - The parameters for embedding contents.
+   * @return The response from the API.
+   *
+   * @example
+   * ```ts
+   * const response = await ai.models.embedContent({
+   *  model: 'text-embedding-004',
+   *  contents: [
+   *    'What is your name?',
+   *    'What is your favorite color?',
+   *  ],
+   *  config: {
+   *    outputDimensionality: 64,
+   *  },
+   * });
+   * console.log(response);
+   * ```
+   */
+  async embedContent(params) {
+    var _a2, _b, _c, _d;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = embedContentParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{model}:predict", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = embedContentResponseFromVertex(apiResponse);
+        const typedResp = new EmbedContentResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      const body = embedContentParametersToMldev(this.apiClient, params);
+      path2 = formatMap("{model}:batchEmbedContents", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
+        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = embedContentResponseFromMldev(apiResponse);
+        const typedResp = new EmbedContentResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    }
+  }
+  /**
+   * Private method for generating images.
+   */
+  async generateImagesInternal(params) {
+    var _a2, _b, _c, _d;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = generateImagesParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{model}:predict", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = generateImagesResponseFromVertex(apiResponse);
+        const typedResp = new GenerateImagesResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      const body = generateImagesParametersToMldev(this.apiClient, params);
+      path2 = formatMap("{model}:predict", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
+        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = generateImagesResponseFromMldev(apiResponse);
+        const typedResp = new GenerateImagesResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    }
+  }
+  /**
+   * Private method for editing an image.
+   */
+  async editImageInternal(params) {
+    var _a2, _b;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = editImageParametersInternalToVertex(this.apiClient, params);
+      path2 = formatMap("{model}:predict", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = editImageResponseFromVertex(apiResponse);
+        const typedResp = new EditImageResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      throw new Error("This method is only supported by the Vertex AI.");
+    }
+  }
+  /**
+   * Private method for upscaling an image.
+   */
+  async upscaleImageInternal(params) {
+    var _a2, _b;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = upscaleImageAPIParametersInternalToVertex(this.apiClient, params);
+      path2 = formatMap("{model}:predict", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = upscaleImageResponseFromVertex(apiResponse);
+        const typedResp = new UpscaleImageResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      throw new Error("This method is only supported by the Vertex AI.");
+    }
+  }
+  /**
+   * Recontextualizes an image.
+   *
+   * There are two types of recontextualization currently supported:
+   * 1) Imagen Product Recontext - Generate images of products in new scenes
+   *    and contexts.
+   * 2) Virtual Try-On: Generate images of persons modeling fashion products.
+   *
+   * @param params - The parameters for recontextualizing an image.
+   * @return The response from the API.
+   *
+   * @example
+   * ```ts
+   * const response1 = await ai.models.recontextImage({
+   *  model: 'imagen-product-recontext-preview-06-30',
+   *  source: {
+   *    prompt: 'In a modern kitchen setting.',
+   *    productImages: [productImage],
+   *  },
+   *  config: {
+   *    numberOfImages: 1,
+   *  },
+   * });
+   * console.log(response1?.generatedImages?.[0]?.image?.imageBytes);
+   *
+   * const response2 = await ai.models.recontextImage({
+   *  model: 'virtual-try-on-001',
+   *  source: {
+   *    personImage: personImage,
+   *    productImages: [productImage],
+   *  },
+   *  config: {
+   *    numberOfImages: 1,
+   *  },
+   * });
+   * console.log(response2?.generatedImages?.[0]?.image?.imageBytes);
+   * ```
+   */
+  async recontextImage(params) {
+    var _a2, _b;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = recontextImageParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{model}:predict", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response.then((apiResponse) => {
+        const resp = recontextImageResponseFromVertex(apiResponse);
+        const typedResp = new RecontextImageResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      throw new Error("This method is only supported by the Vertex AI.");
+    }
+  }
+  /**
+   * Segments an image, creating a mask of a specified area.
+   *
+   * @param params - The parameters for segmenting an image.
+   * @return The response from the API.
+   *
+   * @example
+   * ```ts
+   * const response = await ai.models.segmentImage({
+   *  model: 'image-segmentation-001',
+   *  source: {
+   *    image: image,
+   *  },
+   *  config: {
+   *    mode: 'foreground',
+   *  },
+   * });
+   * console.log(response?.generatedMasks?.[0]?.mask?.imageBytes);
+   * ```
+   */
+  async segmentImage(params) {
+    var _a2, _b;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = segmentImageParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{model}:predict", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response.then((apiResponse) => {
+        const resp = segmentImageResponseFromVertex(apiResponse);
+        const typedResp = new SegmentImageResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      throw new Error("This method is only supported by the Vertex AI.");
+    }
+  }
+  /**
+   * Fetches information about a model by name.
+   *
+   * @example
+   * ```ts
+   * const modelInfo = await ai.models.get({model: 'gemini-2.0-flash'});
+   * ```
+   */
+  async get(params) {
+    var _a2, _b, _c, _d;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = getModelParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{name}", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "GET",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response.then((apiResponse) => {
+        const resp = modelFromVertex(apiResponse);
+        return resp;
+      });
+    } else {
+      const body = getModelParametersToMldev(this.apiClient, params);
+      path2 = formatMap("{name}", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "GET",
+        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
+        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response.then((apiResponse) => {
+        const resp = modelFromMldev(apiResponse);
+        return resp;
+      });
+    }
+  }
+  async listInternal(params) {
+    var _a2, _b, _c, _d;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = listModelsParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{models_url}", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "GET",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = listModelsResponseFromVertex(apiResponse);
+        const typedResp = new ListModelsResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      const body = listModelsParametersToMldev(this.apiClient, params);
+      path2 = formatMap("{models_url}", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "GET",
+        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
+        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = listModelsResponseFromMldev(apiResponse);
+        const typedResp = new ListModelsResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    }
+  }
+  /**
+   * Updates a tuned model by its name.
+   *
+   * @param params - The parameters for updating the model.
+   * @return The response from the API.
+   *
+   * @example
+   * ```ts
+   * const response = await ai.models.update({
+   *   model: 'tuned-model-name',
+   *   config: {
+   *     displayName: 'New display name',
+   *     description: 'New description',
+   *   },
+   * });
+   * ```
+   */
+  async update(params) {
+    var _a2, _b, _c, _d;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = updateModelParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{model}", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "PATCH",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response.then((apiResponse) => {
+        const resp = modelFromVertex(apiResponse);
+        return resp;
+      });
+    } else {
+      const body = updateModelParametersToMldev(this.apiClient, params);
+      path2 = formatMap("{name}", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "PATCH",
+        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
+        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response.then((apiResponse) => {
+        const resp = modelFromMldev(apiResponse);
+        return resp;
+      });
+    }
+  }
+  /**
+   * Deletes a tuned model by its name.
+   *
+   * @param params - The parameters for deleting the model.
+   * @return The response from the API.
+   *
+   * @example
+   * ```ts
+   * const response = await ai.models.delete({model: 'tuned-model-name'});
+   * ```
+   */
+  async delete(params) {
+    var _a2, _b, _c, _d;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = deleteModelParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{name}", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "DELETE",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = deleteModelResponseFromVertex(apiResponse);
+        const typedResp = new DeleteModelResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      const body = deleteModelParametersToMldev(this.apiClient, params);
+      path2 = formatMap("{name}", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "DELETE",
+        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
+        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = deleteModelResponseFromMldev(apiResponse);
+        const typedResp = new DeleteModelResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    }
+  }
+  /**
+   * Counts the number of tokens in the given contents. Multimodal input is
+   * supported for Gemini models.
+   *
+   * @param params - The parameters for counting tokens.
+   * @return The response from the API.
+   *
+   * @example
+   * ```ts
+   * const response = await ai.models.countTokens({
+   *  model: 'gemini-2.0-flash',
+   *  contents: 'The quick brown fox jumps over the lazy dog.'
+   * });
+   * console.log(response);
+   * ```
+   */
+  async countTokens(params) {
+    var _a2, _b, _c, _d;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = countTokensParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{model}:countTokens", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = countTokensResponseFromVertex(apiResponse);
+        const typedResp = new CountTokensResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      const body = countTokensParametersToMldev(this.apiClient, params);
+      path2 = formatMap("{model}:countTokens", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
+        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = countTokensResponseFromMldev(apiResponse);
+        const typedResp = new CountTokensResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    }
+  }
+  /**
+   * Given a list of contents, returns a corresponding TokensInfo containing
+   * the list of tokens and list of token ids.
+   *
+   * This method is not supported by the Gemini Developer API.
+   *
+   * @param params - The parameters for computing tokens.
+   * @return The response from the API.
+   *
+   * @example
+   * ```ts
+   * const response = await ai.models.computeTokens({
+   *  model: 'gemini-2.0-flash',
+   *  contents: 'What is your name?'
+   * });
+   * console.log(response);
+   * ```
+   */
+  async computeTokens(params) {
+    var _a2, _b;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = computeTokensParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{model}:computeTokens", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = computeTokensResponseFromVertex(apiResponse);
+        const typedResp = new ComputeTokensResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      throw new Error("This method is only supported by the Vertex AI.");
+    }
+  }
+  /**
+   * Private method for generating videos.
+   */
+  async generateVideosInternal(params) {
+    var _a2, _b, _c, _d;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = generateVideosParametersToVertex(this.apiClient, params);
+      path2 = formatMap("{model}:predictLongRunning", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response.then((apiResponse) => {
+        const resp = generateVideosOperationFromVertex(apiResponse);
+        const typedResp = new GenerateVideosOperation();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      const body = generateVideosParametersToMldev(this.apiClient, params);
+      path2 = formatMap("{model}:predictLongRunning", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
+        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response.then((apiResponse) => {
+        const resp = generateVideosOperationFromMldev(apiResponse);
+        const typedResp = new GenerateVideosOperation();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    }
+  }
+};
+var Operations = class extends BaseModule {
+  constructor(apiClient) {
+    super();
+    this.apiClient = apiClient;
+  }
+  /**
+   * Gets the status of a long-running operation.
+   *
+   * @param parameters The parameters for the get operation request.
+   * @return The updated Operation object, with the latest status or result.
+   */
+  async getVideosOperation(parameters) {
+    const operation = parameters.operation;
+    const config = parameters.config;
+    if (operation.name === void 0 || operation.name === "") {
+      throw new Error("Operation name is required.");
+    }
+    if (this.apiClient.isVertexAI()) {
+      const resourceName2 = operation.name.split("/operations/")[0];
+      let httpOptions = void 0;
+      if (config && "httpOptions" in config) {
+        httpOptions = config.httpOptions;
+      }
+      const rawOperation = await this.fetchPredictVideosOperationInternal({
+        operationName: operation.name,
+        resourceName: resourceName2,
+        config: { httpOptions }
+      });
+      return operation._fromAPIResponse({
+        apiResponse: rawOperation,
+        _isVertexAI: true
+      });
+    } else {
+      const rawOperation = await this.getVideosOperationInternal({
+        operationName: operation.name,
+        config
+      });
+      return operation._fromAPIResponse({
+        apiResponse: rawOperation,
+        _isVertexAI: false
+      });
+    }
+  }
+  /**
+   * Gets the status of a long-running operation.
+   *
+   * @param parameters The parameters for the get operation request.
+   * @return The updated Operation object, with the latest status or result.
+   */
+  async get(parameters) {
+    const operation = parameters.operation;
+    const config = parameters.config;
+    if (operation.name === void 0 || operation.name === "") {
+      throw new Error("Operation name is required.");
+    }
+    if (this.apiClient.isVertexAI()) {
+      const resourceName2 = operation.name.split("/operations/")[0];
+      let httpOptions = void 0;
+      if (config && "httpOptions" in config) {
+        httpOptions = config.httpOptions;
+      }
+      const rawOperation = await this.fetchPredictVideosOperationInternal({
+        operationName: operation.name,
+        resourceName: resourceName2,
+        config: { httpOptions }
+      });
+      return operation._fromAPIResponse({
+        apiResponse: rawOperation,
+        _isVertexAI: true
+      });
+    } else {
+      const rawOperation = await this.getVideosOperationInternal({
+        operationName: operation.name,
+        config
+      });
+      return operation._fromAPIResponse({
+        apiResponse: rawOperation,
+        _isVertexAI: false
+      });
+    }
+  }
+  async getVideosOperationInternal(params) {
+    var _a2, _b, _c, _d;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = getOperationParametersToVertex(params);
+      path2 = formatMap("{operationName}", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "GET",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response;
+    } else {
+      const body = getOperationParametersToMldev(params);
+      path2 = formatMap("{operationName}", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "GET",
+        httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
+        abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response;
+    }
+  }
+  async fetchPredictVideosOperationInternal(params) {
+    var _a2, _b;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = fetchPredictOperationParametersToVertex(params);
+      path2 = formatMap("{resourceName}:fetchPredictOperation", body["_url"]);
+      queryParams = body["_query"];
+      delete body["_url"];
+      delete body["_query"];
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(body),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response;
+    } else {
+      throw new Error("This method is only supported by the Vertex AI.");
+    }
+  }
+};
+function blobToMldev(fromObject) {
+  const toObject = {};
+  const fromData = getValueByPath(fromObject, ["data"]);
+  if (fromData != null) {
+    setValueByPath(toObject, ["data"], fromData);
+  }
+  if (getValueByPath(fromObject, ["displayName"]) !== void 0) {
+    throw new Error("displayName parameter is not supported in Gemini API.");
+  }
+  const fromMimeType = getValueByPath(fromObject, ["mimeType"]);
+  if (fromMimeType != null) {
+    setValueByPath(toObject, ["mimeType"], fromMimeType);
+  }
+  return toObject;
+}
+function contentToMldev(fromObject) {
+  const toObject = {};
+  const fromParts = getValueByPath(fromObject, ["parts"]);
+  if (fromParts != null) {
+    let transformedList = fromParts;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return partToMldev(item);
+      });
+    }
+    setValueByPath(toObject, ["parts"], transformedList);
+  }
+  const fromRole = getValueByPath(fromObject, ["role"]);
+  if (fromRole != null) {
+    setValueByPath(toObject, ["role"], fromRole);
+  }
+  return toObject;
+}
+function createAuthTokenConfigToMldev(apiClient, fromObject, parentObject) {
+  const toObject = {};
+  const fromExpireTime = getValueByPath(fromObject, ["expireTime"]);
+  if (parentObject !== void 0 && fromExpireTime != null) {
+    setValueByPath(parentObject, ["expireTime"], fromExpireTime);
+  }
+  const fromNewSessionExpireTime = getValueByPath(fromObject, [
+    "newSessionExpireTime"
+  ]);
+  if (parentObject !== void 0 && fromNewSessionExpireTime != null) {
+    setValueByPath(parentObject, ["newSessionExpireTime"], fromNewSessionExpireTime);
+  }
+  const fromUses = getValueByPath(fromObject, ["uses"]);
+  if (parentObject !== void 0 && fromUses != null) {
+    setValueByPath(parentObject, ["uses"], fromUses);
+  }
+  const fromLiveConnectConstraints = getValueByPath(fromObject, [
+    "liveConnectConstraints"
+  ]);
+  if (parentObject !== void 0 && fromLiveConnectConstraints != null) {
+    setValueByPath(parentObject, ["bidiGenerateContentSetup"], liveConnectConstraintsToMldev(apiClient, fromLiveConnectConstraints));
+  }
+  const fromLockAdditionalFields = getValueByPath(fromObject, [
+    "lockAdditionalFields"
+  ]);
+  if (parentObject !== void 0 && fromLockAdditionalFields != null) {
+    setValueByPath(parentObject, ["fieldMask"], fromLockAdditionalFields);
+  }
+  return toObject;
+}
+function createAuthTokenParametersToMldev(apiClient, fromObject) {
+  const toObject = {};
+  const fromConfig = getValueByPath(fromObject, ["config"]);
+  if (fromConfig != null) {
+    setValueByPath(toObject, ["config"], createAuthTokenConfigToMldev(apiClient, fromConfig, toObject));
+  }
+  return toObject;
+}
+function fileDataToMldev(fromObject) {
+  const toObject = {};
+  if (getValueByPath(fromObject, ["displayName"]) !== void 0) {
+    throw new Error("displayName parameter is not supported in Gemini API.");
+  }
+  const fromFileUri = getValueByPath(fromObject, ["fileUri"]);
+  if (fromFileUri != null) {
+    setValueByPath(toObject, ["fileUri"], fromFileUri);
+  }
+  const fromMimeType = getValueByPath(fromObject, ["mimeType"]);
+  if (fromMimeType != null) {
+    setValueByPath(toObject, ["mimeType"], fromMimeType);
+  }
+  return toObject;
+}
+function functionCallToMldev(fromObject) {
+  const toObject = {};
+  const fromId = getValueByPath(fromObject, ["id"]);
+  if (fromId != null) {
+    setValueByPath(toObject, ["id"], fromId);
+  }
+  const fromArgs = getValueByPath(fromObject, ["args"]);
+  if (fromArgs != null) {
+    setValueByPath(toObject, ["args"], fromArgs);
+  }
+  const fromName = getValueByPath(fromObject, ["name"]);
+  if (fromName != null) {
+    setValueByPath(toObject, ["name"], fromName);
+  }
+  if (getValueByPath(fromObject, ["partialArgs"]) !== void 0) {
+    throw new Error("partialArgs parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["willContinue"]) !== void 0) {
+    throw new Error("willContinue parameter is not supported in Gemini API.");
+  }
+  return toObject;
+}
+function googleMapsToMldev(fromObject) {
+  const toObject = {};
+  if (getValueByPath(fromObject, ["authConfig"]) !== void 0) {
+    throw new Error("authConfig parameter is not supported in Gemini API.");
+  }
+  const fromEnableWidget = getValueByPath(fromObject, ["enableWidget"]);
+  if (fromEnableWidget != null) {
+    setValueByPath(toObject, ["enableWidget"], fromEnableWidget);
+  }
+  return toObject;
+}
+function googleSearchToMldev(fromObject) {
+  const toObject = {};
+  if (getValueByPath(fromObject, ["excludeDomains"]) !== void 0) {
+    throw new Error("excludeDomains parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["blockingConfidence"]) !== void 0) {
+    throw new Error("blockingConfidence parameter is not supported in Gemini API.");
+  }
+  const fromTimeRangeFilter = getValueByPath(fromObject, [
+    "timeRangeFilter"
+  ]);
+  if (fromTimeRangeFilter != null) {
+    setValueByPath(toObject, ["timeRangeFilter"], fromTimeRangeFilter);
+  }
+  return toObject;
+}
+function liveConnectConfigToMldev(fromObject, parentObject) {
+  const toObject = {};
+  const fromGenerationConfig = getValueByPath(fromObject, [
+    "generationConfig"
+  ]);
+  if (parentObject !== void 0 && fromGenerationConfig != null) {
+    setValueByPath(parentObject, ["setup", "generationConfig"], fromGenerationConfig);
+  }
+  const fromResponseModalities = getValueByPath(fromObject, [
+    "responseModalities"
+  ]);
+  if (parentObject !== void 0 && fromResponseModalities != null) {
+    setValueByPath(parentObject, ["setup", "generationConfig", "responseModalities"], fromResponseModalities);
+  }
+  const fromTemperature = getValueByPath(fromObject, ["temperature"]);
+  if (parentObject !== void 0 && fromTemperature != null) {
+    setValueByPath(parentObject, ["setup", "generationConfig", "temperature"], fromTemperature);
+  }
+  const fromTopP = getValueByPath(fromObject, ["topP"]);
+  if (parentObject !== void 0 && fromTopP != null) {
+    setValueByPath(parentObject, ["setup", "generationConfig", "topP"], fromTopP);
+  }
+  const fromTopK = getValueByPath(fromObject, ["topK"]);
+  if (parentObject !== void 0 && fromTopK != null) {
+    setValueByPath(parentObject, ["setup", "generationConfig", "topK"], fromTopK);
+  }
+  const fromMaxOutputTokens = getValueByPath(fromObject, [
+    "maxOutputTokens"
+  ]);
+  if (parentObject !== void 0 && fromMaxOutputTokens != null) {
+    setValueByPath(parentObject, ["setup", "generationConfig", "maxOutputTokens"], fromMaxOutputTokens);
+  }
+  const fromMediaResolution = getValueByPath(fromObject, [
+    "mediaResolution"
+  ]);
+  if (parentObject !== void 0 && fromMediaResolution != null) {
+    setValueByPath(parentObject, ["setup", "generationConfig", "mediaResolution"], fromMediaResolution);
+  }
+  const fromSeed = getValueByPath(fromObject, ["seed"]);
+  if (parentObject !== void 0 && fromSeed != null) {
+    setValueByPath(parentObject, ["setup", "generationConfig", "seed"], fromSeed);
+  }
+  const fromSpeechConfig = getValueByPath(fromObject, ["speechConfig"]);
+  if (parentObject !== void 0 && fromSpeechConfig != null) {
+    setValueByPath(parentObject, ["setup", "generationConfig", "speechConfig"], tLiveSpeechConfig(fromSpeechConfig));
+  }
+  const fromThinkingConfig = getValueByPath(fromObject, [
+    "thinkingConfig"
+  ]);
+  if (parentObject !== void 0 && fromThinkingConfig != null) {
+    setValueByPath(parentObject, ["setup", "generationConfig", "thinkingConfig"], fromThinkingConfig);
+  }
+  const fromEnableAffectiveDialog = getValueByPath(fromObject, [
+    "enableAffectiveDialog"
+  ]);
+  if (parentObject !== void 0 && fromEnableAffectiveDialog != null) {
+    setValueByPath(parentObject, ["setup", "generationConfig", "enableAffectiveDialog"], fromEnableAffectiveDialog);
+  }
+  const fromSystemInstruction = getValueByPath(fromObject, [
+    "systemInstruction"
+  ]);
+  if (parentObject !== void 0 && fromSystemInstruction != null) {
+    setValueByPath(parentObject, ["setup", "systemInstruction"], contentToMldev(tContent(fromSystemInstruction)));
+  }
+  const fromTools = getValueByPath(fromObject, ["tools"]);
+  if (parentObject !== void 0 && fromTools != null) {
+    let transformedList = tTools(fromTools);
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return toolToMldev(tTool(item));
+      });
+    }
+    setValueByPath(parentObject, ["setup", "tools"], transformedList);
+  }
+  const fromSessionResumption = getValueByPath(fromObject, [
+    "sessionResumption"
+  ]);
+  if (parentObject !== void 0 && fromSessionResumption != null) {
+    setValueByPath(parentObject, ["setup", "sessionResumption"], sessionResumptionConfigToMldev(fromSessionResumption));
+  }
+  const fromInputAudioTranscription = getValueByPath(fromObject, [
+    "inputAudioTranscription"
+  ]);
+  if (parentObject !== void 0 && fromInputAudioTranscription != null) {
+    setValueByPath(parentObject, ["setup", "inputAudioTranscription"], fromInputAudioTranscription);
+  }
+  const fromOutputAudioTranscription = getValueByPath(fromObject, [
+    "outputAudioTranscription"
+  ]);
+  if (parentObject !== void 0 && fromOutputAudioTranscription != null) {
+    setValueByPath(parentObject, ["setup", "outputAudioTranscription"], fromOutputAudioTranscription);
+  }
+  const fromRealtimeInputConfig = getValueByPath(fromObject, [
+    "realtimeInputConfig"
+  ]);
+  if (parentObject !== void 0 && fromRealtimeInputConfig != null) {
+    setValueByPath(parentObject, ["setup", "realtimeInputConfig"], fromRealtimeInputConfig);
+  }
+  const fromContextWindowCompression = getValueByPath(fromObject, [
+    "contextWindowCompression"
+  ]);
+  if (parentObject !== void 0 && fromContextWindowCompression != null) {
+    setValueByPath(parentObject, ["setup", "contextWindowCompression"], fromContextWindowCompression);
+  }
+  const fromProactivity = getValueByPath(fromObject, ["proactivity"]);
+  if (parentObject !== void 0 && fromProactivity != null) {
+    setValueByPath(parentObject, ["setup", "proactivity"], fromProactivity);
+  }
+  if (getValueByPath(fromObject, ["explicitVadSignal"]) !== void 0) {
+    throw new Error("explicitVadSignal parameter is not supported in Gemini API.");
+  }
+  return toObject;
+}
+function liveConnectConstraintsToMldev(apiClient, fromObject) {
+  const toObject = {};
+  const fromModel = getValueByPath(fromObject, ["model"]);
+  if (fromModel != null) {
+    setValueByPath(toObject, ["setup", "model"], tModel(apiClient, fromModel));
+  }
+  const fromConfig = getValueByPath(fromObject, ["config"]);
+  if (fromConfig != null) {
+    setValueByPath(toObject, ["config"], liveConnectConfigToMldev(fromConfig, toObject));
+  }
+  return toObject;
+}
+function partToMldev(fromObject) {
+  const toObject = {};
+  const fromMediaResolution = getValueByPath(fromObject, [
+    "mediaResolution"
+  ]);
+  if (fromMediaResolution != null) {
+    setValueByPath(toObject, ["mediaResolution"], fromMediaResolution);
+  }
+  const fromCodeExecutionResult = getValueByPath(fromObject, [
+    "codeExecutionResult"
+  ]);
+  if (fromCodeExecutionResult != null) {
+    setValueByPath(toObject, ["codeExecutionResult"], fromCodeExecutionResult);
+  }
+  const fromExecutableCode = getValueByPath(fromObject, [
+    "executableCode"
+  ]);
+  if (fromExecutableCode != null) {
+    setValueByPath(toObject, ["executableCode"], fromExecutableCode);
+  }
+  const fromFileData = getValueByPath(fromObject, ["fileData"]);
+  if (fromFileData != null) {
+    setValueByPath(toObject, ["fileData"], fileDataToMldev(fromFileData));
+  }
+  const fromFunctionCall = getValueByPath(fromObject, ["functionCall"]);
+  if (fromFunctionCall != null) {
+    setValueByPath(toObject, ["functionCall"], functionCallToMldev(fromFunctionCall));
+  }
+  const fromFunctionResponse = getValueByPath(fromObject, [
+    "functionResponse"
+  ]);
+  if (fromFunctionResponse != null) {
+    setValueByPath(toObject, ["functionResponse"], fromFunctionResponse);
+  }
+  const fromInlineData = getValueByPath(fromObject, ["inlineData"]);
+  if (fromInlineData != null) {
+    setValueByPath(toObject, ["inlineData"], blobToMldev(fromInlineData));
+  }
+  const fromText = getValueByPath(fromObject, ["text"]);
+  if (fromText != null) {
+    setValueByPath(toObject, ["text"], fromText);
+  }
+  const fromThought = getValueByPath(fromObject, ["thought"]);
+  if (fromThought != null) {
+    setValueByPath(toObject, ["thought"], fromThought);
+  }
+  const fromThoughtSignature = getValueByPath(fromObject, [
+    "thoughtSignature"
+  ]);
+  if (fromThoughtSignature != null) {
+    setValueByPath(toObject, ["thoughtSignature"], fromThoughtSignature);
+  }
+  const fromVideoMetadata = getValueByPath(fromObject, [
+    "videoMetadata"
+  ]);
+  if (fromVideoMetadata != null) {
+    setValueByPath(toObject, ["videoMetadata"], fromVideoMetadata);
+  }
+  return toObject;
+}
+function sessionResumptionConfigToMldev(fromObject) {
+  const toObject = {};
+  const fromHandle = getValueByPath(fromObject, ["handle"]);
+  if (fromHandle != null) {
+    setValueByPath(toObject, ["handle"], fromHandle);
+  }
+  if (getValueByPath(fromObject, ["transparent"]) !== void 0) {
+    throw new Error("transparent parameter is not supported in Gemini API.");
+  }
+  return toObject;
+}
+function toolToMldev(fromObject) {
+  const toObject = {};
+  if (getValueByPath(fromObject, ["retrieval"]) !== void 0) {
+    throw new Error("retrieval parameter is not supported in Gemini API.");
+  }
+  const fromComputerUse = getValueByPath(fromObject, ["computerUse"]);
+  if (fromComputerUse != null) {
+    setValueByPath(toObject, ["computerUse"], fromComputerUse);
+  }
+  const fromFileSearch = getValueByPath(fromObject, ["fileSearch"]);
+  if (fromFileSearch != null) {
+    setValueByPath(toObject, ["fileSearch"], fromFileSearch);
+  }
+  const fromCodeExecution = getValueByPath(fromObject, [
+    "codeExecution"
+  ]);
+  if (fromCodeExecution != null) {
+    setValueByPath(toObject, ["codeExecution"], fromCodeExecution);
+  }
+  if (getValueByPath(fromObject, ["enterpriseWebSearch"]) !== void 0) {
+    throw new Error("enterpriseWebSearch parameter is not supported in Gemini API.");
+  }
+  const fromFunctionDeclarations = getValueByPath(fromObject, [
+    "functionDeclarations"
+  ]);
+  if (fromFunctionDeclarations != null) {
+    let transformedList = fromFunctionDeclarations;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return item;
+      });
+    }
+    setValueByPath(toObject, ["functionDeclarations"], transformedList);
+  }
+  const fromGoogleMaps = getValueByPath(fromObject, ["googleMaps"]);
+  if (fromGoogleMaps != null) {
+    setValueByPath(toObject, ["googleMaps"], googleMapsToMldev(fromGoogleMaps));
+  }
+  const fromGoogleSearch = getValueByPath(fromObject, ["googleSearch"]);
+  if (fromGoogleSearch != null) {
+    setValueByPath(toObject, ["googleSearch"], googleSearchToMldev(fromGoogleSearch));
+  }
+  const fromGoogleSearchRetrieval = getValueByPath(fromObject, [
+    "googleSearchRetrieval"
+  ]);
+  if (fromGoogleSearchRetrieval != null) {
+    setValueByPath(toObject, ["googleSearchRetrieval"], fromGoogleSearchRetrieval);
+  }
+  const fromUrlContext = getValueByPath(fromObject, ["urlContext"]);
+  if (fromUrlContext != null) {
+    setValueByPath(toObject, ["urlContext"], fromUrlContext);
+  }
+  return toObject;
+}
+function getFieldMasks(setup) {
+  const fields = [];
+  for (const key in setup) {
+    if (Object.prototype.hasOwnProperty.call(setup, key)) {
+      const value = setup[key];
+      if (typeof value === "object" && value != null && Object.keys(value).length > 0) {
+        const field = Object.keys(value).map((kk) => `${key}.${kk}`);
+        fields.push(...field);
+      } else {
+        fields.push(key);
+      }
+    }
+  }
+  return fields.join(",");
+}
+function convertBidiSetupToTokenSetup(requestDict, config) {
+  let setupForMaskGeneration = null;
+  const bidiGenerateContentSetupValue = requestDict["bidiGenerateContentSetup"];
+  if (typeof bidiGenerateContentSetupValue === "object" && bidiGenerateContentSetupValue !== null && "setup" in bidiGenerateContentSetupValue) {
+    const innerSetup = bidiGenerateContentSetupValue.setup;
+    if (typeof innerSetup === "object" && innerSetup !== null) {
+      requestDict["bidiGenerateContentSetup"] = innerSetup;
+      setupForMaskGeneration = innerSetup;
+    } else {
+      delete requestDict["bidiGenerateContentSetup"];
+    }
+  } else if (bidiGenerateContentSetupValue !== void 0) {
+    delete requestDict["bidiGenerateContentSetup"];
+  }
+  const preExistingFieldMask = requestDict["fieldMask"];
+  if (setupForMaskGeneration) {
+    const generatedMaskFromBidi = getFieldMasks(setupForMaskGeneration);
+    if (Array.isArray(config === null || config === void 0 ? void 0 : config.lockAdditionalFields) && (config === null || config === void 0 ? void 0 : config.lockAdditionalFields.length) === 0) {
+      if (generatedMaskFromBidi) {
+        requestDict["fieldMask"] = generatedMaskFromBidi;
+      } else {
+        delete requestDict["fieldMask"];
+      }
+    } else if ((config === null || config === void 0 ? void 0 : config.lockAdditionalFields) && config.lockAdditionalFields.length > 0 && preExistingFieldMask !== null && Array.isArray(preExistingFieldMask) && preExistingFieldMask.length > 0) {
+      const generationConfigFields = [
+        "temperature",
+        "topK",
+        "topP",
+        "maxOutputTokens",
+        "responseModalities",
+        "seed",
+        "speechConfig"
+      ];
+      let mappedFieldsFromPreExisting = [];
+      if (preExistingFieldMask.length > 0) {
+        mappedFieldsFromPreExisting = preExistingFieldMask.map((field) => {
+          if (generationConfigFields.includes(field)) {
+            return `generationConfig.${field}`;
+          }
+          return field;
+        });
+      }
+      const finalMaskParts = [];
+      if (generatedMaskFromBidi) {
+        finalMaskParts.push(generatedMaskFromBidi);
+      }
+      if (mappedFieldsFromPreExisting.length > 0) {
+        finalMaskParts.push(...mappedFieldsFromPreExisting);
+      }
+      if (finalMaskParts.length > 0) {
+        requestDict["fieldMask"] = finalMaskParts.join(",");
+      } else {
+        delete requestDict["fieldMask"];
+      }
+    } else {
+      delete requestDict["fieldMask"];
+    }
+  } else {
+    if (preExistingFieldMask !== null && Array.isArray(preExistingFieldMask) && preExistingFieldMask.length > 0) {
+      requestDict["fieldMask"] = preExistingFieldMask.join(",");
+    } else {
+      delete requestDict["fieldMask"];
+    }
+  }
+  return requestDict;
+}
+var Tokens = class extends BaseModule {
+  constructor(apiClient) {
+    super();
+    this.apiClient = apiClient;
+  }
+  /**
+   * Creates an ephemeral auth token resource.
+   *
+   * @experimental
+   *
+   * @remarks
+   * Ephemeral auth tokens is only supported in the Gemini Developer API.
+   * It can be used for the session connection to the Live constrained API.
+   * Support in v1alpha only.
+   *
+   * @param params - The parameters for the create request.
+   * @return The created auth token.
+   *
+   * @example
+   * ```ts
+   * const ai = new GoogleGenAI({
+   *     apiKey: token.name,
+   *     httpOptions: { apiVersion: 'v1alpha' }  // Support in v1alpha only.
+   * });
+   *
+   * // Case 1: If LiveEphemeralParameters is unset, unlock LiveConnectConfig
+   * // when using the token in Live API sessions. Each session connection can
+   * // use a different configuration.
+   * const config: CreateAuthTokenConfig = {
+   *     uses: 3,
+   *     expireTime: '2025-05-01T00:00:00Z',
+   * }
+   * const token = await ai.tokens.create(config);
+   *
+   * // Case 2: If LiveEphemeralParameters is set, lock all fields in
+   * // LiveConnectConfig when using the token in Live API sessions. For
+   * // example, changing `outputAudioTranscription` in the Live API
+   * // connection will be ignored by the API.
+   * const config: CreateAuthTokenConfig =
+   *     uses: 3,
+   *     expireTime: '2025-05-01T00:00:00Z',
+   *     LiveEphemeralParameters: {
+   *        model: 'gemini-2.0-flash-001',
+   *        config: {
+   *           'responseModalities': ['AUDIO'],
+   *           'systemInstruction': 'Always answer in English.',
+   *        }
+   *     }
+   * }
+   * const token = await ai.tokens.create(config);
+   *
+   * // Case 3: If LiveEphemeralParameters is set and lockAdditionalFields is
+   * // set, lock LiveConnectConfig with set and additional fields (e.g.
+   * // responseModalities, systemInstruction, temperature in this example) when
+   * // using the token in Live API sessions.
+   * const config: CreateAuthTokenConfig =
+   *     uses: 3,
+   *     expireTime: '2025-05-01T00:00:00Z',
+   *     LiveEphemeralParameters: {
+   *        model: 'gemini-2.0-flash-001',
+   *        config: {
+   *           'responseModalities': ['AUDIO'],
+   *           'systemInstruction': 'Always answer in English.',
+   *        }
+   *     },
+   *     lockAdditionalFields: ['temperature'],
+   * }
+   * const token = await ai.tokens.create(config);
+   *
+   * // Case 4: If LiveEphemeralParameters is set and lockAdditionalFields is
+   * // empty array, lock LiveConnectConfig with set fields (e.g.
+   * // responseModalities, systemInstruction in this example) when using the
+   * // token in Live API sessions.
+   * const config: CreateAuthTokenConfig =
+   *     uses: 3,
+   *     expireTime: '2025-05-01T00:00:00Z',
+   *     LiveEphemeralParameters: {
+   *        model: 'gemini-2.0-flash-001',
+   *        config: {
+   *           'responseModalities': ['AUDIO'],
+   *           'systemInstruction': 'Always answer in English.',
+   *        }
+   *     },
+   *     lockAdditionalFields: [],
+   * }
+   * const token = await ai.tokens.create(config);
+   * ```
+   */
+  async create(params) {
+    var _a2, _b;
+    let response;
+    let path2 = "";
+    let queryParams = {};
+    if (this.apiClient.isVertexAI()) {
+      throw new Error("The client.tokens.create method is only supported by the Gemini Developer API.");
+    } else {
+      const body = createAuthTokenParametersToMldev(this.apiClient, params);
+      path2 = formatMap("auth_tokens", body["_url"]);
+      queryParams = body["_query"];
+      delete body["config"];
+      delete body["_url"];
+      delete body["_query"];
+      const transformedBody = convertBidiSetupToTokenSetup(body, params.config);
+      response = this.apiClient.request({
+        path: path2,
+        queryParams,
+        body: JSON.stringify(transformedBody),
+        httpMethod: "POST",
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
+        abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json();
+      });
+      return response.then((resp) => {
+        return resp;
+      });
+    }
+  }
+};
 function deleteDocumentConfigToMldev(fromObject, parentObject) {
   const toObject = {};
   const fromForce = getValueByPath(fromObject, ["force"]);
@@ -12967,10 +13467,7 @@ var Documents = class extends BaseModule {
     super();
     this.apiClient = apiClient;
     this.list = async (params) => {
-      return new Pager(PagedItem.PAGED_ITEM_DOCUMENTS, (x) => this.listInternal({
-        parent: params.parent,
-        config: x.config
-      }), await this.listInternal(params), params);
+      return new Pager(PagedItem.PAGED_ITEM_DOCUMENTS, (x) => this.listInternal({ parent: params.parent, config: x.config }), await this.listInternal(params), params);
     };
   }
   /**
@@ -12980,24 +13477,24 @@ var Documents = class extends BaseModule {
    * @return Document.
    */
   async get(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = getDocumentParametersToMldev(params);
-      path = formatMap("{name}", body["_url"]);
+      path2 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -13013,52 +13510,46 @@ var Documents = class extends BaseModule {
    * @param params - The parameters for deleting a document.
    */
   async delete(params) {
-    var _a, _b;
-    let path = "";
+    var _a2, _b;
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = deleteDocumentParametersToMldev(params);
-      path = formatMap("{name}", body["_url"]);
+      path2 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       await this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       });
     }
   }
-  /**
-   * Lists all Documents in a FileSearchStore.
-   *
-   * @param params - The parameters for listing documents.
-   * @return ListDocumentsResponse.
-   */
   async listInternal(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = listDocumentsParametersToMldev(params);
-      path = formatMap("{parent}/documents", body["_url"]);
+      path2 = formatMap("{parent}/documents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -13130,24 +13621,24 @@ var FileSearchStores = class extends BaseModule {
    * @return FileSearchStore.
    */
   async create(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = createFileSearchStoreParametersToMldev(params);
-      path = formatMap("fileSearchStores", body["_url"]);
+      path2 = formatMap("fileSearchStores", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -13164,24 +13655,24 @@ var FileSearchStores = class extends BaseModule {
    * @return FileSearchStore.
    */
   async get(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = getFileSearchStoreParametersToMldev(params);
-      path = formatMap("{name}", body["_url"]);
+      path2 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -13197,52 +13688,46 @@ var FileSearchStores = class extends BaseModule {
    * @param params - The parameters for deleting a File Search Store.
    */
   async delete(params) {
-    var _a, _b;
-    let path = "";
+    var _a2, _b;
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = deleteFileSearchStoreParametersToMldev(params);
-      path = formatMap("{name}", body["_url"]);
+      path2 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       await this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       });
     }
   }
-  /**
-   * Lists all FileSearchStore owned by the user.
-   *
-   * @param params - The parameters for listing file search stores.
-   * @return ListFileSearchStoresResponse.
-   */
   async listInternal(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = listFileSearchStoresParametersToMldev(params);
-      path = formatMap("fileSearchStores", body["_url"]);
+      path2 = formatMap("fileSearchStores", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -13256,24 +13741,24 @@ var FileSearchStores = class extends BaseModule {
     }
   }
   async uploadToFileSearchStoreInternal(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = uploadToFileSearchStoreParametersToMldev(params);
-      path = formatMap("upload/v1beta/{file_search_store_name}:uploadToFileSearchStore", body["_url"]);
+      path2 = formatMap("upload/v1beta/{file_search_store_name}:uploadToFileSearchStore", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -13295,24 +13780,24 @@ var FileSearchStores = class extends BaseModule {
    * @return ImportFileOperation.
    */
   async importFile(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = importFileParametersToMldev(params);
-      path = formatMap("{file_search_store_name}:importFile", body["_url"]);
+      path2 = formatMap("{file_search_store_name}:importFile", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json();
@@ -13326,6 +13811,1609 @@ var FileSearchStores = class extends BaseModule {
     }
   }
 };
+var uuid4Internal = function() {
+  const { crypto } = globalThis;
+  if (crypto === null || crypto === void 0 ? void 0 : crypto.randomUUID) {
+    uuid4Internal = crypto.randomUUID.bind(crypto);
+    return crypto.randomUUID();
+  }
+  const u8 = new Uint8Array(1);
+  const randomByte = crypto ? () => crypto.getRandomValues(u8)[0] : () => Math.random() * 255 & 255;
+  return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (+c ^ randomByte() & 15 >> +c / 4).toString(16));
+};
+var uuid4 = () => uuid4Internal();
+function isAbortError(err) {
+  return typeof err === "object" && err !== null && // Spec-compliant fetch implementations
+  ("name" in err && err.name === "AbortError" || // Expo fetch
+  "message" in err && String(err.message).includes("FetchRequestCanceledException"));
+}
+var castToError = (err) => {
+  if (err instanceof Error)
+    return err;
+  if (typeof err === "object" && err !== null) {
+    try {
+      if (Object.prototype.toString.call(err) === "[object Error]") {
+        const error = new Error(err.message, err.cause ? { cause: err.cause } : {});
+        if (err.stack)
+          error.stack = err.stack;
+        if (err.cause && !error.cause)
+          error.cause = err.cause;
+        if (err.name)
+          error.name = err.name;
+        return error;
+      }
+    } catch (_a2) {
+    }
+    try {
+      return new Error(JSON.stringify(err));
+    } catch (_b) {
+    }
+  }
+  return new Error(err);
+};
+var GeminiNextGenAPIClientError = class extends Error {
+};
+var APIError = class _APIError extends GeminiNextGenAPIClientError {
+  constructor(status, error, message, headers) {
+    super(`${_APIError.makeMessage(status, error, message)}`);
+    this.status = status;
+    this.headers = headers;
+    this.error = error;
+  }
+  static makeMessage(status, error, message) {
+    const msg = (error === null || error === void 0 ? void 0 : error.message) ? typeof error.message === "string" ? error.message : JSON.stringify(error.message) : error ? JSON.stringify(error) : message;
+    if (status && msg) {
+      return `${status} ${msg}`;
+    }
+    if (status) {
+      return `${status} status code (no body)`;
+    }
+    if (msg) {
+      return msg;
+    }
+    return "(no status code or body)";
+  }
+  static generate(status, errorResponse, message, headers) {
+    if (!status || !headers) {
+      return new APIConnectionError({ message, cause: castToError(errorResponse) });
+    }
+    const error = errorResponse;
+    if (status === 400) {
+      return new BadRequestError(status, error, message, headers);
+    }
+    if (status === 401) {
+      return new AuthenticationError(status, error, message, headers);
+    }
+    if (status === 403) {
+      return new PermissionDeniedError(status, error, message, headers);
+    }
+    if (status === 404) {
+      return new NotFoundError(status, error, message, headers);
+    }
+    if (status === 409) {
+      return new ConflictError(status, error, message, headers);
+    }
+    if (status === 422) {
+      return new UnprocessableEntityError(status, error, message, headers);
+    }
+    if (status === 429) {
+      return new RateLimitError(status, error, message, headers);
+    }
+    if (status >= 500) {
+      return new InternalServerError(status, error, message, headers);
+    }
+    return new _APIError(status, error, message, headers);
+  }
+};
+var APIUserAbortError = class extends APIError {
+  constructor({ message } = {}) {
+    super(void 0, void 0, message || "Request was aborted.", void 0);
+  }
+};
+var APIConnectionError = class extends APIError {
+  constructor({ message, cause }) {
+    super(void 0, void 0, message || "Connection error.", void 0);
+    if (cause)
+      this.cause = cause;
+  }
+};
+var APIConnectionTimeoutError = class extends APIConnectionError {
+  constructor({ message } = {}) {
+    super({ message: message !== null && message !== void 0 ? message : "Request timed out." });
+  }
+};
+var BadRequestError = class extends APIError {
+};
+var AuthenticationError = class extends APIError {
+};
+var PermissionDeniedError = class extends APIError {
+};
+var NotFoundError = class extends APIError {
+};
+var ConflictError = class extends APIError {
+};
+var UnprocessableEntityError = class extends APIError {
+};
+var RateLimitError = class extends APIError {
+};
+var InternalServerError = class extends APIError {
+};
+var startsWithSchemeRegexp = /^[a-z][a-z0-9+.-]*:/i;
+var isAbsoluteURL = (url) => {
+  return startsWithSchemeRegexp.test(url);
+};
+var isArrayInternal = (val) => (isArrayInternal = Array.isArray, isArrayInternal(val));
+var isArray = isArrayInternal;
+var isReadonlyArrayInternal = isArray;
+var isReadonlyArray = isReadonlyArrayInternal;
+function isEmptyObj(obj) {
+  if (!obj)
+    return true;
+  for (const _k in obj)
+    return false;
+  return true;
+}
+function hasOwn(obj, key) {
+  return Object.prototype.hasOwnProperty.call(obj, key);
+}
+var validatePositiveInteger = (name, n) => {
+  if (typeof n !== "number" || !Number.isInteger(n)) {
+    throw new GeminiNextGenAPIClientError(`${name} must be an integer`);
+  }
+  if (n < 0) {
+    throw new GeminiNextGenAPIClientError(`${name} must be a positive integer`);
+  }
+  return n;
+};
+var safeJSON = (text) => {
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    return void 0;
+  }
+};
+var sleep$1 = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+var VERSION = "0.0.1";
+function getDetectedPlatform() {
+  if (typeof Deno !== "undefined" && Deno.build != null) {
+    return "deno";
+  }
+  if (typeof EdgeRuntime !== "undefined") {
+    return "edge";
+  }
+  if (Object.prototype.toString.call(typeof globalThis.process !== "undefined" ? globalThis.process : 0) === "[object process]") {
+    return "node";
+  }
+  return "unknown";
+}
+var getPlatformProperties = () => {
+  var _a2, _b, _c, _d, _e;
+  const detectedPlatform = getDetectedPlatform();
+  if (detectedPlatform === "deno") {
+    return {
+      "X-Stainless-Lang": "js",
+      "X-Stainless-Package-Version": VERSION,
+      "X-Stainless-OS": normalizePlatform(Deno.build.os),
+      "X-Stainless-Arch": normalizeArch(Deno.build.arch),
+      "X-Stainless-Runtime": "deno",
+      "X-Stainless-Runtime-Version": typeof Deno.version === "string" ? Deno.version : (_b = (_a2 = Deno.version) === null || _a2 === void 0 ? void 0 : _a2.deno) !== null && _b !== void 0 ? _b : "unknown"
+    };
+  }
+  if (typeof EdgeRuntime !== "undefined") {
+    return {
+      "X-Stainless-Lang": "js",
+      "X-Stainless-Package-Version": VERSION,
+      "X-Stainless-OS": "Unknown",
+      "X-Stainless-Arch": `other:${EdgeRuntime}`,
+      "X-Stainless-Runtime": "edge",
+      "X-Stainless-Runtime-Version": globalThis.process.version
+    };
+  }
+  if (detectedPlatform === "node") {
+    return {
+      "X-Stainless-Lang": "js",
+      "X-Stainless-Package-Version": VERSION,
+      "X-Stainless-OS": normalizePlatform((_c = globalThis.process.platform) !== null && _c !== void 0 ? _c : "unknown"),
+      "X-Stainless-Arch": normalizeArch((_d = globalThis.process.arch) !== null && _d !== void 0 ? _d : "unknown"),
+      "X-Stainless-Runtime": "node",
+      "X-Stainless-Runtime-Version": (_e = globalThis.process.version) !== null && _e !== void 0 ? _e : "unknown"
+    };
+  }
+  const browserInfo = getBrowserInfo();
+  if (browserInfo) {
+    return {
+      "X-Stainless-Lang": "js",
+      "X-Stainless-Package-Version": VERSION,
+      "X-Stainless-OS": "Unknown",
+      "X-Stainless-Arch": "unknown",
+      "X-Stainless-Runtime": `browser:${browserInfo.browser}`,
+      "X-Stainless-Runtime-Version": browserInfo.version
+    };
+  }
+  return {
+    "X-Stainless-Lang": "js",
+    "X-Stainless-Package-Version": VERSION,
+    "X-Stainless-OS": "Unknown",
+    "X-Stainless-Arch": "unknown",
+    "X-Stainless-Runtime": "unknown",
+    "X-Stainless-Runtime-Version": "unknown"
+  };
+};
+function getBrowserInfo() {
+  if (typeof navigator === "undefined" || !navigator) {
+    return null;
+  }
+  const browserPatterns = [
+    { key: "edge", pattern: /Edge(?:\W+(\d+)\.(\d+)(?:\.(\d+))?)?/ },
+    { key: "ie", pattern: /MSIE(?:\W+(\d+)\.(\d+)(?:\.(\d+))?)?/ },
+    { key: "ie", pattern: /Trident(?:.*rv\:(\d+)\.(\d+)(?:\.(\d+))?)?/ },
+    { key: "chrome", pattern: /Chrome(?:\W+(\d+)\.(\d+)(?:\.(\d+))?)?/ },
+    { key: "firefox", pattern: /Firefox(?:\W+(\d+)\.(\d+)(?:\.(\d+))?)?/ },
+    { key: "safari", pattern: /(?:Version\W+(\d+)\.(\d+)(?:\.(\d+))?)?(?:\W+Mobile\S*)?\W+Safari/ }
+  ];
+  for (const { key, pattern } of browserPatterns) {
+    const match = pattern.exec(navigator.userAgent);
+    if (match) {
+      const major = match[1] || 0;
+      const minor = match[2] || 0;
+      const patch = match[3] || 0;
+      return { browser: key, version: `${major}.${minor}.${patch}` };
+    }
+  }
+  return null;
+}
+var normalizeArch = (arch) => {
+  if (arch === "x32")
+    return "x32";
+  if (arch === "x86_64" || arch === "x64")
+    return "x64";
+  if (arch === "arm")
+    return "arm";
+  if (arch === "aarch64" || arch === "arm64")
+    return "arm64";
+  if (arch)
+    return `other:${arch}`;
+  return "unknown";
+};
+var normalizePlatform = (platform) => {
+  platform = platform.toLowerCase();
+  if (platform.includes("ios"))
+    return "iOS";
+  if (platform === "android")
+    return "Android";
+  if (platform === "darwin")
+    return "MacOS";
+  if (platform === "win32")
+    return "Windows";
+  if (platform === "freebsd")
+    return "FreeBSD";
+  if (platform === "openbsd")
+    return "OpenBSD";
+  if (platform === "linux")
+    return "Linux";
+  if (platform)
+    return `Other:${platform}`;
+  return "Unknown";
+};
+var _platformHeaders;
+var getPlatformHeaders = () => {
+  return _platformHeaders !== null && _platformHeaders !== void 0 ? _platformHeaders : _platformHeaders = getPlatformProperties();
+};
+function getDefaultFetch() {
+  if (typeof fetch !== "undefined") {
+    return fetch;
+  }
+  throw new Error("`fetch` is not defined as a global; Either pass `fetch` to the client, `new GeminiNextGenAPIClient({ fetch })` or polyfill the global, `globalThis.fetch = fetch`");
+}
+function makeReadableStream(...args) {
+  const ReadableStream = globalThis.ReadableStream;
+  if (typeof ReadableStream === "undefined") {
+    throw new Error("`ReadableStream` is not defined as a global; You will need to polyfill it, `globalThis.ReadableStream = ReadableStream`");
+  }
+  return new ReadableStream(...args);
+}
+function ReadableStreamFrom(iterable) {
+  let iter = Symbol.asyncIterator in iterable ? iterable[Symbol.asyncIterator]() : iterable[Symbol.iterator]();
+  return makeReadableStream({
+    start() {
+    },
+    async pull(controller) {
+      const { done, value } = await iter.next();
+      if (done) {
+        controller.close();
+      } else {
+        controller.enqueue(value);
+      }
+    },
+    async cancel() {
+      var _a2;
+      await ((_a2 = iter.return) === null || _a2 === void 0 ? void 0 : _a2.call(iter));
+    }
+  });
+}
+function ReadableStreamToAsyncIterable(stream) {
+  if (stream[Symbol.asyncIterator])
+    return stream;
+  const reader = stream.getReader();
+  return {
+    async next() {
+      try {
+        const result = await reader.read();
+        if (result === null || result === void 0 ? void 0 : result.done)
+          reader.releaseLock();
+        return result;
+      } catch (e) {
+        reader.releaseLock();
+        throw e;
+      }
+    },
+    async return() {
+      const cancelPromise = reader.cancel();
+      reader.releaseLock();
+      await cancelPromise;
+      return { done: true, value: void 0 };
+    },
+    [Symbol.asyncIterator]() {
+      return this;
+    }
+  };
+}
+async function CancelReadableStream(stream) {
+  var _a2, _b;
+  if (stream === null || typeof stream !== "object")
+    return;
+  if (stream[Symbol.asyncIterator]) {
+    await ((_b = (_a2 = stream[Symbol.asyncIterator]()).return) === null || _b === void 0 ? void 0 : _b.call(_a2));
+    return;
+  }
+  const reader = stream.getReader();
+  const cancelPromise = reader.cancel();
+  reader.releaseLock();
+  await cancelPromise;
+}
+var FallbackEncoder = ({ headers, body }) => {
+  return {
+    bodyHeaders: {
+      "content-type": "application/json"
+    },
+    body: JSON.stringify(body)
+  };
+};
+var checkFileSupport = () => {
+  var _a2;
+  if (typeof File === "undefined") {
+    const { process } = globalThis;
+    const isOldNode = typeof ((_a2 = process === null || process === void 0 ? void 0 : process.versions) === null || _a2 === void 0 ? void 0 : _a2.node) === "string" && parseInt(process.versions.node.split(".")) < 20;
+    throw new Error("`File` is not defined as a global, which is required for file uploads." + (isOldNode ? " Update to Node 20 LTS or newer, or set `globalThis.File` to `import('node:buffer').File`." : ""));
+  }
+};
+function makeFile(fileBits, fileName, options) {
+  checkFileSupport();
+  return new File(fileBits, fileName !== null && fileName !== void 0 ? fileName : "unknown_file", options);
+}
+function getName(value) {
+  return (typeof value === "object" && value !== null && ("name" in value && value.name && String(value.name) || "url" in value && value.url && String(value.url) || "filename" in value && value.filename && String(value.filename) || "path" in value && value.path && String(value.path)) || "").split(/[\\/]/).pop() || void 0;
+}
+var isAsyncIterable = (value) => value != null && typeof value === "object" && typeof value[Symbol.asyncIterator] === "function";
+var isBlobLike = (value) => value != null && typeof value === "object" && typeof value.size === "number" && typeof value.type === "string" && typeof value.text === "function" && typeof value.slice === "function" && typeof value.arrayBuffer === "function";
+var isFileLike = (value) => value != null && typeof value === "object" && typeof value.name === "string" && typeof value.lastModified === "number" && isBlobLike(value);
+var isResponseLike = (value) => value != null && typeof value === "object" && typeof value.url === "string" && typeof value.blob === "function";
+async function toFile(value, name, options) {
+  checkFileSupport();
+  value = await value;
+  if (isFileLike(value)) {
+    if (value instanceof File) {
+      return value;
+    }
+    return makeFile([await value.arrayBuffer()], value.name);
+  }
+  if (isResponseLike(value)) {
+    const blob = await value.blob();
+    name || (name = new URL(value.url).pathname.split(/[\\/]/).pop());
+    return makeFile(await getBytes(blob), name, options);
+  }
+  const parts = await getBytes(value);
+  name || (name = getName(value));
+  if (!(options === null || options === void 0 ? void 0 : options.type)) {
+    const type = parts.find((part) => typeof part === "object" && "type" in part && part.type);
+    if (typeof type === "string") {
+      options = Object.assign(Object.assign({}, options), { type });
+    }
+  }
+  return makeFile(parts, name, options);
+}
+async function getBytes(value) {
+  var _a2, e_1, _b, _c;
+  var _d;
+  let parts = [];
+  if (typeof value === "string" || ArrayBuffer.isView(value) || // includes Uint8Array, Buffer, etc.
+  value instanceof ArrayBuffer) {
+    parts.push(value);
+  } else if (isBlobLike(value)) {
+    parts.push(value instanceof Blob ? value : await value.arrayBuffer());
+  } else if (isAsyncIterable(value)) {
+    try {
+      for (var _e = true, value_1 = __asyncValues(value), value_1_1; value_1_1 = await value_1.next(), _a2 = value_1_1.done, !_a2; _e = true) {
+        _c = value_1_1.value;
+        _e = false;
+        const chunk = _c;
+        parts.push(...await getBytes(chunk));
+      }
+    } catch (e_1_1) {
+      e_1 = { error: e_1_1 };
+    } finally {
+      try {
+        if (!_e && !_a2 && (_b = value_1.return)) await _b.call(value_1);
+      } finally {
+        if (e_1) throw e_1.error;
+      }
+    }
+  } else {
+    const constructor = (_d = value === null || value === void 0 ? void 0 : value.constructor) === null || _d === void 0 ? void 0 : _d.name;
+    throw new Error(`Unexpected data type: ${typeof value}${constructor ? `; constructor: ${constructor}` : ""}${propsForError(value)}`);
+  }
+  return parts;
+}
+function propsForError(value) {
+  if (typeof value !== "object" || value === null)
+    return "";
+  const props = Object.getOwnPropertyNames(value);
+  return `; props: [${props.map((p) => `"${p}"`).join(", ")}]`;
+}
+var APIResource = class {
+  constructor(client) {
+    this._client = client;
+  }
+};
+APIResource._key = [];
+function encodeURIPath(str) {
+  return str.replace(/[^A-Za-z0-9\-._~!$&'()*+,;=:@]+/g, encodeURIComponent);
+}
+var EMPTY = Object.freeze(/* @__PURE__ */ Object.create(null));
+var createPathTagFunction = (pathEncoder = encodeURIPath) => (function path2(statics, ...params) {
+  if (statics.length === 1)
+    return statics[0];
+  let postPath = false;
+  const invalidSegments = [];
+  const path3 = statics.reduce((previousValue, currentValue, index) => {
+    var _a2, _b, _c;
+    if (/[?#]/.test(currentValue)) {
+      postPath = true;
+    }
+    const value = params[index];
+    let encoded = (postPath ? encodeURIComponent : pathEncoder)("" + value);
+    if (index !== params.length && (value == null || typeof value === "object" && // handle values from other realms
+    value.toString === ((_c = Object.getPrototypeOf((_b = Object.getPrototypeOf((_a2 = value.hasOwnProperty) !== null && _a2 !== void 0 ? _a2 : EMPTY)) !== null && _b !== void 0 ? _b : EMPTY)) === null || _c === void 0 ? void 0 : _c.toString))) {
+      encoded = value + "";
+      invalidSegments.push({
+        start: previousValue.length + currentValue.length,
+        length: encoded.length,
+        error: `Value of type ${Object.prototype.toString.call(value).slice(8, -1)} is not a valid path parameter`
+      });
+    }
+    return previousValue + currentValue + (index === params.length ? "" : encoded);
+  }, "");
+  const pathOnly = path3.split(/[?#]/, 1)[0];
+  const invalidSegmentPattern = /(?<=^|\/)(?:\.|%2e){1,2}(?=\/|$)/gi;
+  let match;
+  while ((match = invalidSegmentPattern.exec(pathOnly)) !== null) {
+    invalidSegments.push({
+      start: match.index,
+      length: match[0].length,
+      error: `Value "${match[0]}" can't be safely passed as a path parameter`
+    });
+  }
+  invalidSegments.sort((a, b) => a.start - b.start);
+  if (invalidSegments.length > 0) {
+    let lastEnd = 0;
+    const underline = invalidSegments.reduce((acc, segment) => {
+      const spaces = " ".repeat(segment.start - lastEnd);
+      const arrows = "^".repeat(segment.length);
+      lastEnd = segment.start + segment.length;
+      return acc + spaces + arrows;
+    }, "");
+    throw new GeminiNextGenAPIClientError(`Path parameters result in path with invalid segments:
+${invalidSegments.map((e) => e.error).join("\n")}
+${path3}
+${underline}`);
+  }
+  return path3;
+});
+var path = createPathTagFunction(encodeURIPath);
+var BaseInteractions = class extends APIResource {
+  create(params, options) {
+    var _a2;
+    const { api_version = this._client.apiVersion } = params, body = __rest(params, ["api_version"]);
+    if ("model" in body && "agent_config" in body) {
+      throw new GeminiNextGenAPIClientError(`Invalid request: specified \`model\` and \`agent_config\`. If specifying \`model\`, use \`generation_config\`.`);
+    }
+    if ("agent" in body && "generation_config" in body) {
+      throw new GeminiNextGenAPIClientError(`Invalid request: specified \`agent\` and \`generation_config\`. If specifying \`agent\`, use \`agent_config\`.`);
+    }
+    return this._client.post(path`/${api_version}/interactions`, Object.assign(Object.assign({ body }, options), { stream: (_a2 = params.stream) !== null && _a2 !== void 0 ? _a2 : false }));
+  }
+  /**
+   * Deletes the interaction by id.
+   *
+   * @example
+   * ```ts
+   * const interaction = await client.interactions.delete('id', {
+   *   api_version: 'api_version',
+   * });
+   * ```
+   */
+  delete(id, params = {}, options) {
+    const { api_version = this._client.apiVersion } = params !== null && params !== void 0 ? params : {};
+    return this._client.delete(path`/${api_version}/interactions/${id}`, options);
+  }
+  /**
+   * Cancels an interaction by id. This only applies to background interactions that are still running.
+   *
+   * @example
+   * ```ts
+   * const interaction = await client.interactions.cancel('id', {
+   *   api_version: 'api_version',
+   * });
+   * ```
+   */
+  cancel(id, params = {}, options) {
+    const { api_version = this._client.apiVersion } = params !== null && params !== void 0 ? params : {};
+    return this._client.post(path`/${api_version}/interactions/${id}/cancel`, options);
+  }
+  get(id, params = {}, options) {
+    var _a2;
+    const _b = params !== null && params !== void 0 ? params : {}, { api_version = this._client.apiVersion } = _b, query = __rest(_b, ["api_version"]);
+    return this._client.get(path`/${api_version}/interactions/${id}`, Object.assign(Object.assign({ query }, options), { stream: (_a2 = params === null || params === void 0 ? void 0 : params.stream) !== null && _a2 !== void 0 ? _a2 : false }));
+  }
+};
+BaseInteractions._key = Object.freeze(["interactions"]);
+var Interactions = class extends BaseInteractions {
+};
+function concatBytes(buffers) {
+  let length = 0;
+  for (const buffer of buffers) {
+    length += buffer.length;
+  }
+  const output = new Uint8Array(length);
+  let index = 0;
+  for (const buffer of buffers) {
+    output.set(buffer, index);
+    index += buffer.length;
+  }
+  return output;
+}
+var encodeUTF8_;
+function encodeUTF8(str) {
+  let encoder;
+  return (encodeUTF8_ !== null && encodeUTF8_ !== void 0 ? encodeUTF8_ : (encoder = new globalThis.TextEncoder(), encodeUTF8_ = encoder.encode.bind(encoder)))(str);
+}
+var decodeUTF8_;
+function decodeUTF8(bytes) {
+  let decoder;
+  return (decodeUTF8_ !== null && decodeUTF8_ !== void 0 ? decodeUTF8_ : (decoder = new globalThis.TextDecoder(), decodeUTF8_ = decoder.decode.bind(decoder)))(bytes);
+}
+var LineDecoder = class {
+  constructor() {
+    this.buffer = new Uint8Array();
+    this.carriageReturnIndex = null;
+  }
+  decode(chunk) {
+    if (chunk == null) {
+      return [];
+    }
+    const binaryChunk = chunk instanceof ArrayBuffer ? new Uint8Array(chunk) : typeof chunk === "string" ? encodeUTF8(chunk) : chunk;
+    this.buffer = concatBytes([this.buffer, binaryChunk]);
+    const lines = [];
+    let patternIndex;
+    while ((patternIndex = findNewlineIndex(this.buffer, this.carriageReturnIndex)) != null) {
+      if (patternIndex.carriage && this.carriageReturnIndex == null) {
+        this.carriageReturnIndex = patternIndex.index;
+        continue;
+      }
+      if (this.carriageReturnIndex != null && (patternIndex.index !== this.carriageReturnIndex + 1 || patternIndex.carriage)) {
+        lines.push(decodeUTF8(this.buffer.subarray(0, this.carriageReturnIndex - 1)));
+        this.buffer = this.buffer.subarray(this.carriageReturnIndex);
+        this.carriageReturnIndex = null;
+        continue;
+      }
+      const endIndex = this.carriageReturnIndex !== null ? patternIndex.preceding - 1 : patternIndex.preceding;
+      const line = decodeUTF8(this.buffer.subarray(0, endIndex));
+      lines.push(line);
+      this.buffer = this.buffer.subarray(patternIndex.index);
+      this.carriageReturnIndex = null;
+    }
+    return lines;
+  }
+  flush() {
+    if (!this.buffer.length) {
+      return [];
+    }
+    return this.decode("\n");
+  }
+};
+LineDecoder.NEWLINE_CHARS = /* @__PURE__ */ new Set(["\n", "\r"]);
+LineDecoder.NEWLINE_REGEXP = /\r\n|[\n\r]/g;
+function findNewlineIndex(buffer, startIndex) {
+  const newline = 10;
+  const carriage = 13;
+  for (let i = startIndex !== null && startIndex !== void 0 ? startIndex : 0; i < buffer.length; i++) {
+    if (buffer[i] === newline) {
+      return { preceding: i, index: i + 1, carriage: false };
+    }
+    if (buffer[i] === carriage) {
+      return { preceding: i, index: i + 1, carriage: true };
+    }
+  }
+  return null;
+}
+function findDoubleNewlineIndex(buffer) {
+  const newline = 10;
+  const carriage = 13;
+  for (let i = 0; i < buffer.length - 1; i++) {
+    if (buffer[i] === newline && buffer[i + 1] === newline) {
+      return i + 2;
+    }
+    if (buffer[i] === carriage && buffer[i + 1] === carriage) {
+      return i + 2;
+    }
+    if (buffer[i] === carriage && buffer[i + 1] === newline && i + 3 < buffer.length && buffer[i + 2] === carriage && buffer[i + 3] === newline) {
+      return i + 4;
+    }
+  }
+  return -1;
+}
+var levelNumbers = {
+  off: 0,
+  error: 200,
+  warn: 300,
+  info: 400,
+  debug: 500
+};
+var parseLogLevel = (maybeLevel, sourceName, client) => {
+  if (!maybeLevel) {
+    return void 0;
+  }
+  if (hasOwn(levelNumbers, maybeLevel)) {
+    return maybeLevel;
+  }
+  loggerFor(client).warn(`${sourceName} was set to ${JSON.stringify(maybeLevel)}, expected one of ${JSON.stringify(Object.keys(levelNumbers))}`);
+  return void 0;
+};
+function noop() {
+}
+function makeLogFn(fnLevel, logger, logLevel) {
+  if (!logger || levelNumbers[fnLevel] > levelNumbers[logLevel]) {
+    return noop;
+  } else {
+    return logger[fnLevel].bind(logger);
+  }
+}
+var noopLogger = {
+  error: noop,
+  warn: noop,
+  info: noop,
+  debug: noop
+};
+var cachedLoggers = /* @__PURE__ */ new WeakMap();
+function loggerFor(client) {
+  var _a2;
+  const logger = client.logger;
+  const logLevel = (_a2 = client.logLevel) !== null && _a2 !== void 0 ? _a2 : "off";
+  if (!logger) {
+    return noopLogger;
+  }
+  const cachedLogger = cachedLoggers.get(logger);
+  if (cachedLogger && cachedLogger[0] === logLevel) {
+    return cachedLogger[1];
+  }
+  const levelLogger = {
+    error: makeLogFn("error", logger, logLevel),
+    warn: makeLogFn("warn", logger, logLevel),
+    info: makeLogFn("info", logger, logLevel),
+    debug: makeLogFn("debug", logger, logLevel)
+  };
+  cachedLoggers.set(logger, [logLevel, levelLogger]);
+  return levelLogger;
+}
+var formatRequestDetails = (details) => {
+  if (details.options) {
+    details.options = Object.assign({}, details.options);
+    delete details.options["headers"];
+  }
+  if (details.headers) {
+    details.headers = Object.fromEntries((details.headers instanceof Headers ? [...details.headers] : Object.entries(details.headers)).map(([name, value]) => [
+      name,
+      name.toLowerCase() === "x-goog-api-key" || name.toLowerCase() === "authorization" || name.toLowerCase() === "cookie" || name.toLowerCase() === "set-cookie" ? "***" : value
+    ]));
+  }
+  if ("retryOfRequestLogID" in details) {
+    if (details.retryOfRequestLogID) {
+      details.retryOf = details.retryOfRequestLogID;
+    }
+    delete details.retryOfRequestLogID;
+  }
+  return details;
+};
+var Stream = class _Stream {
+  constructor(iterator, controller, client) {
+    this.iterator = iterator;
+    this.controller = controller;
+    this.client = client;
+  }
+  static fromSSEResponse(response, controller, client) {
+    let consumed = false;
+    const logger = client ? loggerFor(client) : console;
+    function iterator() {
+      return __asyncGenerator(this, arguments, function* iterator_1() {
+        var _a2, e_1, _b, _c;
+        if (consumed) {
+          throw new GeminiNextGenAPIClientError("Cannot iterate over a consumed stream, use `.tee()` to split the stream.");
+        }
+        consumed = true;
+        let done = false;
+        try {
+          try {
+            for (var _d = true, _e = __asyncValues(_iterSSEMessages(response, controller)), _f; _f = yield __await(_e.next()), _a2 = _f.done, !_a2; _d = true) {
+              _c = _f.value;
+              _d = false;
+              const sse = _c;
+              if (done)
+                continue;
+              if (sse.data.startsWith("[DONE]")) {
+                done = true;
+                continue;
+              } else {
+                try {
+                  yield yield __await(JSON.parse(sse.data));
+                } catch (e) {
+                  logger.error(`Could not parse message into JSON:`, sse.data);
+                  logger.error(`From chunk:`, sse.raw);
+                  throw e;
+                }
+              }
+            }
+          } catch (e_1_1) {
+            e_1 = { error: e_1_1 };
+          } finally {
+            try {
+              if (!_d && !_a2 && (_b = _e.return)) yield __await(_b.call(_e));
+            } finally {
+              if (e_1) throw e_1.error;
+            }
+          }
+          done = true;
+        } catch (e) {
+          if (isAbortError(e))
+            return yield __await(void 0);
+          throw e;
+        } finally {
+          if (!done)
+            controller.abort();
+        }
+      });
+    }
+    return new _Stream(iterator, controller, client);
+  }
+  /**
+   * Generates a Stream from a newline-separated ReadableStream
+   * where each item is a JSON value.
+   */
+  static fromReadableStream(readableStream, controller, client) {
+    let consumed = false;
+    function iterLines() {
+      return __asyncGenerator(this, arguments, function* iterLines_1() {
+        var _a2, e_2, _b, _c;
+        const lineDecoder = new LineDecoder();
+        const iter = ReadableStreamToAsyncIterable(readableStream);
+        try {
+          for (var _d = true, iter_1 = __asyncValues(iter), iter_1_1; iter_1_1 = yield __await(iter_1.next()), _a2 = iter_1_1.done, !_a2; _d = true) {
+            _c = iter_1_1.value;
+            _d = false;
+            const chunk = _c;
+            for (const line of lineDecoder.decode(chunk)) {
+              yield yield __await(line);
+            }
+          }
+        } catch (e_2_1) {
+          e_2 = { error: e_2_1 };
+        } finally {
+          try {
+            if (!_d && !_a2 && (_b = iter_1.return)) yield __await(_b.call(iter_1));
+          } finally {
+            if (e_2) throw e_2.error;
+          }
+        }
+        for (const line of lineDecoder.flush()) {
+          yield yield __await(line);
+        }
+      });
+    }
+    function iterator() {
+      return __asyncGenerator(this, arguments, function* iterator_2() {
+        var _a2, e_3, _b, _c;
+        if (consumed) {
+          throw new GeminiNextGenAPIClientError("Cannot iterate over a consumed stream, use `.tee()` to split the stream.");
+        }
+        consumed = true;
+        let done = false;
+        try {
+          try {
+            for (var _d = true, _e = __asyncValues(iterLines()), _f; _f = yield __await(_e.next()), _a2 = _f.done, !_a2; _d = true) {
+              _c = _f.value;
+              _d = false;
+              const line = _c;
+              if (done)
+                continue;
+              if (line)
+                yield yield __await(JSON.parse(line));
+            }
+          } catch (e_3_1) {
+            e_3 = { error: e_3_1 };
+          } finally {
+            try {
+              if (!_d && !_a2 && (_b = _e.return)) yield __await(_b.call(_e));
+            } finally {
+              if (e_3) throw e_3.error;
+            }
+          }
+          done = true;
+        } catch (e) {
+          if (isAbortError(e))
+            return yield __await(void 0);
+          throw e;
+        } finally {
+          if (!done)
+            controller.abort();
+        }
+      });
+    }
+    return new _Stream(iterator, controller, client);
+  }
+  [Symbol.asyncIterator]() {
+    return this.iterator();
+  }
+  /**
+   * Splits the stream into two streams which can be
+   * independently read from at different speeds.
+   */
+  tee() {
+    const left = [];
+    const right = [];
+    const iterator = this.iterator();
+    const teeIterator = (queue) => {
+      return {
+        next: () => {
+          if (queue.length === 0) {
+            const result = iterator.next();
+            left.push(result);
+            right.push(result);
+          }
+          return queue.shift();
+        }
+      };
+    };
+    return [
+      new _Stream(() => teeIterator(left), this.controller, this.client),
+      new _Stream(() => teeIterator(right), this.controller, this.client)
+    ];
+  }
+  /**
+   * Converts this stream to a newline-separated ReadableStream of
+   * JSON stringified values in the stream
+   * which can be turned back into a Stream with `Stream.fromReadableStream()`.
+   */
+  toReadableStream() {
+    const self = this;
+    let iter;
+    return makeReadableStream({
+      async start() {
+        iter = self[Symbol.asyncIterator]();
+      },
+      async pull(ctrl) {
+        try {
+          const { value, done } = await iter.next();
+          if (done)
+            return ctrl.close();
+          const bytes = encodeUTF8(JSON.stringify(value) + "\n");
+          ctrl.enqueue(bytes);
+        } catch (err) {
+          ctrl.error(err);
+        }
+      },
+      async cancel() {
+        var _a2;
+        await ((_a2 = iter.return) === null || _a2 === void 0 ? void 0 : _a2.call(iter));
+      }
+    });
+  }
+};
+function _iterSSEMessages(response, controller) {
+  return __asyncGenerator(this, arguments, function* _iterSSEMessages_1() {
+    var _a2, e_4, _b, _c;
+    if (!response.body) {
+      controller.abort();
+      if (typeof globalThis.navigator !== "undefined" && globalThis.navigator.product === "ReactNative") {
+        throw new GeminiNextGenAPIClientError(`The default react-native fetch implementation does not support streaming. Please use expo/fetch: https://docs.expo.dev/versions/latest/sdk/expo/#expofetch-api`);
+      }
+      throw new GeminiNextGenAPIClientError(`Attempted to iterate over a response with no body`);
+    }
+    const sseDecoder = new SSEDecoder();
+    const lineDecoder = new LineDecoder();
+    const iter = ReadableStreamToAsyncIterable(response.body);
+    try {
+      for (var _d = true, _e = __asyncValues(iterSSEChunks(iter)), _f; _f = yield __await(_e.next()), _a2 = _f.done, !_a2; _d = true) {
+        _c = _f.value;
+        _d = false;
+        const sseChunk = _c;
+        for (const line of lineDecoder.decode(sseChunk)) {
+          const sse = sseDecoder.decode(line);
+          if (sse)
+            yield yield __await(sse);
+        }
+      }
+    } catch (e_4_1) {
+      e_4 = { error: e_4_1 };
+    } finally {
+      try {
+        if (!_d && !_a2 && (_b = _e.return)) yield __await(_b.call(_e));
+      } finally {
+        if (e_4) throw e_4.error;
+      }
+    }
+    for (const line of lineDecoder.flush()) {
+      const sse = sseDecoder.decode(line);
+      if (sse)
+        yield yield __await(sse);
+    }
+  });
+}
+function iterSSEChunks(iterator) {
+  return __asyncGenerator(this, arguments, function* iterSSEChunks_1() {
+    var _a2, e_5, _b, _c;
+    let data = new Uint8Array();
+    try {
+      for (var _d = true, iterator_3 = __asyncValues(iterator), iterator_3_1; iterator_3_1 = yield __await(iterator_3.next()), _a2 = iterator_3_1.done, !_a2; _d = true) {
+        _c = iterator_3_1.value;
+        _d = false;
+        const chunk = _c;
+        if (chunk == null) {
+          continue;
+        }
+        const binaryChunk = chunk instanceof ArrayBuffer ? new Uint8Array(chunk) : typeof chunk === "string" ? encodeUTF8(chunk) : chunk;
+        let newData = new Uint8Array(data.length + binaryChunk.length);
+        newData.set(data);
+        newData.set(binaryChunk, data.length);
+        data = newData;
+        let patternIndex;
+        while ((patternIndex = findDoubleNewlineIndex(data)) !== -1) {
+          yield yield __await(data.slice(0, patternIndex));
+          data = data.slice(patternIndex);
+        }
+      }
+    } catch (e_5_1) {
+      e_5 = { error: e_5_1 };
+    } finally {
+      try {
+        if (!_d && !_a2 && (_b = iterator_3.return)) yield __await(_b.call(iterator_3));
+      } finally {
+        if (e_5) throw e_5.error;
+      }
+    }
+    if (data.length > 0) {
+      yield yield __await(data);
+    }
+  });
+}
+var SSEDecoder = class {
+  constructor() {
+    this.event = null;
+    this.data = [];
+    this.chunks = [];
+  }
+  decode(line) {
+    if (line.endsWith("\r")) {
+      line = line.substring(0, line.length - 1);
+    }
+    if (!line) {
+      if (!this.event && !this.data.length)
+        return null;
+      const sse = {
+        event: this.event,
+        data: this.data.join("\n"),
+        raw: this.chunks
+      };
+      this.event = null;
+      this.data = [];
+      this.chunks = [];
+      return sse;
+    }
+    this.chunks.push(line);
+    if (line.startsWith(":")) {
+      return null;
+    }
+    let [fieldname, _, value] = partition(line, ":");
+    if (value.startsWith(" ")) {
+      value = value.substring(1);
+    }
+    if (fieldname === "event") {
+      this.event = value;
+    } else if (fieldname === "data") {
+      this.data.push(value);
+    }
+    return null;
+  }
+};
+function partition(str, delimiter) {
+  const index = str.indexOf(delimiter);
+  if (index !== -1) {
+    return [str.substring(0, index), delimiter, str.substring(index + delimiter.length)];
+  }
+  return [str, "", ""];
+}
+async function defaultParseResponse(client, props) {
+  const { response, requestLogID, retryOfRequestLogID, startTime } = props;
+  const body = await (async () => {
+    var _a2;
+    if (props.options.stream) {
+      loggerFor(client).debug("response", response.status, response.url, response.headers, response.body);
+      if (props.options.__streamClass) {
+        return props.options.__streamClass.fromSSEResponse(response, props.controller, client);
+      }
+      return Stream.fromSSEResponse(response, props.controller, client);
+    }
+    if (response.status === 204) {
+      return null;
+    }
+    if (props.options.__binaryResponse) {
+      return response;
+    }
+    const contentType = response.headers.get("content-type");
+    const mediaType = (_a2 = contentType === null || contentType === void 0 ? void 0 : contentType.split(";")[0]) === null || _a2 === void 0 ? void 0 : _a2.trim();
+    const isJSON = (mediaType === null || mediaType === void 0 ? void 0 : mediaType.includes("application/json")) || (mediaType === null || mediaType === void 0 ? void 0 : mediaType.endsWith("+json"));
+    if (isJSON) {
+      const contentLength = response.headers.get("content-length");
+      if (contentLength === "0") {
+        return void 0;
+      }
+      const json = await response.json();
+      return json;
+    }
+    const text = await response.text();
+    return text;
+  })();
+  loggerFor(client).debug(`[${requestLogID}] response parsed`, formatRequestDetails({
+    retryOfRequestLogID,
+    url: response.url,
+    status: response.status,
+    body,
+    durationMs: Date.now() - startTime
+  }));
+  return body;
+}
+var APIPromise = class _APIPromise extends Promise {
+  constructor(client, responsePromise, parseResponse = defaultParseResponse) {
+    super((resolve) => {
+      resolve(null);
+    });
+    this.responsePromise = responsePromise;
+    this.parseResponse = parseResponse;
+    this.client = client;
+  }
+  _thenUnwrap(transform) {
+    return new _APIPromise(this.client, this.responsePromise, async (client, props) => transform(await this.parseResponse(client, props), props));
+  }
+  /**
+   * Gets the raw `Response` instance instead of parsing the response
+   * data.
+   *
+   * If you want to parse the response body but still get the `Response`
+   * instance, you can use {@link withResponse()}.
+   *
+   * 👋 Getting the wrong TypeScript type for `Response`?
+   * Try setting `"moduleResolution": "NodeNext"` or add `"lib": ["DOM"]`
+   * to your `tsconfig.json`.
+   */
+  asResponse() {
+    return this.responsePromise.then((p) => p.response);
+  }
+  /**
+   * Gets the parsed response data and the raw `Response` instance.
+   *
+   * If you just want to get the raw `Response` instance without parsing it,
+   * you can use {@link asResponse()}.
+   *
+   * 👋 Getting the wrong TypeScript type for `Response`?
+   * Try setting `"moduleResolution": "NodeNext"` or add `"lib": ["DOM"]`
+   * to your `tsconfig.json`.
+   */
+  async withResponse() {
+    const [data, response] = await Promise.all([this.parse(), this.asResponse()]);
+    return { data, response };
+  }
+  parse() {
+    if (!this.parsedPromise) {
+      this.parsedPromise = this.responsePromise.then((data) => this.parseResponse(this.client, data));
+    }
+    return this.parsedPromise;
+  }
+  then(onfulfilled, onrejected) {
+    return this.parse().then(onfulfilled, onrejected);
+  }
+  catch(onrejected) {
+    return this.parse().catch(onrejected);
+  }
+  finally(onfinally) {
+    return this.parse().finally(onfinally);
+  }
+};
+var brand_privateNullableHeaders = /* @__PURE__ */ Symbol("brand.privateNullableHeaders");
+function* iterateHeaders(headers) {
+  if (!headers)
+    return;
+  if (brand_privateNullableHeaders in headers) {
+    const { values, nulls } = headers;
+    yield* values.entries();
+    for (const name of nulls) {
+      yield [name, null];
+    }
+    return;
+  }
+  let shouldClear = false;
+  let iter;
+  if (headers instanceof Headers) {
+    iter = headers.entries();
+  } else if (isReadonlyArray(headers)) {
+    iter = headers;
+  } else {
+    shouldClear = true;
+    iter = Object.entries(headers !== null && headers !== void 0 ? headers : {});
+  }
+  for (let row of iter) {
+    const name = row[0];
+    if (typeof name !== "string")
+      throw new TypeError("expected header name to be a string");
+    const values = isReadonlyArray(row[1]) ? row[1] : [row[1]];
+    let didClear = false;
+    for (const value of values) {
+      if (value === void 0)
+        continue;
+      if (shouldClear && !didClear) {
+        didClear = true;
+        yield [name, null];
+      }
+      yield [name, value];
+    }
+  }
+}
+var buildHeaders = (newHeaders) => {
+  const targetHeaders = new Headers();
+  const nullHeaders = /* @__PURE__ */ new Set();
+  for (const headers of newHeaders) {
+    const seenHeaders = /* @__PURE__ */ new Set();
+    for (const [name, value] of iterateHeaders(headers)) {
+      const lowerName = name.toLowerCase();
+      if (!seenHeaders.has(lowerName)) {
+        targetHeaders.delete(name);
+        seenHeaders.add(lowerName);
+      }
+      if (value === null) {
+        targetHeaders.delete(name);
+        nullHeaders.add(lowerName);
+      } else {
+        targetHeaders.append(name, value);
+        nullHeaders.delete(lowerName);
+      }
+    }
+  }
+  return { [brand_privateNullableHeaders]: true, values: targetHeaders, nulls: nullHeaders };
+};
+var readEnv = (env) => {
+  var _a2, _b, _c, _d, _e, _f;
+  if (typeof globalThis.process !== "undefined") {
+    return (_c = (_b = (_a2 = globalThis.process.env) === null || _a2 === void 0 ? void 0 : _a2[env]) === null || _b === void 0 ? void 0 : _b.trim()) !== null && _c !== void 0 ? _c : void 0;
+  }
+  if (typeof globalThis.Deno !== "undefined") {
+    return (_f = (_e = (_d = globalThis.Deno.env) === null || _d === void 0 ? void 0 : _d.get) === null || _e === void 0 ? void 0 : _e.call(_d, env)) === null || _f === void 0 ? void 0 : _f.trim();
+  }
+  return void 0;
+};
+var _a;
+var BaseGeminiNextGenAPIClient = class _BaseGeminiNextGenAPIClient {
+  /**
+   * API Client for interfacing with the Gemini Next Gen API API.
+   *
+   * @param {string | null | undefined} [opts.apiKey=process.env['GEMINI_API_KEY'] ?? null]
+   * @param {string | undefined} [opts.apiVersion=v1beta]
+   * @param {string} [opts.baseURL=process.env['GEMINI_NEXT_GEN_API_BASE_URL'] ?? https://generativelanguage.googleapis.com] - Override the default base URL for the API.
+   * @param {number} [opts.timeout=1 minute] - The maximum amount of time (in milliseconds) the client will wait for a response before timing out.
+   * @param {MergedRequestInit} [opts.fetchOptions] - Additional `RequestInit` options to be passed to `fetch` calls.
+   * @param {Fetch} [opts.fetch] - Specify a custom `fetch` function implementation.
+   * @param {number} [opts.maxRetries=2] - The maximum number of times the client will retry a request.
+   * @param {HeadersLike} opts.defaultHeaders - Default headers to include with every request to the API.
+   * @param {Record<string, string | undefined>} opts.defaultQuery - Default query parameters to include with every request to the API.
+   */
+  constructor(_b) {
+    var _c, _d, _e, _f, _g, _h, _j;
+    var { baseURL = readEnv("GEMINI_NEXT_GEN_API_BASE_URL"), apiKey = (_c = readEnv("GEMINI_API_KEY")) !== null && _c !== void 0 ? _c : null, apiVersion = "v1beta" } = _b, opts = __rest(_b, ["baseURL", "apiKey", "apiVersion"]);
+    const options = Object.assign(Object.assign({
+      apiKey,
+      apiVersion
+    }, opts), { baseURL: baseURL || `https://generativelanguage.googleapis.com` });
+    this.baseURL = options.baseURL;
+    this.timeout = (_d = options.timeout) !== null && _d !== void 0 ? _d : _BaseGeminiNextGenAPIClient.DEFAULT_TIMEOUT;
+    this.logger = (_e = options.logger) !== null && _e !== void 0 ? _e : console;
+    const defaultLogLevel = "warn";
+    this.logLevel = defaultLogLevel;
+    this.logLevel = (_g = (_f = parseLogLevel(options.logLevel, "ClientOptions.logLevel", this)) !== null && _f !== void 0 ? _f : parseLogLevel(readEnv("GEMINI_NEXT_GEN_API_LOG"), "process.env['GEMINI_NEXT_GEN_API_LOG']", this)) !== null && _g !== void 0 ? _g : defaultLogLevel;
+    this.fetchOptions = options.fetchOptions;
+    this.maxRetries = (_h = options.maxRetries) !== null && _h !== void 0 ? _h : 2;
+    this.fetch = (_j = options.fetch) !== null && _j !== void 0 ? _j : getDefaultFetch();
+    this.encoder = FallbackEncoder;
+    this._options = options;
+    this.apiKey = apiKey;
+    this.apiVersion = apiVersion;
+    this.clientAdapter = options.clientAdapter;
+  }
+  /**
+   * Create a new client instance re-using the same options given to the current client with optional overriding.
+   */
+  withOptions(options) {
+    const client = new this.constructor(Object.assign(Object.assign(Object.assign({}, this._options), { baseURL: this.baseURL, maxRetries: this.maxRetries, timeout: this.timeout, logger: this.logger, logLevel: this.logLevel, fetch: this.fetch, fetchOptions: this.fetchOptions, apiKey: this.apiKey, apiVersion: this.apiVersion }), options));
+    return client;
+  }
+  /**
+   * Check whether the base URL is set to its default.
+   */
+  baseURLOverridden() {
+    return this.baseURL !== "https://generativelanguage.googleapis.com";
+  }
+  defaultQuery() {
+    return this._options.defaultQuery;
+  }
+  validateHeaders({ values, nulls }) {
+    if (values.has("authorization") || values.has("x-goog-api-key")) {
+      return;
+    }
+    if (this.apiKey && values.get("x-goog-api-key")) {
+      return;
+    }
+    if (nulls.has("x-goog-api-key")) {
+      return;
+    }
+    throw new Error('Could not resolve authentication method. Expected the apiKey to be set. Or for the "x-goog-api-key" headers to be explicitly omitted');
+  }
+  async authHeaders(opts) {
+    const existingHeaders = buildHeaders([opts.headers]);
+    if (existingHeaders.values.has("authorization") || existingHeaders.values.has("x-goog-api-key")) {
+      return void 0;
+    }
+    if (this.apiKey) {
+      return buildHeaders([{ "x-goog-api-key": this.apiKey }]);
+    }
+    if (this.clientAdapter.isVertexAI()) {
+      return buildHeaders([await this.clientAdapter.getAuthHeaders()]);
+    }
+    return void 0;
+  }
+  /**
+   * Basic re-implementation of `qs.stringify` for primitive types.
+   */
+  stringifyQuery(query) {
+    return Object.entries(query).filter(([_, value]) => typeof value !== "undefined").map(([key, value]) => {
+      if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+        return `${encodeURIComponent(key)}=${encodeURIComponent(value)}`;
+      }
+      if (value === null) {
+        return `${encodeURIComponent(key)}=`;
+      }
+      throw new GeminiNextGenAPIClientError(`Cannot stringify type ${typeof value}; Expected string, number, boolean, or null. If you need to pass nested query parameters, you can manually encode them, e.g. { query: { 'foo[key1]': value1, 'foo[key2]': value2 } }, and please open a GitHub issue requesting better support for your use case.`);
+    }).join("&");
+  }
+  getUserAgent() {
+    return `${this.constructor.name}/JS ${VERSION}`;
+  }
+  defaultIdempotencyKey() {
+    return `stainless-node-retry-${uuid4()}`;
+  }
+  makeStatusError(status, error, message, headers) {
+    return APIError.generate(status, error, message, headers);
+  }
+  buildURL(path2, query, defaultBaseURL) {
+    const baseURL = !this.baseURLOverridden() && defaultBaseURL || this.baseURL;
+    const url = isAbsoluteURL(path2) ? new URL(path2) : new URL(baseURL + (baseURL.endsWith("/") && path2.startsWith("/") ? path2.slice(1) : path2));
+    const defaultQuery = this.defaultQuery();
+    if (!isEmptyObj(defaultQuery)) {
+      query = Object.assign(Object.assign({}, defaultQuery), query);
+    }
+    if (typeof query === "object" && query && !Array.isArray(query)) {
+      url.search = this.stringifyQuery(query);
+    }
+    return url.toString();
+  }
+  /**
+     * Used as a callback for mutating the given `FinalRequestOptions` object.
+  
+     */
+  async prepareOptions(options) {
+    if (this.clientAdapter && this.clientAdapter.isVertexAI() && !options.path.startsWith(`/${this.apiVersion}/projects/`)) {
+      const oldPath = options.path.slice(this.apiVersion.length + 1);
+      options.path = `/${this.apiVersion}/projects/${this.clientAdapter.getProject()}/locations/${this.clientAdapter.getLocation()}${oldPath}`;
+    }
+  }
+  /**
+   * Used as a callback for mutating the given `RequestInit` object.
+   *
+   * This is useful for cases where you want to add certain headers based off of
+   * the request properties, e.g. `method` or `url`.
+   */
+  async prepareRequest(request, { url, options }) {
+  }
+  get(path2, opts) {
+    return this.methodRequest("get", path2, opts);
+  }
+  post(path2, opts) {
+    return this.methodRequest("post", path2, opts);
+  }
+  patch(path2, opts) {
+    return this.methodRequest("patch", path2, opts);
+  }
+  put(path2, opts) {
+    return this.methodRequest("put", path2, opts);
+  }
+  delete(path2, opts) {
+    return this.methodRequest("delete", path2, opts);
+  }
+  methodRequest(method, path2, opts) {
+    return this.request(Promise.resolve(opts).then((opts2) => {
+      return Object.assign({ method, path: path2 }, opts2);
+    }));
+  }
+  request(options, remainingRetries = null) {
+    return new APIPromise(this, this.makeRequest(options, remainingRetries, void 0));
+  }
+  async makeRequest(optionsInput, retriesRemaining, retryOfRequestLogID) {
+    var _b, _c, _d;
+    const options = await optionsInput;
+    const maxRetries = (_b = options.maxRetries) !== null && _b !== void 0 ? _b : this.maxRetries;
+    if (retriesRemaining == null) {
+      retriesRemaining = maxRetries;
+    }
+    await this.prepareOptions(options);
+    const { req, url, timeout } = await this.buildRequest(options, {
+      retryCount: maxRetries - retriesRemaining
+    });
+    await this.prepareRequest(req, { url, options });
+    const requestLogID = "log_" + (Math.random() * (1 << 24) | 0).toString(16).padStart(6, "0");
+    const retryLogStr = retryOfRequestLogID === void 0 ? "" : `, retryOf: ${retryOfRequestLogID}`;
+    const startTime = Date.now();
+    loggerFor(this).debug(`[${requestLogID}] sending request`, formatRequestDetails({
+      retryOfRequestLogID,
+      method: options.method,
+      url,
+      options,
+      headers: req.headers
+    }));
+    if ((_c = options.signal) === null || _c === void 0 ? void 0 : _c.aborted) {
+      throw new APIUserAbortError();
+    }
+    const controller = new AbortController();
+    const response = await this.fetchWithTimeout(url, req, timeout, controller).catch(castToError);
+    const headersTime = Date.now();
+    if (response instanceof globalThis.Error) {
+      const retryMessage = `retrying, ${retriesRemaining} attempts remaining`;
+      if ((_d = options.signal) === null || _d === void 0 ? void 0 : _d.aborted) {
+        throw new APIUserAbortError();
+      }
+      const isTimeout = isAbortError(response) || /timed? ?out/i.test(String(response) + ("cause" in response ? String(response.cause) : ""));
+      if (retriesRemaining) {
+        loggerFor(this).info(`[${requestLogID}] connection ${isTimeout ? "timed out" : "failed"} - ${retryMessage}`);
+        loggerFor(this).debug(`[${requestLogID}] connection ${isTimeout ? "timed out" : "failed"} (${retryMessage})`, formatRequestDetails({
+          retryOfRequestLogID,
+          url,
+          durationMs: headersTime - startTime,
+          message: response.message
+        }));
+        return this.retryRequest(options, retriesRemaining, retryOfRequestLogID !== null && retryOfRequestLogID !== void 0 ? retryOfRequestLogID : requestLogID);
+      }
+      loggerFor(this).info(`[${requestLogID}] connection ${isTimeout ? "timed out" : "failed"} - error; no more retries left`);
+      loggerFor(this).debug(`[${requestLogID}] connection ${isTimeout ? "timed out" : "failed"} (error; no more retries left)`, formatRequestDetails({
+        retryOfRequestLogID,
+        url,
+        durationMs: headersTime - startTime,
+        message: response.message
+      }));
+      if (isTimeout) {
+        throw new APIConnectionTimeoutError();
+      }
+      throw new APIConnectionError({ cause: response });
+    }
+    const responseInfo = `[${requestLogID}${retryLogStr}] ${req.method} ${url} ${response.ok ? "succeeded" : "failed"} with status ${response.status} in ${headersTime - startTime}ms`;
+    if (!response.ok) {
+      const shouldRetry = await this.shouldRetry(response);
+      if (retriesRemaining && shouldRetry) {
+        const retryMessage2 = `retrying, ${retriesRemaining} attempts remaining`;
+        await CancelReadableStream(response.body);
+        loggerFor(this).info(`${responseInfo} - ${retryMessage2}`);
+        loggerFor(this).debug(`[${requestLogID}] response error (${retryMessage2})`, formatRequestDetails({
+          retryOfRequestLogID,
+          url: response.url,
+          status: response.status,
+          headers: response.headers,
+          durationMs: headersTime - startTime
+        }));
+        return this.retryRequest(options, retriesRemaining, retryOfRequestLogID !== null && retryOfRequestLogID !== void 0 ? retryOfRequestLogID : requestLogID, response.headers);
+      }
+      const retryMessage = shouldRetry ? `error; no more retries left` : `error; not retryable`;
+      loggerFor(this).info(`${responseInfo} - ${retryMessage}`);
+      const errText = await response.text().catch((err2) => castToError(err2).message);
+      const errJSON = safeJSON(errText);
+      const errMessage = errJSON ? void 0 : errText;
+      loggerFor(this).debug(`[${requestLogID}] response error (${retryMessage})`, formatRequestDetails({
+        retryOfRequestLogID,
+        url: response.url,
+        status: response.status,
+        headers: response.headers,
+        message: errMessage,
+        durationMs: Date.now() - startTime
+      }));
+      const err = this.makeStatusError(response.status, errJSON, errMessage, response.headers);
+      throw err;
+    }
+    loggerFor(this).info(responseInfo);
+    loggerFor(this).debug(`[${requestLogID}] response start`, formatRequestDetails({
+      retryOfRequestLogID,
+      url: response.url,
+      status: response.status,
+      headers: response.headers,
+      durationMs: headersTime - startTime
+    }));
+    return { response, options, controller, requestLogID, retryOfRequestLogID, startTime };
+  }
+  async fetchWithTimeout(url, init, ms, controller) {
+    const _b = init || {}, { signal, method } = _b, options = __rest(_b, ["signal", "method"]);
+    const abort = controller.abort.bind(controller);
+    if (signal)
+      signal.addEventListener("abort", abort, { once: true });
+    const timeout = setTimeout(abort, ms);
+    const isReadableBody = globalThis.ReadableStream && options.body instanceof globalThis.ReadableStream || typeof options.body === "object" && options.body !== null && Symbol.asyncIterator in options.body;
+    const fetchOptions = Object.assign(Object.assign(Object.assign({ signal: controller.signal }, isReadableBody ? { duplex: "half" } : {}), { method: "GET" }), options);
+    if (method) {
+      fetchOptions.method = method.toUpperCase();
+    }
+    try {
+      return await this.fetch.call(void 0, url, fetchOptions);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  async shouldRetry(response) {
+    const shouldRetryHeader = response.headers.get("x-should-retry");
+    if (shouldRetryHeader === "true")
+      return true;
+    if (shouldRetryHeader === "false")
+      return false;
+    if (response.status === 408)
+      return true;
+    if (response.status === 409)
+      return true;
+    if (response.status === 429)
+      return true;
+    if (response.status >= 500)
+      return true;
+    return false;
+  }
+  async retryRequest(options, retriesRemaining, requestLogID, responseHeaders) {
+    var _b;
+    let timeoutMillis;
+    const retryAfterMillisHeader = responseHeaders === null || responseHeaders === void 0 ? void 0 : responseHeaders.get("retry-after-ms");
+    if (retryAfterMillisHeader) {
+      const timeoutMs = parseFloat(retryAfterMillisHeader);
+      if (!Number.isNaN(timeoutMs)) {
+        timeoutMillis = timeoutMs;
+      }
+    }
+    const retryAfterHeader = responseHeaders === null || responseHeaders === void 0 ? void 0 : responseHeaders.get("retry-after");
+    if (retryAfterHeader && !timeoutMillis) {
+      const timeoutSeconds = parseFloat(retryAfterHeader);
+      if (!Number.isNaN(timeoutSeconds)) {
+        timeoutMillis = timeoutSeconds * 1e3;
+      } else {
+        timeoutMillis = Date.parse(retryAfterHeader) - Date.now();
+      }
+    }
+    if (!(timeoutMillis && 0 <= timeoutMillis && timeoutMillis < 60 * 1e3)) {
+      const maxRetries = (_b = options.maxRetries) !== null && _b !== void 0 ? _b : this.maxRetries;
+      timeoutMillis = this.calculateDefaultRetryTimeoutMillis(retriesRemaining, maxRetries);
+    }
+    await sleep$1(timeoutMillis);
+    return this.makeRequest(options, retriesRemaining - 1, requestLogID);
+  }
+  calculateDefaultRetryTimeoutMillis(retriesRemaining, maxRetries) {
+    const initialRetryDelay = 0.5;
+    const maxRetryDelay = 8;
+    const numRetries = maxRetries - retriesRemaining;
+    const sleepSeconds = Math.min(initialRetryDelay * Math.pow(2, numRetries), maxRetryDelay);
+    const jitter = 1 - Math.random() * 0.25;
+    return sleepSeconds * jitter * 1e3;
+  }
+  async buildRequest(inputOptions, { retryCount = 0 } = {}) {
+    var _b, _c, _d;
+    const options = Object.assign({}, inputOptions);
+    const { method, path: path2, query, defaultBaseURL } = options;
+    const url = this.buildURL(path2, query, defaultBaseURL);
+    if ("timeout" in options)
+      validatePositiveInteger("timeout", options.timeout);
+    options.timeout = (_b = options.timeout) !== null && _b !== void 0 ? _b : this.timeout;
+    const { bodyHeaders, body } = this.buildBody({ options });
+    const reqHeaders = await this.buildHeaders({ options: inputOptions, method, bodyHeaders, retryCount });
+    const req = Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({ method, headers: reqHeaders }, options.signal && { signal: options.signal }), globalThis.ReadableStream && body instanceof globalThis.ReadableStream && { duplex: "half" }), body && { body }), (_c = this.fetchOptions) !== null && _c !== void 0 ? _c : {}), (_d = options.fetchOptions) !== null && _d !== void 0 ? _d : {});
+    return { req, url, timeout: options.timeout };
+  }
+  async buildHeaders({ options, method, bodyHeaders, retryCount }) {
+    let idempotencyHeaders = {};
+    if (this.idempotencyHeader && method !== "get") {
+      if (!options.idempotencyKey)
+        options.idempotencyKey = this.defaultIdempotencyKey();
+      idempotencyHeaders[this.idempotencyHeader] = options.idempotencyKey;
+    }
+    const authHeaders = await this.authHeaders(options);
+    let headers = buildHeaders([
+      idempotencyHeaders,
+      Object.assign(Object.assign({ Accept: "application/json", "User-Agent": this.getUserAgent(), "X-Stainless-Retry-Count": String(retryCount) }, options.timeout ? { "X-Stainless-Timeout": String(Math.trunc(options.timeout / 1e3)) } : {}), getPlatformHeaders()),
+      this._options.defaultHeaders,
+      bodyHeaders,
+      options.headers,
+      authHeaders
+    ]);
+    this.validateHeaders(headers);
+    return headers.values;
+  }
+  buildBody({ options: { body, headers: rawHeaders } }) {
+    if (!body) {
+      return { bodyHeaders: void 0, body: void 0 };
+    }
+    const headers = buildHeaders([rawHeaders]);
+    if (
+      // Pass raw type verbatim
+      ArrayBuffer.isView(body) || body instanceof ArrayBuffer || body instanceof DataView || typeof body === "string" && // Preserve legacy string encoding behavior for now
+      headers.values.has("content-type") || // `Blob` is superset of `File`
+      globalThis.Blob && body instanceof globalThis.Blob || // `FormData` -> `multipart/form-data`
+      body instanceof FormData || // `URLSearchParams` -> `application/x-www-form-urlencoded`
+      body instanceof URLSearchParams || // Send chunked stream (each chunk has own `length`)
+      globalThis.ReadableStream && body instanceof globalThis.ReadableStream
+    ) {
+      return { bodyHeaders: void 0, body };
+    } else if (typeof body === "object" && (Symbol.asyncIterator in body || Symbol.iterator in body && "next" in body && typeof body.next === "function")) {
+      return { bodyHeaders: void 0, body: ReadableStreamFrom(body) };
+    } else {
+      return this.encoder({ body, headers });
+    }
+  }
+};
+BaseGeminiNextGenAPIClient.DEFAULT_TIMEOUT = 6e4;
+var GeminiNextGenAPIClient = class extends BaseGeminiNextGenAPIClient {
+  constructor() {
+    super(...arguments);
+    this.interactions = new Interactions(this);
+  }
+};
+_a = GeminiNextGenAPIClient;
+GeminiNextGenAPIClient.GeminiNextGenAPIClient = _a;
+GeminiNextGenAPIClient.GeminiNextGenAPIClientError = GeminiNextGenAPIClientError;
+GeminiNextGenAPIClient.APIError = APIError;
+GeminiNextGenAPIClient.APIConnectionError = APIConnectionError;
+GeminiNextGenAPIClient.APIConnectionTimeoutError = APIConnectionTimeoutError;
+GeminiNextGenAPIClient.APIUserAbortError = APIUserAbortError;
+GeminiNextGenAPIClient.NotFoundError = NotFoundError;
+GeminiNextGenAPIClient.ConflictError = ConflictError;
+GeminiNextGenAPIClient.RateLimitError = RateLimitError;
+GeminiNextGenAPIClient.BadRequestError = BadRequestError;
+GeminiNextGenAPIClient.AuthenticationError = AuthenticationError;
+GeminiNextGenAPIClient.InternalServerError = InternalServerError;
+GeminiNextGenAPIClient.PermissionDeniedError = PermissionDeniedError;
+GeminiNextGenAPIClient.UnprocessableEntityError = UnprocessableEntityError;
+GeminiNextGenAPIClient.toFile = toFile;
+GeminiNextGenAPIClient.Interactions = Interactions;
 function cancelTuningJobParametersToMldev(fromObject, _rootObject) {
   const toObject = {};
   const fromName = getValueByPath(fromObject, ["name"]);
@@ -13339,6 +15427,26 @@ function cancelTuningJobParametersToVertex(fromObject, _rootObject) {
   const fromName = getValueByPath(fromObject, ["name"]);
   if (fromName != null) {
     setValueByPath(toObject, ["_url", "name"], fromName);
+  }
+  return toObject;
+}
+function cancelTuningJobResponseFromMldev(fromObject, _rootObject) {
+  const toObject = {};
+  const fromSdkHttpResponse = getValueByPath(fromObject, [
+    "sdkHttpResponse"
+  ]);
+  if (fromSdkHttpResponse != null) {
+    setValueByPath(toObject, ["sdkHttpResponse"], fromSdkHttpResponse);
+  }
+  return toObject;
+}
+function cancelTuningJobResponseFromVertex(fromObject, _rootObject) {
+  const toObject = {};
+  const fromSdkHttpResponse = getValueByPath(fromObject, [
+    "sdkHttpResponse"
+  ]);
+  if (fromSdkHttpResponse != null) {
+    setValueByPath(toObject, ["sdkHttpResponse"], fromSdkHttpResponse);
   }
   return toObject;
 }
@@ -13375,6 +15483,12 @@ function createTuningJobConfigToMldev(fromObject, parentObject, _rootObject) {
   if (getValueByPath(fromObject, ["adapterSize"]) !== void 0) {
     throw new Error("adapterSize parameter is not supported in Gemini API.");
   }
+  if (getValueByPath(fromObject, ["tuningMode"]) !== void 0) {
+    throw new Error("tuningMode parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["customBaseModel"]) !== void 0) {
+    throw new Error("customBaseModel parameter is not supported in Gemini API.");
+  }
   const fromBatchSize = getValueByPath(fromObject, ["batchSize"]);
   if (parentObject !== void 0 && fromBatchSize != null) {
     setValueByPath(parentObject, ["tuningTask", "hyperparameters", "batchSize"], fromBatchSize);
@@ -13388,6 +15502,18 @@ function createTuningJobConfigToMldev(fromObject, parentObject, _rootObject) {
   }
   if (getValueByPath(fromObject, ["beta"]) !== void 0) {
     throw new Error("beta parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["baseTeacherModel"]) !== void 0) {
+    throw new Error("baseTeacherModel parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["tunedTeacherModelSource"]) !== void 0) {
+    throw new Error("tunedTeacherModelSource parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["sftLossWeightMultiplier"]) !== void 0) {
+    throw new Error("sftLossWeightMultiplier parameter is not supported in Gemini API.");
+  }
+  if (getValueByPath(fromObject, ["outputUri"]) !== void 0) {
+    throw new Error("outputUri parameter is not supported in Gemini API.");
   }
   return toObject;
 }
@@ -13413,6 +15539,13 @@ function createTuningJobConfigToVertex(fromObject, parentObject, rootObject) {
     ]);
     if (parentObject !== void 0 && fromValidationDataset != null) {
       setValueByPath(parentObject, ["preferenceOptimizationSpec"], tuningValidationDatasetToVertex(fromValidationDataset));
+    }
+  } else if (discriminatorValidationDataset === "DISTILLATION") {
+    const fromValidationDataset = getValueByPath(fromObject, [
+      "validationDataset"
+    ]);
+    if (parentObject !== void 0 && fromValidationDataset != null) {
+      setValueByPath(parentObject, ["distillationSpec"], tuningValidationDatasetToVertex(fromValidationDataset));
     }
   }
   const fromTunedModelDisplayName = getValueByPath(fromObject, [
@@ -13442,6 +15575,11 @@ function createTuningJobConfigToVertex(fromObject, parentObject, rootObject) {
     if (parentObject !== void 0 && fromEpochCount != null) {
       setValueByPath(parentObject, ["preferenceOptimizationSpec", "hyperParameters", "epochCount"], fromEpochCount);
     }
+  } else if (discriminatorEpochCount === "DISTILLATION") {
+    const fromEpochCount = getValueByPath(fromObject, ["epochCount"]);
+    if (parentObject !== void 0 && fromEpochCount != null) {
+      setValueByPath(parentObject, ["distillationSpec", "hyperParameters", "epochCount"], fromEpochCount);
+    }
   }
   let discriminatorLearningRateMultiplier = getValueByPath(rootObject, [
     "config",
@@ -13468,6 +15606,13 @@ function createTuningJobConfigToVertex(fromObject, parentObject, rootObject) {
         "learningRateMultiplier"
       ], fromLearningRateMultiplier);
     }
+  } else if (discriminatorLearningRateMultiplier === "DISTILLATION") {
+    const fromLearningRateMultiplier = getValueByPath(fromObject, [
+      "learningRateMultiplier"
+    ]);
+    if (parentObject !== void 0 && fromLearningRateMultiplier != null) {
+      setValueByPath(parentObject, ["distillationSpec", "hyperParameters", "learningRateMultiplier"], fromLearningRateMultiplier);
+    }
   }
   let discriminatorExportLastCheckpointOnly = getValueByPath(rootObject, ["config", "method"]);
   if (discriminatorExportLastCheckpointOnly === void 0) {
@@ -13487,6 +15632,13 @@ function createTuningJobConfigToVertex(fromObject, parentObject, rootObject) {
     if (parentObject !== void 0 && fromExportLastCheckpointOnly != null) {
       setValueByPath(parentObject, ["preferenceOptimizationSpec", "exportLastCheckpointOnly"], fromExportLastCheckpointOnly);
     }
+  } else if (discriminatorExportLastCheckpointOnly === "DISTILLATION") {
+    const fromExportLastCheckpointOnly = getValueByPath(fromObject, [
+      "exportLastCheckpointOnly"
+    ]);
+    if (parentObject !== void 0 && fromExportLastCheckpointOnly != null) {
+      setValueByPath(parentObject, ["distillationSpec", "exportLastCheckpointOnly"], fromExportLastCheckpointOnly);
+    }
   }
   let discriminatorAdapterSize = getValueByPath(rootObject, [
     "config",
@@ -13505,12 +15657,58 @@ function createTuningJobConfigToVertex(fromObject, parentObject, rootObject) {
     if (parentObject !== void 0 && fromAdapterSize != null) {
       setValueByPath(parentObject, ["preferenceOptimizationSpec", "hyperParameters", "adapterSize"], fromAdapterSize);
     }
+  } else if (discriminatorAdapterSize === "DISTILLATION") {
+    const fromAdapterSize = getValueByPath(fromObject, ["adapterSize"]);
+    if (parentObject !== void 0 && fromAdapterSize != null) {
+      setValueByPath(parentObject, ["distillationSpec", "hyperParameters", "adapterSize"], fromAdapterSize);
+    }
   }
-  if (getValueByPath(fromObject, ["batchSize"]) !== void 0) {
-    throw new Error("batchSize parameter is not supported in Vertex AI.");
+  let discriminatorTuningMode = getValueByPath(rootObject, [
+    "config",
+    "method"
+  ]);
+  if (discriminatorTuningMode === void 0) {
+    discriminatorTuningMode = "SUPERVISED_FINE_TUNING";
   }
-  if (getValueByPath(fromObject, ["learningRate"]) !== void 0) {
-    throw new Error("learningRate parameter is not supported in Vertex AI.");
+  if (discriminatorTuningMode === "SUPERVISED_FINE_TUNING") {
+    const fromTuningMode = getValueByPath(fromObject, ["tuningMode"]);
+    if (parentObject !== void 0 && fromTuningMode != null) {
+      setValueByPath(parentObject, ["supervisedTuningSpec", "tuningMode"], fromTuningMode);
+    }
+  }
+  const fromCustomBaseModel = getValueByPath(fromObject, [
+    "customBaseModel"
+  ]);
+  if (parentObject !== void 0 && fromCustomBaseModel != null) {
+    setValueByPath(parentObject, ["customBaseModel"], fromCustomBaseModel);
+  }
+  let discriminatorBatchSize = getValueByPath(rootObject, [
+    "config",
+    "method"
+  ]);
+  if (discriminatorBatchSize === void 0) {
+    discriminatorBatchSize = "SUPERVISED_FINE_TUNING";
+  }
+  if (discriminatorBatchSize === "SUPERVISED_FINE_TUNING") {
+    const fromBatchSize = getValueByPath(fromObject, ["batchSize"]);
+    if (parentObject !== void 0 && fromBatchSize != null) {
+      setValueByPath(parentObject, ["supervisedTuningSpec", "hyperParameters", "batchSize"], fromBatchSize);
+    }
+  }
+  let discriminatorLearningRate = getValueByPath(rootObject, [
+    "config",
+    "method"
+  ]);
+  if (discriminatorLearningRate === void 0) {
+    discriminatorLearningRate = "SUPERVISED_FINE_TUNING";
+  }
+  if (discriminatorLearningRate === "SUPERVISED_FINE_TUNING") {
+    const fromLearningRate = getValueByPath(fromObject, [
+      "learningRate"
+    ]);
+    if (parentObject !== void 0 && fromLearningRate != null) {
+      setValueByPath(parentObject, ["supervisedTuningSpec", "hyperParameters", "learningRate"], fromLearningRate);
+    }
   }
   const fromLabels = getValueByPath(fromObject, ["labels"]);
   if (parentObject !== void 0 && fromLabels != null) {
@@ -13519,6 +15717,28 @@ function createTuningJobConfigToVertex(fromObject, parentObject, rootObject) {
   const fromBeta = getValueByPath(fromObject, ["beta"]);
   if (parentObject !== void 0 && fromBeta != null) {
     setValueByPath(parentObject, ["preferenceOptimizationSpec", "hyperParameters", "beta"], fromBeta);
+  }
+  const fromBaseTeacherModel = getValueByPath(fromObject, [
+    "baseTeacherModel"
+  ]);
+  if (parentObject !== void 0 && fromBaseTeacherModel != null) {
+    setValueByPath(parentObject, ["distillationSpec", "baseTeacherModel"], fromBaseTeacherModel);
+  }
+  const fromTunedTeacherModelSource = getValueByPath(fromObject, [
+    "tunedTeacherModelSource"
+  ]);
+  if (parentObject !== void 0 && fromTunedTeacherModelSource != null) {
+    setValueByPath(parentObject, ["distillationSpec", "tunedTeacherModelSource"], fromTunedTeacherModelSource);
+  }
+  const fromSftLossWeightMultiplier = getValueByPath(fromObject, [
+    "sftLossWeightMultiplier"
+  ]);
+  if (parentObject !== void 0 && fromSftLossWeightMultiplier != null) {
+    setValueByPath(parentObject, ["distillationSpec", "hyperParameters", "sftLossWeightMultiplier"], fromSftLossWeightMultiplier);
+  }
+  const fromOutputUri = getValueByPath(fromObject, ["outputUri"]);
+  if (parentObject !== void 0 && fromOutputUri != null) {
+    setValueByPath(parentObject, ["outputUri"], fromOutputUri);
   }
   return toObject;
 }
@@ -13737,6 +15957,11 @@ function tuningDatasetToVertex(fromObject, parentObject, rootObject) {
     if (parentObject !== void 0 && fromGcsUri != null) {
       setValueByPath(parentObject, ["preferenceOptimizationSpec", "trainingDatasetUri"], fromGcsUri);
     }
+  } else if (discriminatorGcsUri === "DISTILLATION") {
+    const fromGcsUri = getValueByPath(fromObject, ["gcsUri"]);
+    if (parentObject !== void 0 && fromGcsUri != null) {
+      setValueByPath(parentObject, ["distillationSpec", "promptDatasetUri"], fromGcsUri);
+    }
   }
   let discriminatorVertexDatasetResource = getValueByPath(rootObject, [
     "config",
@@ -13758,6 +15983,13 @@ function tuningDatasetToVertex(fromObject, parentObject, rootObject) {
     ]);
     if (parentObject !== void 0 && fromVertexDatasetResource != null) {
       setValueByPath(parentObject, ["preferenceOptimizationSpec", "trainingDatasetUri"], fromVertexDatasetResource);
+    }
+  } else if (discriminatorVertexDatasetResource === "DISTILLATION") {
+    const fromVertexDatasetResource = getValueByPath(fromObject, [
+      "vertexDatasetResource"
+    ]);
+    if (parentObject !== void 0 && fromVertexDatasetResource != null) {
+      setValueByPath(parentObject, ["distillationSpec", "promptDatasetUri"], fromVertexDatasetResource);
     }
   }
   if (getValueByPath(fromObject, ["examples"]) !== void 0) {
@@ -13883,6 +16115,12 @@ function tuningJobFromVertex(fromObject, _rootObject) {
   if (fromPreferenceOptimizationSpec != null) {
     setValueByPath(toObject, ["preferenceOptimizationSpec"], fromPreferenceOptimizationSpec);
   }
+  const fromDistillationSpec = getValueByPath(fromObject, [
+    "distillationSpec"
+  ]);
+  if (fromDistillationSpec != null) {
+    setValueByPath(toObject, ["distillationSpec"], fromDistillationSpec);
+  }
   const fromTuningDataStats = getValueByPath(fromObject, [
     "tuningDataStats"
   ]);
@@ -13987,20 +16225,20 @@ var Tunings = class extends BaseModule {
   constructor(apiClient) {
     super();
     this.apiClient = apiClient;
-    this.get = async (params) => {
-      return await this.getInternal(params);
-    };
     this.list = async (params = {}) => {
       return new Pager(PagedItem.PAGED_ITEM_TUNING_JOBS, (x) => this.listInternal(x), await this.listInternal(params), params);
     };
+    this.get = async (params) => {
+      return await this.getInternal(params);
+    };
     this.tune = async (params) => {
-      var _a;
+      var _a2;
       if (this.apiClient.isVertexAI()) {
         if (params.baseModel.startsWith("projects/")) {
           const preTunedModel = {
             tunedModelName: params.baseModel
           };
-          if ((_a = params.config) === null || _a === void 0 ? void 0 : _a.preTunedModelCheckpointId) {
+          if ((_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.preTunedModelCheckpointId) {
             preTunedModel.checkpointId = params.config.preTunedModelCheckpointId;
           }
           const paramsPrivate = Object.assign(Object.assign({}, params), { preTunedModel });
@@ -14028,22 +16266,22 @@ var Tunings = class extends BaseModule {
     };
   }
   async getInternal(params) {
-    var _a, _b, _c, _d;
+    var _a2, _b, _c, _d;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getTuningJobParametersToVertex(params);
-      path = formatMap("{name}", body["_url"]);
+      path2 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json().then((jsonResponse) => {
@@ -14060,12 +16298,12 @@ var Tunings = class extends BaseModule {
       });
     } else {
       const body = getTuningJobParametersToMldev(params);
-      path = formatMap("{name}", body["_url"]);
+      path2 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -14087,22 +16325,22 @@ var Tunings = class extends BaseModule {
     }
   }
   async listInternal(params) {
-    var _a, _b, _c, _d;
+    var _a2, _b, _c, _d;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = listTuningJobsParametersToVertex(params);
-      path = formatMap("tuningJobs", body["_url"]);
+      path2 = formatMap("tuningJobs", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json().then((jsonResponse) => {
@@ -14121,12 +16359,12 @@ var Tunings = class extends BaseModule {
       });
     } else {
       const body = listTuningJobsParametersToMldev(params);
-      path = formatMap("tunedModels", body["_url"]);
+      path2 = formatMap("tunedModels", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -14161,56 +16399,85 @@ var Tunings = class extends BaseModule {
    * ```
    */
   async cancel(params) {
-    var _a, _b, _c, _d;
-    let path = "";
+    var _a2, _b, _c, _d;
+    let response;
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = cancelTuningJobParametersToVertex(params);
-      path = formatMap("{name}:cancel", body["_url"]);
+      path2 = formatMap("{name}:cancel", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
-      await this.apiClient.request({
-        path,
+      response = this.apiClient.request({
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = cancelTuningJobResponseFromVertex(apiResponse);
+        const typedResp = new CancelTuningJobResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
       });
     } else {
       const body = cancelTuningJobParametersToMldev(params);
-      path = formatMap("{name}:cancel", body["_url"]);
+      path2 = formatMap("{name}:cancel", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
-      await this.apiClient.request({
-        path,
+      response = this.apiClient.request({
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
         httpOptions: (_c = params.config) === null || _c === void 0 ? void 0 : _c.httpOptions,
         abortSignal: (_d = params.config) === null || _d === void 0 ? void 0 : _d.abortSignal
+      }).then((httpResponse) => {
+        return httpResponse.json().then((jsonResponse) => {
+          const response2 = jsonResponse;
+          response2.sdkHttpResponse = {
+            headers: httpResponse.headers
+          };
+          return response2;
+        });
+      });
+      return response.then((apiResponse) => {
+        const resp = cancelTuningJobResponseFromMldev(apiResponse);
+        const typedResp = new CancelTuningJobResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
       });
     }
   }
   async tuneInternal(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = createTuningJobParametersPrivateToVertex(params, params);
-      path = formatMap("tuningJobs", body["_url"]);
+      path2 = formatMap("tuningJobs", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json().then((jsonResponse) => {
@@ -14230,24 +16497,24 @@ var Tunings = class extends BaseModule {
     }
   }
   async tuneMldevInternal(params) {
-    var _a, _b;
+    var _a2, _b;
     let response;
-    let path = "";
+    let path2 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = createTuningJobParametersPrivateToMldev(params);
-      path = formatMap("tunedModels", body["_url"]);
+      path2 = formatMap("tunedModels", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path,
+        path: path2,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
-        httpOptions: (_a = params.config) === null || _a === void 0 ? void 0 : _a.httpOptions,
+        httpOptions: (_a2 = params.config) === null || _a2 === void 0 ? void 0 : _a2.httpOptions,
         abortSignal: (_b = params.config) === null || _b === void 0 ? void 0 : _b.abortSignal
       }).then((httpResponse) => {
         return httpResponse.json().then((jsonResponse) => {
@@ -14276,19 +16543,19 @@ var INITIAL_RETRY_DELAY_MS = 1e3;
 var DELAY_MULTIPLIER = 2;
 var X_GOOG_UPLOAD_STATUS_HEADER_FIELD = "x-goog-upload-status";
 async function uploadBlob(file, uploadUrl, apiClient) {
-  var _a;
+  var _a2;
   const response = await uploadBlobInternal(file, uploadUrl, apiClient);
   const responseJson = await (response === null || response === void 0 ? void 0 : response.json());
-  if (((_a = response === null || response === void 0 ? void 0 : response.headers) === null || _a === void 0 ? void 0 : _a[X_GOOG_UPLOAD_STATUS_HEADER_FIELD]) !== "final") {
+  if (((_a2 = response === null || response === void 0 ? void 0 : response.headers) === null || _a2 === void 0 ? void 0 : _a2[X_GOOG_UPLOAD_STATUS_HEADER_FIELD]) !== "final") {
     throw new Error("Failed to upload file: Upload status is not finalized.");
   }
   return responseJson["file"];
 }
 async function uploadBlobToFileSearchStore(file, uploadUrl, apiClient) {
-  var _a;
+  var _a2;
   const response = await uploadBlobInternal(file, uploadUrl, apiClient);
   const responseJson = await (response === null || response === void 0 ? void 0 : response.json());
-  if (((_a = response === null || response === void 0 ? void 0 : response.headers) === null || _a === void 0 ? void 0 : _a[X_GOOG_UPLOAD_STATUS_HEADER_FIELD]) !== "final") {
+  if (((_a2 = response === null || response === void 0 ? void 0 : response.headers) === null || _a2 === void 0 ? void 0 : _a2[X_GOOG_UPLOAD_STATUS_HEADER_FIELD]) !== "final") {
     throw new Error("Failed to upload file: Upload status is not finalized.");
   }
   const resp = uploadToFileSearchStoreOperationFromMldev(responseJson);
@@ -14297,7 +16564,7 @@ async function uploadBlobToFileSearchStore(file, uploadUrl, apiClient) {
   return typedResp;
 }
 async function uploadBlobInternal(file, uploadUrl, apiClient) {
-  var _a, _b;
+  var _a2, _b;
   let fileSize = 0;
   let offset = 0;
   let response = new HttpResponse(new Response());
@@ -14326,7 +16593,7 @@ async function uploadBlobInternal(file, uploadUrl, apiClient) {
           }
         }
       });
-      if ((_a = response === null || response === void 0 ? void 0 : response.headers) === null || _a === void 0 ? void 0 : _a[X_GOOG_UPLOAD_STATUS_HEADER_FIELD]) {
+      if ((_a2 = response === null || response === void 0 ? void 0 : response.headers) === null || _a2 === void 0 ? void 0 : _a2[X_GOOG_UPLOAD_STATUS_HEADER_FIELD]) {
         break;
       }
       retryCount++;
@@ -14423,15 +16690,35 @@ var WebAuth = class {
 };
 var LANGUAGE_LABEL_PREFIX = "gl-node/";
 var GoogleGenAI = class {
+  get interactions() {
+    if (this._interactions !== void 0) {
+      return this._interactions;
+    }
+    console.warn("GoogleGenAI.interactions: Interactions usage is experimental and may change in future versions.");
+    const httpOpts = this.httpOptions;
+    if (httpOpts === null || httpOpts === void 0 ? void 0 : httpOpts.extraBody) {
+      console.warn("GoogleGenAI.interactions: Client level httpOptions.extraBody is not supported by the interactions client and will be ignored.");
+    }
+    const nextGenClient = new GeminiNextGenAPIClient({
+      baseURL: this.apiClient.getBaseUrl(),
+      apiKey: this.apiKey,
+      apiVersion: this.apiClient.getApiVersion(),
+      clientAdapter: this.apiClient,
+      defaultHeaders: this.apiClient.getDefaultHeaders(),
+      timeout: httpOpts === null || httpOpts === void 0 ? void 0 : httpOpts.timeout
+    });
+    this._interactions = nextGenClient.interactions;
+    return this._interactions;
+  }
   constructor(options) {
-    var _a;
+    var _a2;
     if (options.apiKey == null) {
       throw new Error("An API Key must be set when running in a browser");
     }
     if (options.project || options.location) {
       throw new Error("Vertex AI project based authentication is not supported on browser runtimes. Please do not provide a project or location.");
     }
-    this.vertexai = (_a = options.vertexai) !== null && _a !== void 0 ? _a : false;
+    this.vertexai = (_a2 = options.vertexai) !== null && _a2 !== void 0 ? _a2 : false;
     this.apiKey = options.apiKey;
     const baseUrl = getBaseUrl(
       options.httpOptions,
@@ -14449,13 +16736,14 @@ var GoogleGenAI = class {
       }
     }
     this.apiVersion = options.apiVersion;
+    this.httpOptions = options.httpOptions;
     const auth = new WebAuth(this.apiKey);
     this.apiClient = new ApiClient({
       auth,
       apiVersion: this.apiVersion,
       apiKey: this.apiKey,
       vertexai: this.vertexai,
-      httpOptions: options.httpOptions,
+      httpOptions: this.httpOptions,
       userAgentExtra: LANGUAGE_LABEL_PREFIX + "web",
       uploader: new BrowserUploader(),
       downloader: new BrowserDownloader()
@@ -14482,6 +16770,7 @@ export {
   Behavior,
   BlockedReason,
   Caches,
+  CancelTuningJobResponse,
   Chat,
   Chats,
   ComputeTokensResponse,
@@ -14550,18 +16839,20 @@ export {
   MediaModality,
   MediaResolution,
   Modality,
-  Mode,
   Models,
   MusicGenerationMode,
   Operations,
   Outcome,
   PagedItem,
   Pager,
+  PartMediaResolutionLevel,
   PersonGeneration,
   PhishBlockThreshold,
   RawReferenceImage,
   RecontextImageResponse,
+  RegisterFilesResponse,
   ReplayResponse,
+  ResourceScope,
   SafetyFilterLevel,
   Scale,
   SegmentImageResponse,
@@ -14572,6 +16863,7 @@ export {
   StyleReferenceImage,
   SubjectReferenceImage,
   SubjectReferenceType,
+  ThinkingLevel,
   Tokens,
   TrafficType,
   TuningMethod,
@@ -14585,9 +16877,11 @@ export {
   UploadToFileSearchStoreResumableResponse,
   UpscaleImageResponse,
   UrlRetrievalStatus,
+  VadSignalType,
   VideoCompressionQuality,
   VideoGenerationMaskMode,
   VideoGenerationReferenceType,
+  VoiceActivityType,
   createFunctionResponsePartFromBase64,
   createFunctionResponsePartFromUri,
   createModelContent,
@@ -14602,14 +16896,4 @@ export {
   mcpToTool,
   setDefaultBaseUrls
 };
-/*! Bundled license information:
-
-@google/genai/dist/web/index.mjs:
-@google/genai/dist/web/index.mjs:
-  (**
-   * @license
-   * Copyright 2025 Google LLC
-   * SPDX-License-Identifier: Apache-2.0
-   *)
-*/
 //# sourceMappingURL=@google_genai.js.map
